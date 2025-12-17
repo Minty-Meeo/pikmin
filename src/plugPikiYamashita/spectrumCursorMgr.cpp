@@ -113,7 +113,7 @@ void zen::SpectrumCursorMgr::init(P2DScreen* screen, P2DPane* parent, u32 p3, f3
 	}
 
 	if (mPaneCount == 0) {
-		PRINT("残像ペインがありませんなァ。逝ってよし！\n"); // 'there's no spectrum pane - get outta here!'
+		PRINT(TR("残像ペインがありませんなァ。逝ってよし！\n", "there's no spectrum pane. go away!\n"));
 		ERROR("no spectrum pane.");
 	}
 

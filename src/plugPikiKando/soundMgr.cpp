@@ -600,7 +600,7 @@ void SeSystem::resetSystem()
 int SeSystem::createEvent(SeContext* context, int eventType, SVector_* soundOffset)
 {
 	if (mIsClosed) {
-		PRINT("seSystem は閉店です!\n");
+		PRINT(TR_TODO("seSystem は閉店です!\n"));
 		ERROR("seSystem closed\n");
 		return -1;
 	}
@@ -679,7 +679,7 @@ void SeSystem::playPikiSound(int id, immut Vector3f& sourcePos)
 void SeSystem::playSoundDirect(int eventType, int sound, immut Vector3f& sourcePos)
 {
 	if (mIsClosed) {
-		PRINT("seSystem は閉店です!\n");
+		PRINT(TR_TODO("seSystem は閉店です!\n"));
 		ERROR("seSystem closed\n");
 	}
 
@@ -735,7 +735,7 @@ bool SeSystem::destroyEvent(SeContext* context, s32 handle)
 			// bad! we should have more free events!
 			// i'm so angry i'm gonna loop 10 times for nothing.
 			for (int i = 0; i < 10; i++) { }
-			ERROR("なんでだよ～！！\n");
+			ERROR(TR_TODO("なんでだよ～！！\n"));
 		}
 
 		mCurrentEventCount--;

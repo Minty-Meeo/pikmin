@@ -194,8 +194,8 @@ TAItamagoParameters::TAItamagoParameters()
 	int j                           = TPF_COUNT;
 	ParaMultiParameters* multiP     = mParameters;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
-	fParams[j++].init("羽化の最短時間（秒）", 0.0f, 1200.0f); // 'min emergence time (sec)'
-	fParams[j++].init("羽化の最長時間（秒）", 0.0f, 1200.0f); // 'max emergence time (sec)'
+	fParams[j++].init(TR("羽化の最短時間（秒）", "min emergence time (sec)"), 0.0f, 1200.0f);
+	fParams[j++].init(TR("羽化の最長時間（秒）", "max emergence time (sec)"), 0.0f, 1200.0f);
 
 	multiP->setF(TAMAGOPF_MinEmergenceTime, 10.0f);
 	multiP->setF(TAMAGOPF_MaxEmergenceTime, 11.0f);

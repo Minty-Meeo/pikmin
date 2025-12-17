@@ -94,7 +94,7 @@ void P2DTextBox::drawSelf(int param1, int param2, immut Matrix4f* mtx)
 {
 	if (mFont == nullptr) {
 		printTagName(false);
-		ERROR("逝ってよし！\n"); // "Go away!"
+		ERROR(TR("逝ってよし！\n", "Go away!\n"));
 	}
 
 	P2DPrint print(mFont, mSpacing, mLeading, mCharColor, mGradColor);

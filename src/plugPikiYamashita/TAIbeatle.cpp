@@ -823,11 +823,11 @@ TAIbeatleParameters::TAIbeatleParameters()
 	int j                           = TAIbeatleFloatParms::FlickingTime;
 	ParaMultiParameters* multiP     = mParameters;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
-	fParams[j++].init("ピヨリ時間", 0.0f, 100.0f);            // 'Peeing Time' ???
-	fParams[j++].init("岩攻撃時に近づく距離", 0.0f, 1000.0f); // 'Approach distance when attacking with rocks'
-	fParams[j++].init("吸い込み判定サイズ", 0.0f, 100.0f);    // 'Suction Judgment Size'
-	fParams[j++].init("吸い込みの角度", 0.0f, 90.0f);         // 'Suction angle'
-	fParams[j++].init("吸い込みの距離", 0.0f, 300.0f);        // 'Suction distance'
+	fParams[j++].init(TR("ピヨリ時間", "Peeing Time"), 0.0f, 100.0f); // ???
+	fParams[j++].init(TR("岩攻撃時に近づく距離", "Approach distance when attacking with rocks"), 0.0f, 1000.0f);
+	fParams[j++].init(TR("吸い込み判定サイズ", "Suction Judgment Size"), 0.0f, 100.0f);
+	fParams[j++].init(TR("吸い込みの角度", "Suction angle"), 0.0f, 90.0f);
+	fParams[j++].init(TR("吸い込みの距離", "Suction distance"), 0.0f, 300.0f);
 
 	multiP->setF(TAIbeatleFloatParms::FlickingTime, 20.0f);
 	multiP->setF(TAIbeatleFloatParms::AttackRange, 200.0f);

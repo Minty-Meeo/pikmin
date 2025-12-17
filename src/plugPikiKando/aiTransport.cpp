@@ -754,7 +754,7 @@ int ActTransport::exec()
 		int numStickers = getNumStickers();
 		int minWeight   = pel->mConfig->mCarryMinPikis();
 		if (numStickers < minWeight) {
-			PRINT("小人数!!!\n"); // 'small group!!!' lol
+			PRINT(TR("小人数!!!\n", "small group!!!\n")); // lol
 			mState = STATE_Put;
 			pel->mVelocity.set(0.0f, 0.0f, 0.0f);
 			mPiki->mVelocity.set(0.0f, 0.0f, 0.0f);
@@ -893,7 +893,7 @@ int ActTransport::moveGuruGuru()
 	int minWeight   = pel->mConfig->mCarryMinPikis();
 
 	if (numStickers < minWeight) {
-		PRINT("小人数!!!\n"); // 'small group!!!'
+		PRINT(TR("小人数!!!\n", "small group!!!\n"));
 		mState = STATE_Put;
 		pel->mVelocity.set(0.0f, 0.0f, 0.0f);
 		mPiki->mVelocity.set(0.0f, 0.0f, 0.0f);
@@ -910,8 +910,8 @@ int ActTransport::moveGuruGuru()
 
 		if (wp->mIsOpen && !(wp->mFlags & WayPointFlags::Pebble) && crPointOpen(mPathIndex + 1)) {
 			PRINT("curr = %d : currBase = %d\n", mPathIndex, mNextPathIndex);
-			PRINT("==== 開通ざました ====(%d) : %d (route %d)\n", wp->mIndex, mPathIndex,
-			      mPiki->mPathBuffers[mPathIndex].mWayPointIdx); // '==== opened ===='
+			PRINT(TR("==== 開通ざました ====(%d) : %d (route %d)\n", "==== carry way opened ====(%d) : %d (route %d)\n"), wp->mIndex,
+			      mPathIndex, mPiki->mPathBuffers[mPathIndex].mWayPointIdx);
 			PRINT("::: route=%s type=%s\n", (wp->mIsOpen) ? "on" : "*** off ***", (wp->mFlags & WayPointFlags::Pebble) ? "pebble" : "---");
 			mState = STATE_Move;
 			return ACTOUT_Continue;
@@ -1548,7 +1548,7 @@ int ActTransport::moveToWayPoint()
 	int minCarriers     = pel->mConfig->mCarryMinPikis();
 
 	if (currentCarriers < minCarriers) {
-		PRINT("小人数!!!\n"); // 'small group!!!'
+		PRINT(TR("小人数!!!\n", "small group!!!\n"));
 		mState = STATE_Put;
 		pel->mVelocity.set(0.0f, 0.0f, 0.0f);
 		mPiki->mVelocity.set(0.0f, 0.0f, 0.0f);
@@ -1559,7 +1559,7 @@ int ActTransport::moveToWayPoint()
 
 	if (isStickLeader() && mPathIndex != -1) {
 		if (!mCanCarry) {
-			PRINT("おれにはムリデス\n"); // 'i can't do it'
+			PRINT(TR("おれにはムリデス\n", "i can't do it\n"));
 			mState = STATE_Put;
 			pel->mVelocity.set(0.0f, 0.0f, 0.0f);
 			mPiki->mVelocity.set(0.0f, 0.0f, 0.0f);

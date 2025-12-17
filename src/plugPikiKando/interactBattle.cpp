@@ -480,7 +480,7 @@ bool InteractSwallow::actPiki(Piki* piki) immut
 
 	if (!isPiki) {
 		PRINT("WHY=============??\n");
-		PRINT("ちゃんとスティックしてません 口に\n"); // "It's not sticking properly in my mouth"
+		PRINT(TR("ちゃんとスティックしてません 口に\n", "It's not sticking properly in my mouth\n"));
 		PRINT("p->_stickObject = %x sender = %x\n", piki->mStickTarget, mOwner);
 		PRINT("CHAPPY no stickers ==\n");
 		for (Creature* stuck = mOwner->mStickListHead; stuck; stuck = stuck->mNextSticker) {

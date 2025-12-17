@@ -1849,8 +1849,8 @@ void PelletConfig::genAge(AgeServer& server)
 	Shape* ufo = itemMgr->getUfoShape();
 	if (ufo) {
 		server.StartGroup("joint");
-		server.StartOptionBox("ジョイント", &mRepairAnimJointIndex, 252);
-		server.NewOption("なし", -1);
+		server.StartOptionBox(TR_TODO("ジョイント"), &mRepairAnimJointIndex, 252);
+		server.NewOption(TR_TODO("なし"), -1);
 		for (int i = 0; i < ufo->mJointCount; i++) {
 			server.NewOption(ufo->mJointList[i].mName, i);
 		}
@@ -1877,7 +1877,7 @@ void PelletConfig::removeSelf(AgeServer& server)
 
 void PelletMgr::genAge(AgeServer& server)
 {
-	server.StartSection("ペレット", true);
+	server.StartSection(TR_TODO("ペレット"), true);
 	server.StartGroup("operation");
 	server.NewButton("new animinfo", new Delegate1<PelletMgr, AgeServer&>(this, addAnimInfo), 221);
 	server.NewButton("new config", new Delegate1<PelletMgr, AgeServer&>(this, addConfig), 221);
@@ -1885,7 +1885,7 @@ void PelletMgr::genAge(AgeServer& server)
 
 	CoreNode* cnode;
 
-	server.StartSection("シェイプ管理", true); // shape management
+	server.StartSection(TR("シェイプ管理", "shape management"), true);
 	server.StartGroup("file");
 	server.NewButton("new animinfo", new Delegate1<PelletMgr, AgeServer&>(this, addAnimInfo), 221);
 	server.NewButton("Load", new Delegate1<PelletMgr, AgeServer&>(this, animInfoRead), 221);

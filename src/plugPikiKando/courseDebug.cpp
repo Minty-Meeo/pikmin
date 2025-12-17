@@ -28,9 +28,9 @@ DEFINE_PRINT("courseDebug");
 GenObjectDebug::GenObjectDebug()
     : GenObject('debg', "Debug Switches")
     , mCollision(this, 0, 0, 0, "p00", "collision debug")
-    , mPikiNoAttack(this, 0, 0, 0, "p01", "ピキの攻撃力を０にする")
-    , mNoCarryover(this, 0, 0, 0, "p02", "ピキを次の面にもちこさない")
-    , mPelletDebug(this, 0, 0, 0, "p03", "ペレットデバッグ")
+    , mPikiNoAttack(this, 0, 0, 0, "p01", TR("ピキの攻撃力を０にする", "piki set attack power to 0"))
+    , mNoCarryover(this, 0, 0, 0, "p02", TR("ピキを次の面にもちこさない", "piki do not carry over to next stage"))
+    , mPelletDebug(this, 0, 0, 0, "p03", TR("ペレットデバッグ", "pellet debug"))
 {
 }
 

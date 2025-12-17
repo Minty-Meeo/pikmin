@@ -74,10 +74,10 @@ void Piki::doKill()
 					item->setColor(mColor);
 					BaseInf* binf = inf->mBPikiInfMgr.getFreeInf();
 					if (binf) {
-						PRINT("花ピキを残しました！\n"); // I left Hanapiki!
+						PRINT(TR("花ピキを残しました！\n", "flower piki is saved!\n"));
 						binf->store(item);
 					} else {
-						PRINT("空きがないので残しません!\n"); // I won't leave it because there's no space left.
+						PRINT(TR("空きがないので残しません!\n", "flower piki not saved; there is no space!\n"));
 					}
 					item->kill(false);
 				}

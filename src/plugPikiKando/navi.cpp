@@ -1045,7 +1045,7 @@ void Navi::callPikis(f32 radius)
 			piki->mNavi = this;
 			piki->mFSM->transit(piki, PIKISTATE_AutoNuki);
 			// Why would you put an `ERROR` here?  Just don't enable it??
-			TERNARY_BUILD_MATCHING(ERROR, PRINT)("cursor nuki!\n");
+			TERNARY_BUILD_MATCHING(ERROR, PRINT)(TR("cursor nuki!\n", "cursor pullout!\n"));
 		}
 	}
 
@@ -1063,7 +1063,7 @@ void Navi::callPikis(f32 radius)
 
 			if (sprout->canPullout() && sproutDist < radius) {
 				// Why would you put an `ERROR` here?  Just don't enable it??
-				TERNARY_BUILD_MATCHING(ERROR, PRINT)("cursor nuki!\n");
+				TERNARY_BUILD_MATCHING(ERROR, PRINT)(TR("cursor nuki!\n", "cursor pullout!\n"));
 				PikiMgr::meBirthMode = true;
 				Piki* piki           = static_cast<Piki*>(pikiMgr->birth());
 				PikiMgr::meBirthMode = false;

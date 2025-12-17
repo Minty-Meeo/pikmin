@@ -387,7 +387,7 @@ int TopAction::exec()
 				int emote = mPiki->mEmotion;
 				mPiki->changeMode(PikiMode::FormationMode, nullptr);
 				if (mPiki->isKinoko()) {
-					PRINT("キノコピキ：もとにもどる！\n"); // 'kinokopiki: back to normal!'
+					PRINT(TR("キノコピキ：もとにもどる！\n", "kinoko piki : back to normal!\n"));
 					mPiki->mFSM->transit(mPiki, PIKISTATE_KinokoChange);
 
 				} else if (emote != PikiEmotion::None) {
@@ -411,7 +411,7 @@ int TopAction::exec()
 				mChildActions[mCurrActionIdx].initialise(nullptr);
 
 				if (mPiki->isKinoko()) {
-					PRINT("キノコピキ：もとにもどる！\n"); // 'kinokopiki: back to normal!'
+					PRINT(TR("キノコピキ：もとにもどる！\n", "kinoko piki : back to normal!\n"));
 					mPiki->mFSM->transit(mPiki, PIKISTATE_KinokoChange);
 
 				} else if (emote != PikiEmotion::None) {

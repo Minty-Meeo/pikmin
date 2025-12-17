@@ -229,10 +229,10 @@ void PelletAnimInfo::genAge(AgeServer& server)
 	server.StartGroup("type");
 	server.setOnChange(new Delegate1<PelletAnimInfo, AgeServer&>(this, changeType));
 	server.StartOptionBox("type", &mCreationType, 272);
-	server.NewOption("常駐", PCT_Resident);
-	server.NewOption("あればロード", PCT_LoadIfExists);
-	server.NewOption("TEKI 次第でロード", PCT_LoadOnTeki);
-	server.NewOption("BOSS 次第でロード", PCT_LoadOnBoss);
+	server.NewOption(TR_TODO("常駐"), PCT_Resident);
+	server.NewOption(TR_TODO("あればロード"), PCT_LoadIfExists);
+	server.NewOption(TR_TODO("TEKI 次第でロード"), PCT_LoadOnTeki);
+	server.NewOption(TR_TODO("BOSS 次第でロード"), PCT_LoadOnBoss);
 	server.EndOptionBox();
 
 	if (mCreationType == PCT_LoadOnTeki) {
@@ -248,8 +248,8 @@ void PelletAnimInfo::genAge(AgeServer& server)
 
 	if (mPelletShapeObject) {
 		server.StartGroup("joint");
-		server.StartOptionBox("ジョイント", &mOverrideJoint, 252);
-		server.NewOption("なし", -1);
+		server.StartOptionBox(TR_TODO("ジョイント"), &mOverrideJoint, 252);
+		server.NewOption(TR_TODO("なし"), -1);
 		for (int i = 0; i < mPelletShapeObject->mShape->mJointCount; i++) {
 			if (mPelletShapeObject->mShape->mJointList[i].mName) {
 				server.NewOption(mPelletShapeObject->mShape->mJointList[i].mName, i);

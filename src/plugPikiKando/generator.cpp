@@ -247,9 +247,9 @@ void GenTypeFactory::createInstance()
 {
 	if (!factory) {
 		factory = new GenTypeFactory();
-		factory->registerMember('1one', &makeTypeOne, "１つだけ", 'v0.0');
-		factory->registerMember('aton', &makeTypeAtOnce, "一定数最初から", 'v0.0');
-		factory->registerMember('irnd', &makeTypeInitRand, "ランダムで最初から", 'v0.0');
+		factory->registerMember('1one', &makeTypeOne, TR("１つだけ", "just 1"), 'v0.0');
+		factory->registerMember('aton', &makeTypeAtOnce, TR("一定数最初から", "a certain number at onset"), 'v0.0');
+		factory->registerMember('irnd', &makeTypeInitRand, TR("ランダムで最初から", "a random number at onset"), 'v0.0');
 	}
 }
 
@@ -707,7 +707,7 @@ void Generator::render(Graphics& gfx)
 	}
 }
 
-const char* coStrings[] = { "なし", "常に" };
+const char* coStrings[] = { TR_TODO("なし"), TR_TODO("常に") };
 
 /**
  * @todo: Documentation
@@ -1387,7 +1387,7 @@ void GeneratorMgr::genAge(AgeServer& server)
 	server.NewLabel(buf);
 	server.EndGroup();
 
-	server.StartGroup("ファイル");
+	server.StartGroup(TR_TODO("ファイル"));
 	server.NewButton("Load", new Delegate1<CoreNode, AgeServer&>(this, CoreNode::genRead), 221);
 	server.NewButton("Save", new Delegate1<GeneratorMgr, AgeServer&>(this, genWrite), 221);
 	server.EndGroup();
@@ -1534,10 +1534,10 @@ void Generator::genAge(AgeServer& server)
 
 	server.StartGroup("Carry Over");
 	server.StartBitGroup("flags", &mCarryOverFlags, 200);
-	server.NewBit("ジェネレータを残す", GENCARRY_SaveGenerator, 0); // Leave Generator
-	server.NewBit("生んだやつを残す", GENCARRY_SaveCreature, 0);    // Leave the one you gave birth to
-	server.NewBit("数を残す", GENCARRY_SaveSpawnCount, 0);          // Leave a number
-	server.NewBit("場所を残す", GENCARRY_SavePosition, 0);          // Leave a place
+	server.NewBit(TR("ジェネレータを残す", "save the generator"), GENCARRY_SaveGenerator, 0);
+	server.NewBit(TR("生んだやつを残す", "save the thing birthed"), GENCARRY_SaveCreature, 0);
+	server.NewBit(TR("数を残す", "save the surviving number"), GENCARRY_SaveSpawnCount, 0);
+	server.NewBit(TR("場所を残す", "save the position"), GENCARRY_SavePosition, 0);
 	server.EndBitGroup();
 	server.EndGroup();
 

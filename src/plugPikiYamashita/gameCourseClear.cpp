@@ -192,7 +192,7 @@ protected:
 struct CMcourseSelectMode : public GameModeBase {
 public:
 	CMcourseSelectMode()
-	    : GameModeBase("チャレンジモード・コースセレクト") // 'challenge mode course select'
+	    : GameModeBase(TR("チャレンジモード・コースセレクト", "challenge mode course select"))
 	{
 		mCancelButton = KBBTN_Z;
 	}
@@ -222,7 +222,7 @@ protected:
 struct CMresultMode : public GameModeBase {
 public:
 	CMresultMode()
-	    : GameModeBase("チャレンジモード・リザルト") // 'challenge mode results'
+	    : GameModeBase(TR("チャレンジモード・リザルト", "challenge mode results"))
 	{
 		mCancelButton          = KBBTN_Z;
 		mInfo.mStageID         = STAGE_Yakushima;
@@ -261,7 +261,7 @@ protected:
 struct ContainerMode : public GameModeBase {
 public:
 	ContainerMode()
-	    : GameModeBase("ピクミン出し入れ") // 'pikmin in and out'
+	    : GameModeBase(TR("ピクミン出し入れ", "pikmin in and out"))
 	{
 		mContainerColor = zen::DrawContainer::COLOR_Blue;
 		mContainerMenu.start(zen::DrawContainer::COLOR_Blue, 0, 0, 0, 0, 0, 0);
@@ -312,7 +312,7 @@ protected:
 struct CountDownMode : public GameModeBase {
 public:
 	CountDownMode()
-	    : GameModeBase("カウントダウン") // 'countdown'
+	    : GameModeBase(TR("カウントダウン", "countdown"))
 	{
 		mDummyTimeOfDay = 0.0f;
 		mCountDownScreen.init(0.0f, 1.0f, &mDummyTimeOfDay);
@@ -355,7 +355,7 @@ protected:
 struct FinalResultMode : public GameModeBase {
 public:
 	FinalResultMode()
-	    : GameModeBase("ファイナルリザルト") // 'final result'
+	    : GameModeBase(TR("ファイナルリザルト", "final result"))
 	{
 		mFinalResultScreen = new zen::DrawFinalResult();
 		mFinalResultScreen->start();
@@ -387,7 +387,7 @@ protected:
 struct GameInfoMode : public GameModeBase {
 public:
 	GameInfoMode()
-	    : GameModeBase("ゲーム情報") // 'game info'
+	    : GameModeBase(TR("ゲーム情報", "game info"))
 	    , mGameInfoScreen(zen::DrawGameInfo::MODE_Story)
 	{
 		mGameInfoScreen.upperFrameIn(0.5f, true);
@@ -423,7 +423,7 @@ protected:
 struct GameOverMode : public GameModeBase {
 public:
 	GameOverMode()
-	    : GameModeBase("ゲームオーバー") // 'game over'
+	    : GameModeBase(TR("ゲームオーバー", "game over"))
 	{
 		_0C = 0;
 		mGameOverScreen.start(zen::DrawGameOver::MODE_Extinction, 40.0f);
@@ -468,7 +468,7 @@ protected:
 struct HiScoreMode : public GameModeBase {
 public:
 	HiScoreMode()
-	    : GameModeBase("ハイスコア") // 'high score'
+	    : GameModeBase(TR("ハイスコア", "high score"))
 	{
 		mHiScoreScreen.start();
 		mCancelButton = KBBTN_Z;
@@ -526,7 +526,7 @@ protected:
 struct ProgressiveMode : public GameModeBase {
 public:
 	ProgressiveMode()
-	    : GameModeBase("プログレッシブモード") // 'progressive mode'
+	    : GameModeBase(TR("プログレッシブモード", "progressive mode"))
 	{
 		mProgressiveScreen.start();
 		mCancelButton = KBBTN_Z;
@@ -555,7 +555,7 @@ protected:
 struct SaveFailureMode : public GameModeBase {
 public:
 	SaveFailureMode()
-	    : GameModeBase("オプションセーブ") // 'options save'
+	    : GameModeBase(TR("オプションセーブ", "options save"))
 	{
 		mSaveScreen.start();
 		mCancelButton = KBBTN_Z;
@@ -584,7 +584,7 @@ protected:
 struct SaveMesMode : public GameModeBase {
 public:
 	SaveMesMode()
-	    : GameModeBase("セーブメッセージ") // 'save message'
+	    : GameModeBase(TR("セーブメッセージ", "save message"))
 	{
 		mSaveMesScreen.mesAppear();
 		mCancelButton = KBBTN_Z;
@@ -628,7 +628,7 @@ protected:
 struct UfoPartsMode : public GameModeBase {
 public:
 	UfoPartsMode()
-	    : GameModeBase("ＵＦＯパーツ") // 'UFO parts'
+	    : GameModeBase(TR("ＵＦＯパーツ", "UFO parts"))
 	{
 		mUfoPartsScreen.start();
 		mCancelButton = KBBTN_Z;
@@ -657,7 +657,7 @@ protected:
 struct WMPauseMode : public GameModeBase {
 public:
 	WMPauseMode()
-	    : GameModeBase("ワールドマップポーズメニュー") // 'world map pause menu'
+	    : GameModeBase(TR("ワールドマップポーズメニュー", "world map pause menu"))
 	{
 		mWMPauseScreen.start();
 		mCancelButton = KBBTN_Z;
@@ -686,7 +686,7 @@ protected:
 struct WorldMapMode : public GameModeBase {
 public:
 	WorldMapMode()
-	    : GameModeBase("ワールドマップ") // 'world map'
+	    : GameModeBase(TR("ワールドマップ", "world map"))
 	{
 		mWorldMapScreen.start(zen::DrawWorldMap::None, zen::DrawWorldMap::ImpactSite);
 		mCancelButton = KBBTN_Z;
@@ -724,8 +724,8 @@ public:
 	struct Parms : public Parameters {
 		Parms()
 		    : Parameters(TERNARY_BUGFIX("Spider::Parms", "GameCourseClearScreen::Parms"))
-		    , mFloatTest(this, 300.0f, 0.0f, 1000.0f, "p00", "floatテストだぴょ−ン") // 'float test'
-		    , mIntTest(this, 1, 0, 100, "i00", "intテストだぴょ−ン")                 // 'int test'
+		    , mFloatTest(this, 300.0f, 0.0f, 1000.0f, "p00", TR("floatテストだぴょ−ン", "float test"))
+		    , mIntTest(this, 1, 0, 100, "i00", TR("intテストだぴょ−ン", "int test"))
 		{
 		}
 
@@ -758,7 +758,7 @@ public:
 		gsys->setFade(1.0f);
 		mFlags = 0xB0000;
 
-		PRINT("パーティクルパックのテスト開始\n");
+		PRINT(TR_TODO("パーティクルパックのテスト開始\n"));
 		mPtclGenPack = new zen::PtclGenPack(3);
 
 		for (int i = 0; i < 3; i++) {

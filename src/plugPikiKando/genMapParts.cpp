@@ -46,7 +46,7 @@ static GenObject* makeObjectMapParts()
 void GenObjectMapParts::initialise(MapMgr* mgr)
 {
 	mapMgr = mgr;
-	GenObjectFactory::factory->registerMember('mpar', makeObjectMapParts, "マップパーツを発生", 'v0.0');
+	GenObjectFactory::factory->registerMember('mpar', makeObjectMapParts, TR("マップパーツを発生", "generate MAP PARTS"), 'v0.0');
 }
 
 /**
@@ -201,13 +201,13 @@ void GenObjectMapParts::doGenAge(AgeServer& server)
 {
 	int i;
 
-	server.StartOptionBox("マップパーツ", &mPartKind, 252); // Map Parts
+	server.StartOptionBox(TR("マップパーツ", "map parts"), &mPartKind, 252);
 	for (i = 0; i < numKinds; i++) {
 		server.NewOption(kindNames[i], i);
 	}
 	server.EndOptionBox();
 
-	server.StartOptionBox("シェイプ", &mShapeIndex, 252); // Shape
+	server.StartOptionBox(TR("シェイプ", "shape"), &mShapeIndex, 252);
 	for (i = 0; i < numShapes; i++) {
 		server.NewOption(shapeNames[i], i);
 	}
@@ -217,18 +217,18 @@ void GenObjectMapParts::doGenAge(AgeServer& server)
 	server.EndOptionBox();
 
 	server.setOnChange(new Delegate1<GenObjectMapParts, AgeServer&>(this, refreshSection));
-	server.StartOptionBox("移動形態", &mUseStartOffset, 252); // "movement type"
-	server.NewOption("固定", 0);                              // "Fixed"
-	server.NewOption("ライン", 1);                            // "Line"
+	server.StartOptionBox(TR("移動形態", "movement type"), &mUseStartOffset, 252);
+	server.NewOption(TR("固定", "Fixed"), 0);
+	server.NewOption(TR("ライン", "Line"), 1);
 	server.EndOptionBox();
 	server.setOnChange((IDelegate*)nullptr);
 
 	if (mUseStartOffset == 1) {
-		server.NewLabel("始点オフセット"); // "Starting point offset"
+		server.NewLabel(TR("始点オフセット", "Starting point offset"));
 		server.NewEditor("x", &mStartPosition.x, -1000.0f, 1000.0f, 320);
 		server.NewEditor("y", &mStartPosition.y, -1000.0f, 1000.0f, 320);
 		server.NewEditor("z", &mStartPosition.z, -1000.0f, 1000.0f, 320);
-		server.NewLabel("終点オフセット"); // "End point offset"
+		server.NewLabel(TR("終点オフセット", "End point offset"));
 		server.NewEditor("x", &mEndPosition.x, -1000.0f, 1000.0f, 320);
 		server.NewEditor("y", &mEndPosition.y, -1000.0f, 1000.0f, 320);
 		server.NewEditor("z", &mEndPosition.z, -1000.0f, 1000.0f, 320);

@@ -173,12 +173,12 @@ TAIkabekuiBParameters::TAIkabekuiBParameters()
 	int j                           = TAIkabekuiBFloatParms::BridgeAttackRange;
 	ParaMultiParameters* multiP     = mParameters;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
-	fParams[j++].init("壁食いポイントの大きさ", 0.0f, 1000.0f); // 'Size of wall bite point'
-	fParams[j++].init("壁食いダメージ", 0.0f, 100.0f);          // 'wall eating damage'
-	fParams[j++].init("潜るまでの時間（秒）", 0.0f, 100.0f);    // 'Time until diving (sec)'
-	fParams[j++].init("スリープ時間（秒）", 0.0f, 100.0f);      // 'Sleep Time (seconds)'
-	fParams[j++].init("ピキ攻撃判定サイズ", 0.0f, 100.0f);      // 'Piki attack detection size'
-	fParams[j++].init("ナビ攻撃判定サイズ", 0.0f, 100.0f);      // 'Navi attack detection size'
+	fParams[j++].init(TR("壁食いポイントの大きさ", "Size of wall bite point"), 0.0f, 1000.0f);
+	fParams[j++].init(TR("壁食いダメージ", "wall eating damage"), 0.0f, 100.0f);
+	fParams[j++].init(TR("潜るまでの時間（秒）", "Time until diving (sec)"), 0.0f, 100.0f);
+	fParams[j++].init(TR("スリープ時間（秒）", "Sleep Time (seconds)"), 0.0f, 100.0f);
+	fParams[j++].init(TR("ピキ攻撃判定サイズ", "Piki attack detection size"), 0.0f, 100.0f);
+	fParams[j++].init(TR("ナビ攻撃判定サイズ", "Navi attack detection size"), 0.0f, 100.0f);
 
 	multiP->setF(TAIkabekuiBFloatParms::BridgeAttackRange, 8.0f);
 	multiP->setF(TAIkabekuiBFloatParms::BridgeDamage, 1.0f);

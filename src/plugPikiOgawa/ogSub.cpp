@@ -107,7 +107,7 @@ bool getStringCVS(char* outBuffer, immut char* cvsString, short n)
 		cvsString++;
 		bufSizeRemain--;
 		if (bufSizeRemain < 0) {
-			PRINT("文字列が%d文字を超えました。\n", CVS_BUFSIZE); // 'the string exceeds %d characters.'
+			PRINT(TR("文字列が%d文字を超えました。\n", "the string exceeds %d characters.\n"), CVS_BUFSIZE);
 			return true;
 		}
 	}

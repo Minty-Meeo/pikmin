@@ -23,7 +23,7 @@ DEFINE_PRINT("genPellet")
  * @note UNUSED Size: 000070
  */
 GenObjectPellet::GenObjectPellet()
-    : GenObject('pelt', "ペレットをうむ")
+    : GenObject('pelt', TR("ペレットをうむ", "create PELLET"))
 {
 	mIndex = 0;
 }
@@ -41,7 +41,7 @@ static GenObject* makeObjectPellet()
  */
 void GenObjectPellet::initialise()
 {
-	GenObjectFactory::factory->registerMember('pelt', makeObjectPellet, "ペレットをうむ", 'v0.0');
+	GenObjectFactory::factory->registerMember('pelt', makeObjectPellet, TR("ペレットをうむ", "create PELLET"), 'v0.0');
 }
 
 /**
@@ -107,7 +107,7 @@ Creature* GenObjectPellet::birth(BirthInfo& info)
 
 void GenObjectPellet::doGenAge(AgeServer& server)
 {
-	server.StartOptionBox("ペレット", &reinterpret_cast<int&>(&mPelletId.mId), 252);
+	server.StartOptionBox(TR("ペレット", "Pellet"), &reinterpret_cast<int&>(&mPelletId.mId), 252);
 	for (int i = 0; i < pelletMgr->getNumConfigs(); i++) {
 		PelletConfig* config = pelletMgr->getConfigFromIdx(i);
 		server.NewOption(config->mPelletName().mString, config->mPelletId.mId);

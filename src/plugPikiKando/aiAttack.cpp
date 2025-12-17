@@ -461,7 +461,7 @@ void ActJumpAttack::procCollideMsg(Piki* piki, MsgCollide* msg)
 	PRINT_KANDO("JUMP STICK ###\n");
 
 	if (!msg->mEvent.mColliderPart) {
-		PRINT("ざまし! ta no coll part\n"); // 'alarm clock! ta no coll part'
+		PRINT(TR("ざまし! ta no coll part\n", "sorry! ta no coll part\n"));
 		return;
 	}
 
@@ -481,15 +481,17 @@ void ActJumpAttack::procCollideMsg(Piki* piki, MsgCollide* msg)
 	} else {
 		if (msg->mEvent.mColliderPart->isCollisionType() || msg->mEvent.mColliderPart->isTubeType()) {
 			if (msg->mEvent.mColliderPart->isStickable()) {
-				PRINT_KANDO(" stick to 球 or チューブ\n"); // 'stick to ball or tube'
+				PRINT_KANDO(TR(" stick to 球 or チューブ\n", " stick to sphere or tube\n"));
 				piki->startStickObject(msg->mEvent.mCollider, msg->mEvent.mColliderPart, -1, 0.0f);
 			} else {
-				PRINT_KANDO("try to stick to coll-sphere (%s:code %s): いまはくっっつかない\n", // 'it doesn't stick now'
+				PRINT_KANDO(TR("try to stick to coll-sphere (%s:code %s): いまはくっっつかない\n",
+				               "try to stick to coll-sphere (%s:code %s): not right now\n"),
 				            msg->mEvent.mColliderPart->mCollInfo->mId.mStringID, msg->mEvent.mColliderPart->mCollInfo->mCode.mStringID);
 				return;
 			}
 		} else {
-			PRINT_KANDO("try to stick %s : いみない \n", msg->mEvent.mColliderPart->mCollInfo->mId.mStringID); // 'no point'
+			PRINT_KANDO(TR("try to stick %s : いみない \n", "try to stick %s : pointless \n"),
+			            msg->mEvent.mColliderPart->mCollInfo->mId.mStringID);
 			return;
 		}
 	}
@@ -692,7 +694,7 @@ int ActJumpAttack::exec()
 					if (stickObj->stimulate(attack)) {
 						PRINT("ATTACK SUCCESS\n");
 						if (stickObj->isFlying()) {
-							PRINT("飛んでいるやつに攻撃！！！\n"); // 'Attack the flying thing!!!' HAHA
+							PRINT(TR("飛んでいるやつに攻撃！！！\n", "ATTACK THE FLYING THING!!!\n")); // HAHA
 						}
 
 						attackHit();

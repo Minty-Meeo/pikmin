@@ -609,14 +609,14 @@ TAIdororoParameters::TAIdororoParameters()
 	ParaParameterInfo<int>* iParams = multiP->mIntParams->mParaInfo;
 	ParaParameterInfo<f32>* fParams = multiP->mFloatParams->mParaInfo;
 	int j                           = TPF_COUNT;
-	fParams[j++].init("最短寿命（秒）", 0.0f, 1200.0f);              // 'min lifespan (sec)'
-	fParams[j++].init("寿命乱数（秒）", 0.0f, 1200.0f);              // 'random lifespan (sec)'
-	fParams[j++].init("歩く速度を遅くする最大ピキ数", 0.0f, 100.0f); // 'max num steps to slow down walking speed'
-	fParams[j++].init("歩く速度が遅くなる最大％", 0.0f, 1.0f);       // 'max % walking speed slower'
-	fParams[j++].init("ウエイト（秒）", 0.0f, 30.0f);                // 'wait (sec)'
+	fParams[j++].init(TR("最短寿命（秒）", "min lifespan (sec)"), 0.0f, 1200.0f);
+	fParams[j++].init(TR("寿命乱数（秒）", "random lifespan (sec)"), 0.0f, 1200.0f);
+	fParams[j++].init(TR("歩く速度を遅くする最大ピキ数", "max num steps to slow down walking speed"), 0.0f, 100.0f);
+	fParams[j++].init(TR("歩く速度が遅くなる最大％", "max % walking speed slower"), 0.0f, 1.0f);
+	fParams[j++].init(TR("ウエイト（秒）", "wait (sec)"), 0.0f, 30.0f);
 
 	j = TPI_COUNT;
-	iParams[j++].init("ピクミンを殺す最大数", 0, 100); // 'max num pikmin killed'
+	iParams[j++].init(TR("ピクミンを殺す最大数", "max num pikmin killed"), 0, 100);
 
 	multiP->setF(DOROROPF_MinLifespan, 240.0f);
 	multiP->setF(DOROROPF_RandomLifespan, 30.0f);

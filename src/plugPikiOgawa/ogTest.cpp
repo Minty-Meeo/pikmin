@@ -471,9 +471,9 @@ void OgTestScreen::draw(Graphics& gfx)
 
 		char scrnSelectorText[PATH_MAX];
 #if defined(VERSION_GPIP01)
-		sprintf(scrnSelectorText, "２Ｄ Screen checker"); // '2D screen selector'
+		sprintf(scrnSelectorText, TR("２Ｄ Screen checker", "2D Screen checker"));
 #else
-		sprintf(scrnSelectorText, "２Ｄスクリーン・セレクター"); // '2D screen selector'
+		sprintf(scrnSelectorText, TR("２Ｄスクリーン・セレクター", "2D Screen checker"));
 #endif
 		gfx.texturePrintf(mFont, 320 - mFont->stringWidth(scrnSelectorText) / 2, 20, scrnSelectorText);
 
@@ -483,29 +483,29 @@ void OgTestScreen::draw(Graphics& gfx)
 		char optionsTexts[11][PATH_MAX];
 
 #if defined(VERSION_GPIP01)
-		sprintf(optionsTexts[0], "title (%d)", mTitleMode);              // 'Title (%d)'
-		sprintf(optionsTexts[1], "tutorial (%d)", mTutorialMode);        // 'Tutorial (%d)'
-		sprintf(optionsTexts[2], "save select (%d)", mSaveMode);         // 'Save Select (%d)'
-		sprintf(optionsTexts[3], "test (%d)", mMapMode);                 // 'Test (%d)'
-		sprintf(optionsTexts[4], "memory check(%d)", mMemChkMode);       // 'Memory check(%d)'
-		sprintf(optionsTexts[5], "check & select(%d)", mFileChkSelMode); // 'Check  and Select (%d)'
-		sprintf(optionsTexts[6], "diary (%d)", mDiaryMode);              // 'Diary (%d)'
-		sprintf(optionsTexts[7], "result");                              // 'Results'
-		sprintf(optionsTexts[8], "pause (%d)", mChallengeModePause);     // 'Pause (%d)'
-		sprintf(optionsTexts[9], "total");                               // 'Total Score'
-		sprintf(optionsTexts[10], "start");                              // 'Start'
+		sprintf(optionsTexts[0], "title (%d)", mTitleMode);
+		sprintf(optionsTexts[1], "tutorial (%d)", mTutorialMode);
+		sprintf(optionsTexts[2], "save select (%d)", mSaveMode);
+		sprintf(optionsTexts[3], "test (%d)", mMapMode);
+		sprintf(optionsTexts[4], "memory check(%d)", mMemChkMode);
+		sprintf(optionsTexts[5], "check & select(%d)", mFileChkSelMode);
+		sprintf(optionsTexts[6], "diary (%d)", mDiaryMode);
+		sprintf(optionsTexts[7], "result");
+		sprintf(optionsTexts[8], "pause (%d)", mChallengeModePause);
+		sprintf(optionsTexts[9], "total");
+		sprintf(optionsTexts[10], "start");
 #else
-		sprintf(optionsTexts[0], "タイトル (%d)", mTitleMode);               // 'Title (%d)'
-		sprintf(optionsTexts[1], "チュートリアル (%d)", mTutorialMode);      // 'Tutorial (%d)'
-		sprintf(optionsTexts[2], "セーブセレクト (%d)", mSaveMode);          // 'Save Select (%d)'
-		sprintf(optionsTexts[3], "テスト (%d)", mMapMode);                   // 'Test (%d)'
-		sprintf(optionsTexts[4], "メモリーチェック(%d)", mMemChkMode);       // 'Memory check(%d)'
-		sprintf(optionsTexts[5], "チェック＆セレクト(%d)", mFileChkSelMode); // 'Check  and Select (%d)'
-		sprintf(optionsTexts[6], "日記 (%d)", mDiaryMode);                   // 'Diary (%d)'
-		sprintf(optionsTexts[7], "リザルト");                                // 'Results'
-		sprintf(optionsTexts[8], "ポーズ (%d)", mChallengeModePause);        // 'Pause (%d)'
-		sprintf(optionsTexts[9], "トータル成績");                            // 'Total Score'
-		sprintf(optionsTexts[10], "スタート");                               // 'Start'
+		sprintf(optionsTexts[0], TR("タイトル (%d)", "title (%d)"), mTitleMode);
+		sprintf(optionsTexts[1], TR("チュートリアル (%d)", "tutorial (%d)"), mTutorialMode);
+		sprintf(optionsTexts[2], TR("セーブセレクト (%d)", "save select (%d)"), mSaveMode);
+		sprintf(optionsTexts[3], TR("テスト (%d)", "test (%d)"), mMapMode);
+		sprintf(optionsTexts[4], TR("メモリーチェック(%d)", "memory check(%d)"), mMemChkMode);
+		sprintf(optionsTexts[5], TR("チェック＆セレクト(%d)", "check & select(%d)"), mFileChkSelMode);
+		sprintf(optionsTexts[6], TR("日記 (%d)", "diary (%d)"), mDiaryMode);
+		sprintf(optionsTexts[7], TR("リザルト", "result"));
+		sprintf(optionsTexts[8], TR("ポーズ (%d)", "pause (%d)"), mChallengeModePause);
+		sprintf(optionsTexts[9], TR("トータル成績", "total"));
+		sprintf(optionsTexts[10], TR("スタート", "start"));
 #endif
 
 		for (int i = 0; i < 11; i++) {
@@ -529,9 +529,9 @@ void OgTestScreen::draw(Graphics& gfx)
 		ogScrMessageMgr* msgMgr = mTutorialMgr->getScrMsgMgr();
 		char tutorialText[PATH_MAX];
 #if defined(VERSION_GPIP01)
-		sprintf(tutorialText, "<<< tutorial >>> tx(%d)", msgMgr->getTxtLineMax()); // '<<< Tutorial >>> Number of tx?? (%d)'
+		sprintf(tutorialText, "<<< tutorial >>> tx(%d)", msgMgr->getTxtLineMax());
 #else
-		sprintf(tutorialText, "<<< チュ−トリアル >>> tx??の数(%d個)", msgMgr->getTxtLineMax()); // '<<< Tutorial >>> Number of tx?? (%d)'
+		sprintf(tutorialText, TR("<<< チュ−トリアル >>> tx??の数(%d個)", "<<< tutorial >>> tx(%d)"), msgMgr->getTxtLineMax());
 #endif
 		gfx.texturePrintf(mFont, 30, 20, tutorialText);
 		gfx.texturePrintf(mFont, 30, 40, msgMgr->getPageInfo()->mScreenResourcePath);

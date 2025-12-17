@@ -759,15 +759,15 @@ TAImiurinParameters::TAImiurinParameters()
 	ParaParameterInfo<int>* iParams = mParameters->mIntParams->mParaInfo;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
 	int j                           = TPI_COUNT;
-	iParams[j++].init("最大引っ付きピキ", 0, 100);             // 'max stick piki'
-	iParams[j++].init("振り払い発生打撃数", 0, 100);           // 'number of shake-off hits'
-	iParams[j++].init("リラックスする花ピクミンの数", 0, 100); // 'relaxing flower pikmin number'
+	iParams[j++].init(TR("最大引っ付きピキ", "max stick piki"), 0, 100);
+	iParams[j++].init(TR("振り払い発生打撃数", "number of shake-off hits"), 0, 100);
+	iParams[j++].init(TR("リラックスする花ピクミンの数", "relaxing flower pikmin number"), 0, 100);
 
 	j = TPF_COUNT;
-	fParams[j++].init("リラックスの長さ（秒）", 0.0f, 60.0f);  // 'relax length (sec)'
-	fParams[j++].init("目を回す時間（秒）", 0.0f, 60.0f);      // 'eye rolling time (sec)'
-	fParams[j++].init("ナビをチェックする割合", 0.0f, 100.0f); // 'checking navi percent'
-	fParams[j++].init("怒り時の回転速度", 0.0f, PI);           // 'angry rotation speed'
+	fParams[j++].init(TR("リラックスの長さ（秒）", "relax length (sec)"), 0.0f, 60.0f);
+	fParams[j++].init(TR("目を回す時間（秒）", "eye rolling time (sec)"), 0.0f, 60.0f);
+	fParams[j++].init(TR("ナビをチェックする割合", "checking navi percent"), 0.0f, 100.0f);
+	fParams[j++].init(TR("怒り時の回転速度", "angry rotation speed"), 0.0f, PI);
 
 	multiP->setI(TAImiurinIntParams::MaxStickPiki, 10);
 	multiP->setI(TAImiurinIntParams::ShakeOffHitCount, 30);

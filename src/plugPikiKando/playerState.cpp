@@ -615,7 +615,7 @@ void PlayerState::init()
 	if (!preloadUFO) {
 		memStat->start("pellet");
 		pelletMgr = new PelletMgr(mapMgr);
-		gameflow.addGenNode("ペレットマネージャ", pelletMgr);
+		gameflow.addGenNode(TR("ペレットマネージャ", "pelletMgr"), pelletMgr);
 		memStat->end("pellet");
 
 		memStat->start("pellet");
@@ -1013,7 +1013,7 @@ void PlayerState::ufoAssignStart()
 {
 	UfoParts* parts = mCurrentRepairingPart;
 	if (!parts) {
-		PRINT("after motion を再生すべき ?\n"); // Should I play after motion?
+		PRINT(TR("after motion を再生すべき ?\n", "Should I play after motion?\n"));
 		return;
 	}
 

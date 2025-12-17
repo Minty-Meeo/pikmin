@@ -42,7 +42,7 @@ zen::DrawMenuBase::DrawMenuBase(immut char* bloFileName, bool useAlphaMgr, bool 
 
 	mOptionCount = i;
 	if (i == 0) {
-		ERROR("セレクトアイコンペインがありませんなァ。逝ってよし"); // 'there is no select icon pane. good riddance' lol
+		ERROR(TR("セレクトアイコンペインがありませんなァ。逝ってよし", "there is no select icon pane. go away")); // lol
 	}
 
 	mMenuItems = new DrawMenuItem[mOptionCount];

@@ -32,9 +32,9 @@ public:
 	struct Parms : public Parameters {
 		Parms()
 		    : Parameters("Navi::Parms")
-		    , mFrontOffset(this, 30.0f, 0.0f, 100.0f, "p00", "先頭オフセット")         // 'front offset'
-		    , mLengthLimit(this, 150.0f, 10.0f, 1000.0f, "p01", "長さリミット")        // 'length limit'
-		    , mMaxPosSize(this, 12.0f, 1.0f, 50.0f, "p02", "ポジションの大きさ(最大)") // 'position size (maximum)'
+		    , mFrontOffset(this, 30.0f, 0.0f, 100.0f, "p00", TR("先頭オフセット", "Front Offset"))
+		    , mLengthLimit(this, 150.0f, 10.0f, 1000.0f, "p01", TR("長さリミット", "Length Limit"))
+		    , mMaxPosSize(this, 12.0f, 1.0f, 50.0f, "p02", TR("ポジションの大きさ(最大)", "Position Size (Max)"))
 		{
 		}
 

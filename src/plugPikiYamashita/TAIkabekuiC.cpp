@@ -459,16 +459,16 @@ TAIkabekuiCParameters::TAIkabekuiCParameters()
 	int j                           = TAIkabekuiCFloatParms::BridgeAttackRange;
 	ParaMultiParameters* multiP     = mParameters;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
-	fParams[j++].init("壁食いポイントの大きさ", 0.0f, 1000.0f);              // 'Size of wall bite point'
-	fParams[j++].init("壁食いダメージ", 0.0f, 100.0f);                       // 'wall eating damage'
-	fParams[j++].init("空中に逃げる時のライフのパーセンテージ", 0.0f, 1.0f); // 'Life percentage when fleeing into the air'
-	fParams[j++].init("地上に降りる時のライフのパーセンテージ", 0.0f, 1.0f); // 'Life percentage when descending to the ground'
-	fParams[j++].init("滞空中のｙ軸方向の速度", 0.0f, 1000.0f);              // 'Y-axis velocity while airborne'
-	fParams[j++].init("離陸する時のｙ軸方向の速度", 0.0f, 1000.0f);          // 'Velocity in the y-axis direction when taking off'
-	fParams[j++].init("潜るまでの時間（秒）", 0.0f, 100.0f);                 // 'Time until diving (sec)'
-	fParams[j++].init("スリープ時間（秒）", 0.0f, 100.0f);                   // 'Sleep Time (seconds)'
-	fParams[j++].init("ピキ攻撃判定サイズ", 0.0f, 100.0f);                   // 'Piki attack detection size'
-	fParams[j++].init("ナビ攻撃判定サイズ", 0.0f, 100.0f);                   // 'Navi attack detection size'
+	fParams[j++].init(TR("壁食いポイントの大きさ", "Size of wall bite point"), 0.0f, 1000.0f);
+	fParams[j++].init(TR("壁食いダメージ", "wall eating damage"), 0.0f, 100.0f);
+	fParams[j++].init(TR("空中に逃げる時のライフのパーセンテージ", "Life percentage when fleeing into the air"), 0.0f, 1.0f);
+	fParams[j++].init(TR("地上に降りる時のライフのパーセンテージ", "Life percentage when descending to the ground"), 0.0f, 1.0f);
+	fParams[j++].init(TR("滞空中のｙ軸方向の速度", "Y-axis velocity while airborne"), 0.0f, 1000.0f);
+	fParams[j++].init(TR("離陸する時のｙ軸方向の速度", "Velocity in the y-axis direction when taking off"), 0.0f, 1000.0f);
+	fParams[j++].init(TR("潜るまでの時間（秒）", "Time until diving (sec)"), 0.0f, 100.0f);
+	fParams[j++].init(TR("スリープ時間（秒）", "Sleep Time (seconds)"), 0.0f, 100.0f);
+	fParams[j++].init(TR("ピキ攻撃判定サイズ", "Piki attack detection size"), 0.0f, 100.0f);
+	fParams[j++].init(TR("ナビ攻撃判定サイズ", "Navi attack detection size"), 0.0f, 100.0f);
 
 	multiP->setF(TAIkabekuiCFloatParms::BridgeAttackRange, 8.0f);
 	multiP->setF(TAIkabekuiCFloatParms::BridgeDamage, 1.0f);

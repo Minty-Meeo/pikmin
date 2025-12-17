@@ -305,22 +305,22 @@ void ContainerWin::doRender(Graphics& gfx)
 	switch (_60) {
 	case 1:
 	{
-		sprintf(buffer, "ピキをだす？");
+		sprintf(buffer, TR_TODO("ピキをだす？"));
 		break;
 	}
 	case -1:
 	{
-		sprintf(buffer, "ピキをいれる？");
+		sprintf(buffer, TR_TODO("ピキをいれる？"));
 		break;
 	}
 	case 0:
 	{
-		sprintf(buffer, "ピキをだす？いれる？");
+		sprintf(buffer, TR_TODO("ピキをだす？いれる？"));
 		break;
 	}
 	default:
 	{
-		sprintf(buffer, "なにもできません");
+		sprintf(buffer, TR_TODO("なにもできません"));
 		break;
 	}
 	}
@@ -568,17 +568,17 @@ void ResultWin::doRender(Graphics& gfx)
 	char buffer[64];
 
 	printStart(gfx);
-	printcentre(gfx, 32, "きょうのけっか"); // "Today's Results"
+	printcentre(gfx, 32, TR("きょうのけっか", "Today's Results"));
 
-	printleft(gfx, 90, "とったピキ"); // "Picked Pikis"
+	printleft(gfx, 90, TR("とったピキ", "Picked Pikis"));
 	sprintf(buffer, "%d", flowCont.mClearStatePikiCount);
 	printright(gfx, 90, buffer);
 
-	printleft(gfx, 130, "しんだピキ"); // "Dead Pikis"
+	printleft(gfx, 130, TR("しんだピキ", "Dead Pikis"));
 	sprintf(buffer, "%d", flowCont._258);
 	printright(gfx, 130, buffer);
 
-	printleft(gfx, 170, "ペレット"); // "Pellet"
+	printleft(gfx, 170, TR("ペレット", "Pellet"));
 	sprintf(buffer, "%d", flowCont._254);
 	printright(gfx, 170, buffer);
 }

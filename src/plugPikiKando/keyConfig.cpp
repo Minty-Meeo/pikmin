@@ -32,12 +32,12 @@ void KeyConfig::createInstance()
  */
 KeyConfig::KeyConfig()
 {
-	mThrowKey.set("投げ", KBBTN_A);             // 'throw'
-	mSetCursorKey.set("集合カーソル", KBBTN_B); // 'set cursor'
-	mExtractKey.set("抜き", KBBTN_B);           // 'extract'
-	mAttackKey.set("アタック", KBBTN_A);        // 'attack'
-	mDisbandKey.set("解散", KBBTN_X);           // 'disband'
-	mMenuKey.set("メニュー", KBBTN_Y);          // 'menu'
+	mThrowKey.set(TR("投げ", "throw"), KBBTN_A);
+	mSetCursorKey.set(TR("集合カーソル", "set cursor"), KBBTN_B);
+	mExtractKey.set(TR("抜き", "extract"), KBBTN_B);
+	mAttackKey.set(TR("アタック", "attack"), KBBTN_A);
+	mDisbandKey.set(TR("解散", "disband"), KBBTN_X);
+	mMenuKey.set(TR("メニュー", "menu"), KBBTN_Y);
 
 	load("parms/", "key.bin", 1);
 }

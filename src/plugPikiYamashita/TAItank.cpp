@@ -303,10 +303,10 @@ TAItankParameters::TAItankParameters()
 	ParaMultiParameters* multiP     = mParameters;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
 	int j                           = TPF_COUNT;
-	fParams[j++].init("炎攻撃時離れる距離", 0.0f, 1000.0f);    // 'distance to move away when attacking with fire'
-	fParams[j++].init("炎攻撃のアニメ速度", 0.0f, 300.0f);     // 'fire attack anim speed'
-	fParams[j++].init("後退り速度", 0.0f, 1000.0f);            // 'reverse speed'
-	fParams[j++].init("パトロールタイムアウト", 0.0f, 100.0f); // 'patrol timeout'
+	fParams[j++].init(TR("炎攻撃時離れる距離", "distance to move away when attacking with fire"), 0.0f, 1000.0f);
+	fParams[j++].init(TR("炎攻撃のアニメ速度", "fire attack anim speed"), 0.0f, 300.0f);
+	fParams[j++].init(TR("後退り速度", "reverse speed"), 0.0f, 1000.0f);
+	fParams[j++].init(TR("パトロールタイムアウト", "patrol timeout"), 0.0f, 100.0f);
 
 	multiP->setF(TAItankFloatParams::StepBackAttackDistance, 0.0f);
 	multiP->setF(TAItankFloatParams::FireAttackAnimSpeed, 50.0f);

@@ -176,9 +176,9 @@ int ActRandomBoid::exec()
 }
 
 static const char* stateName[] = {
-	"ランダム", // 'random'
+	TR("ランダム", "Random"),
 	"Boid",
-	"停止", // 'stop'
+	TR("停止", "Stop"),
 };
 
 /**

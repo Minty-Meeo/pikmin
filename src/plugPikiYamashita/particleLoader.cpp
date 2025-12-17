@@ -25,7 +25,7 @@ u8* zen::particleLoader::load(immut char* fileName, bool p2)
 
 	u8* data = pmFind(fileName);
 	if (data) {
-		PRINT("すでにロードされています。\n"); // 'already loaded.'
+		PRINT(TR("すでにロードされています。\n", "already loaded.\n"));
 	} else {
 		RandomAccessStream* file = gsys->openFile(fileName, p2);
 		if (file) {

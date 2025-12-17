@@ -95,7 +95,7 @@ void ChannelMgr::start(int idx, f32* valuePtr)
 		if (*valuePtr < 0.0f) {
 #if defined(VERSION_GPIJ01) || defined(VERSION_DPIJ01_PIKIDEMO)
 #else
-			ERROR("変な値が入ってます"); // 'there is a weird value' (lol)
+			ERROR(TR("変な値が入ってます", "there is a weird value")); // lol
 #endif
 		}
 

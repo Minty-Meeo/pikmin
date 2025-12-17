@@ -32,14 +32,14 @@ static GenObject* makeObjectTeki()
  */
 void GenObjectTeki::initialise()
 {
-	GenObjectFactory::factory->registerMember('teki', &makeObjectTeki, "敵を発生", 10);
+	GenObjectFactory::factory->registerMember('teki', &makeObjectTeki, TR("敵を発生", "generate TEKI"), 10);
 }
 
 /**
  * @todo: Documentation
  */
 GenObjectTeki::GenObjectTeki()
-    : GenObject('teki', "敵を生む") // 'create enemies'
+    : GenObject('teki', TR("敵を生む", "create TEKI"))
 {
 	mTekiType    = TEKI_Frog;
 	mPersonality = new TekiPersonality();
@@ -120,7 +120,7 @@ Creature* GenObjectTeki::birth(BirthInfo& info)
 
 void GenObjectTeki::doGenAge(AgeServer& server)
 {
-	server.StartOptionBox("敵", &mTekiType, 252);
+	server.StartOptionBox(TR("敵", "teki"), &mTekiType, 252);
 	for (int i = 0; i < TEKI_TypeCount; i++) {
 		server.NewOption(tekiMgr->getTypeName(i), i);
 	}

@@ -382,7 +382,7 @@ struct GenObjectActor : public GenObject {
 class GenObjectBoss : public GenObject {
 public:
 	GenObjectBoss()
-	    : GenObject('boss', "ボスを生む") // 'generate a boss'
+	    : GenObject('boss', TR("ボスを生む", "create BOSS"))
 	{
 		mBossID          = 0; // BOSS_Spider
 		mItemIndex       = 0;
@@ -524,12 +524,12 @@ struct GenObjectMapObject : public GenObject {
 class GenObjectMapParts : public GenObject {
 public:
 	GenObjectMapParts()
-	    : GenObject('mpar', "マップパーツを生む")                // 'generate map parts',
-	    , _18(this, 1, 1, 1, "p00", "稼動最低人数")              // 'min number of people required'
-	    , _28(this, 100, 100, 100, "p01", "稼動最大人数")        // 'max number of people required'
-	    , _38(this, 0.0f, 0.0f, 0.0f, "p02", "起動までの時間")   // 'start-up time'
-	    , _48(this, 2.0f, 2.0f, 2.0f, "p04", "終点での停止時間") // 'stop time'
-	    , _58(this, 60.0f, 60.0f, 60.0f, "p03", "スピード")      // 'speed'
+	    : GenObject('mpar', TR("マップパーツを生む", "create MAP PARTS"))
+	    , _18(this, 1, 1, 1, "p00", TR("稼動最低人数", "min number of operators"))
+	    , _28(this, 100, 100, 100, "p01", TR("稼動最大人数", "max number of operators"))
+	    , _38(this, 0.0f, 0.0f, 0.0f, "p02", TR("起動までの時間", "activation time"))
+	    , _48(this, 2.0f, 2.0f, 2.0f, "p04", TR("終点での停止時間", "terminus stop time"))
+	    , _58(this, 60.0f, 60.0f, 60.0f, "p03", TR("スピード", "speed"))
 	{
 		mPartKind       = 0;
 		mShapeIndex     = 0;
@@ -739,8 +739,8 @@ class GenType : public GenBase {
 public:
 	GenType(u32 id, immut char* name)
 	    : GenBase(id, "time type", name)
-	    , mDaysToResurrection(this, 0, 0, 0, "b00", "復活日数") // 'days to resurrection'
-	    , mCarryOver(this, 0, 0, 0, "b01", "キャリーオーバー")  // 'carryover'
+	    , mDaysToResurrection(this, 0, 0, 0, "b00", TR("復活日数", "days to resurrection"))
+	    , mCarryOver(this, 0, 0, 0, "b01", TR("キャリーオーバー", "carry over"))
 	{
 	}
 
@@ -764,8 +764,8 @@ public:
  */
 struct GenTypeAtOnce : public GenType {
 	GenTypeAtOnce()
-	    : GenType('aton', "最初から全部生む")   // 'generate everything from the beginning'
-	    , mMaxCount(this, 1, 0, 0, "p00", "数") // 'number'
+	    : GenType('aton', TR("最初から全部生む", "create all at onset"))
+	    , mMaxCount(this, 1, 0, 0, "p00", TR("数", "number"))
 	{
 	}
 
@@ -785,9 +785,9 @@ struct GenTypeAtOnce : public GenType {
  */
 struct GenTypeInitRand : public GenType {
 	GenTypeInitRand()
-	    : GenType('irnd', "最初から生む（ランダム）") // 'generate from the beginning (random)'
-	    , mMinCount(this, 1, 0, 0, "p00", "最低数")   // 'minimum number'
-	    , mMaxCount(this, 5, 0, 0, "p01", "最高数")   // 'maximum number'
+	    : GenType('irnd', TR("最初から生む（ランダム）", "create at onset (random)"))
+	    , mMinCount(this, 1, 0, 0, "p00", TR("最低数", "min number"))
+	    , mMaxCount(this, 5, 0, 0, "p01", TR("最高数", "max number"))
 	{
 	}
 
@@ -808,10 +808,10 @@ struct GenTypeInitRand : public GenType {
  */
 struct GenTypeOne : public GenType {
 	GenTypeOne()
-	    : GenType('1one', "１つだけうむ")      // 'just one thing'
-	    , _38(this, 0, 0, 0, "p00", "回転(x)") // 'rotation (x)'
-	    , _48(this, 0, 0, 0, "p01", "回転(y)") // 'rotation (y)'
-	    , _58(this, 0, 0, 0, "p02", "回転(z)") // 'rotation (z)'
+	    : GenType('1one', TR("１つだけうむ", "create just 1"))
+	    , _38(this, 0, 0, 0, "p00", TR("回転(x)", "rotation (x)"))
+	    , _48(this, 0, 0, 0, "p01", TR("回転(y)", "rotation (y)"))
+	    , _58(this, 0, 0, 0, "p02", TR("回転(z)", "rotation (z)"))
 	{
 	}
 
@@ -878,7 +878,7 @@ public:
 struct GenAreaCircle : public GenArea {
 	GenAreaCircle()
 	    : GenArea('circ', "inside circle")
-	    , mRadius(this, 50.0f, 0.0f, 0.0f, "p00", "半径") // 'radius'
+	    , mRadius(this, 50.0f, 0.0f, 0.0f, "p00", TR("半径", "radius"))
 	{
 	}
 

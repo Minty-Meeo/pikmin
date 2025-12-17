@@ -420,7 +420,7 @@ void GenObjectPlant::render(Graphics&, Generator*)
 
 void GenObjectPlant::doGenAge(AgeServer& server)
 {
-	server.StartOptionBox("草のタイプ", &mPlantType, 252);
+	server.StartOptionBox(TR("草のタイプ", "Grass Type"), &mPlantType, 252);
 	for (int i = 0; i < PLANT_COUNT; i++) {
 		server.NewOption(plantMgr->getPlantName(i), i);
 	}

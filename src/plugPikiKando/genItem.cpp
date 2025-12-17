@@ -31,11 +31,11 @@ DEFINE_PRINT("genItem")
  * @note UNUSED Size: 000148
  */
 GenObjectItem::GenObjectItem()
-    : GenObject('item', "アイテムを生む")
+    : GenObject('item', TR("アイテムを生む", "create ITEM"))
     , mParameterA(this, 0, 0, 0, "p00", "type")
     , mParameterB(this, 0, 0, 0, "p01", "day")
     , mParameterC(this, 0, 0, 0, "p02", "hour")
-    , mParameterD(this, 3, 3, 3, "p03", "建築段階")
+    , mParameterD(this, 3, 3, 3, "p03", TR_TODO("建築段階"))
 {
 	mObjType = 1;
 	sprintf(mStageName, " ");
@@ -77,7 +77,7 @@ static GenObject* makeObjectItem()
  */
 void GenObjectItem::initialise()
 {
-	GenObjectFactory::factory->registerMember('item', makeObjectItem, "アイテムを発生", 'v0.1');
+	GenObjectFactory::factory->registerMember('item', makeObjectItem, TR("アイテムを発生", "generate ITEM"), 'v0.1');
 }
 
 /**
@@ -296,7 +296,7 @@ void GenObjectItem::doGenAge(AgeServer& server)
 		server.NewEditor("print name", mPrintName, 32);
 	}
 
-	server.StartOptionBox("アイテム", &mObjType, 252); // item
+	server.StartOptionBox(TR("アイテム", "Item"), &mObjType, 252);
 	for (int i = 0; i < itemMgr->getNumTemplates(); i++) {
 		server.NewOption(ObjType::getName(itemMgr->getTemplateID(i)), i);
 	}

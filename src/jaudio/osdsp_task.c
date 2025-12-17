@@ -145,7 +145,7 @@ END_SCOPE_EXTERN_C
 void DsyncFrame2(u32 subframes, u32 dspbufStart, u32 dspbufEnd)
 {
 	if (DSP_prior_yield != TRUE) {
-		Console_printf("Yield中です\n");
+		Console_printf(TR_TODO("Yield中です\n"));
 		sync_stack[0]        = subframes;
 		sync_stack[1]        = dspbufStart;
 		sync_stack[2]        = dspbufEnd;

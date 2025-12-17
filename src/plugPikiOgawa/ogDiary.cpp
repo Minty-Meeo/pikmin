@@ -102,7 +102,7 @@ void zen::ogScrDiaryMgr::draw(Graphics& gfx)
 		gfx.setAuxColour(Colour(255, 255, 150, 255));
 
 		char path[256];
-		sprintf(path, "tx??の数(%d個)", mMesgMgr->getTxtLineMax());
+		sprintf(path, TR_TODO("tx??の数(%d個)"), mMesgMgr->getTxtLineMax());
 		gfx.texturePrintf(mFont, 30, 20, mMesgMgr->getPageInfo()->mScreenResourcePath);
 		gfx.texturePrintf(mFont, 30, 40, path);
 	}

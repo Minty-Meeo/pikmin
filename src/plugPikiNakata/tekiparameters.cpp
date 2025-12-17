@@ -31,7 +31,7 @@ TekiParameters::TekiParameters(int iParamNum, int fParamNum)
 	intParams[j++].init("SPAWN_TYPE", -1, 34);
 	intParams[j++].init("SPAWN_COUNT", 0, 100);
 	intParams[j++].init("ANIMATION_TYPE", 0, 1);
-	intParams[j++].init("死体:CARCASS_SIZE", 0, 2);
+	intParams[j++].init(TR_TODO("死体:CARCASS_SIZE"), 0, 2);
 	intParams[j++].init("MODEL_TYPE", 0, 1);
 	intParams[j++].init("LIGHT_TYPE", 0, 1);
 	intParams[j++].init("SWALLOW_COUNT", 0, 200);

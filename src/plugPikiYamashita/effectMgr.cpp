@@ -685,7 +685,7 @@ EffectMgr::EffectMgr()
     : CoreNode("effectMgr")
 {
 	if (effectMgr) {
-		PRINT("エフェクトマネージャが２度構築されています。逝ってよし\n"); // 'effects manager built twice. go away' lol
+		PRINT(TR("エフェクトマネージャが２度構築されています。逝ってよし\n", "effectMgr is constructed twice. go away\n")); // lol
 		ERROR("effectMgr is constructed twice\n");
 	} else {
 		effectMgr = this;

@@ -219,8 +219,8 @@ TAIhibaAParameters::TAIhibaAParameters()
 	ParaMultiParameters* multiP     = mParameters;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
 	int j                           = TPF_COUNT;
-	fParams[j++].init("待ち時間（秒）", 0.0f, 100.0f); // 'wait time (sec)'
-	fParams[j++].init("攻撃時間（秒）", 0.0f, 100.0f); // 'attack time (sec)'
+	fParams[j++].init(TR("待ち時間（秒）", "wait time (sec)"), 0.0f, 100.0f);
+	fParams[j++].init(TR("攻撃時間（秒）", "attack time (sec)"), 0.0f, 100.0f);
 
 	multiP->setF(TAIhibaAFloatParams::WaitTime, 4.0f);
 	multiP->setF(TAIhibaAFloatParams::AttackTime, 3.0f);

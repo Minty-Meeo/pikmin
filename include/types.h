@@ -153,6 +153,15 @@ typedef int BOOL;
 #define END_SCOPE_EXTERN_C
 #endif
 
+// For opt-in translations of japanese strings, change the below to an `#if 0`.
+#if 1
+#define TR(jpn, eng) jpn
+#else
+#define TR(jpn, eng) eng
+#endif
+
+#define TR_TODO(jpn) TR(jpn, jpn)
+
 // For bugfixes that can fit sub-statement, use this instead of a clunky #if #else #endif.
 #if defined(BUGFIX)
 #define TERNARY_BUGFIX(fixed, buggy) fixed

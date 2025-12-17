@@ -236,8 +236,8 @@ TAIotamaParameters::TAIotamaParameters()
 	ParaMultiParameters* multiP     = mParameters;
 	ParaParameterInfo<f32>* fParams = mParameters->mFloatParams->mParaInfo;
 	int j                           = TPF_COUNT;
-	fParams[j++].init("ウエイト最短時間（秒）", 0.0f, 1200.0f); // 'min wait time (sec)'
-	fParams[j++].init("ウエイト最長時間（秒）", 0.0f, 1200.0f); // 'max wait time (sec)'
+	fParams[j++].init(TR("ウエイト最短時間（秒）", "min wait time (sec)"), 0.0f, 1200.0f);
+	fParams[j++].init(TR("ウエイト最長時間（秒）", "max wait time (sec)"), 0.0f, 1200.0f);
 
 	multiP->setF(TAIotamaFloatParams::MinWaitTime, 1.0f);
 	multiP->setF(TAIotamaFloatParams::MaxWaitTime, 5.0f);

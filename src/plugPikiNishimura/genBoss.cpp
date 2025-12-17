@@ -45,7 +45,7 @@ static GenObject* makeObjectBoss()
  */
 void GenObjectBoss::initialise()
 {
-	GenObjectFactory::factory->registerMember('boss', &makeObjectBoss, "ボスを発生", 2);
+	GenObjectFactory::factory->registerMember('boss', &makeObjectBoss, TR("ボスを発生", "generate BOSS"), 2);
 }
 
 /**
@@ -226,36 +226,36 @@ Creature* GenObjectBoss::birth(BirthInfo& info)
 
 void GenObjectBoss::doGenAge(AgeServer& server)
 {
-	server.StartOptionBox("ボスの種類", &mBossID, 252); // boss type
-	server.NewOption("ダマグモ", 0);
-	server.NewOption("ヘビガラス１", 1);
-	server.NewOption("ヘビガラス２", 7);
-	server.NewOption("スライム", 2);
-	server.NewOption("キングチャッピー", 3);
-	server.NewOption("コガネ", 4);
-	server.NewOption("ポンガシ草", 5);
-	server.NewOption("キングの背中", 6);
-	server.NewOption("間欠泉１", 8);
-	server.NewOption("間欠泉２", 9);
+	server.StartOptionBox(TR("ボスの種類", "boss kind"), &mBossID, 252);
+	server.NewOption(TR_TODO("ダマグモ"), 0);
+	server.NewOption(TR_TODO("ヘビガラス１"), 1);
+	server.NewOption(TR_TODO("ヘビガラス２"), 7);
+	server.NewOption(TR_TODO("スライム"), 2);
+	server.NewOption(TR_TODO("キングチャッピー"), 3);
+	server.NewOption(TR_TODO("コガネ"), 4);
+	server.NewOption(TR_TODO("ポンガシ草"), 5);
+	server.NewOption(TR_TODO("キングの背中"), 6);
+	server.NewOption(TR_TODO("間欠泉１"), 8);
+	server.NewOption(TR_TODO("間欠泉２"), 9);
 	server.EndOptionBox();
 
-	server.StartOptionBox("ペレットの種類", &mItemIndex, 252);
-	server.NewOption("１ペレット", 0);
-	server.NewOption("５ペレット", 1);
-	server.NewOption("１０ペレット", 2);
-	server.NewOption("２０ペレット", 3);
+	server.StartOptionBox(TR_TODO("ペレットの種類"), &mItemIndex, 252);
+	server.NewOption(TR_TODO("１ペレット"), 0);
+	server.NewOption(TR_TODO("５ペレット"), 1);
+	server.NewOption(TR_TODO("１０ペレット"), 2);
+	server.NewOption(TR_TODO("２０ペレット"), 3);
 	server.EndOptionBox();
 
-	server.StartOptionBox("ペレットの色", &mItemColour, 252);
-	server.NewOption("青ペレット", 0);
-	server.NewOption("赤ペレット", 1);
-	server.NewOption("黄ペレット", 2);
-	server.NewOption("ランダム", 3);
+	server.StartOptionBox(TR_TODO("ペレットの色"), &mItemColour, 252);
+	server.NewOption(TR_TODO("青ペレット"), 0);
+	server.NewOption(TR_TODO("赤ペレット"), 1);
+	server.NewOption(TR_TODO("黄ペレット"), 2);
+	server.NewOption(TR_TODO("ランダム"), 3);
 	server.EndOptionBox();
 
 	int i;
 
-	server.StartOptionBox("ペレットの数", &mItemCount, 252);
+	server.StartOptionBox(TR_TODO("ペレットの数"), &mItemCount, 252);
 	for (i = 0; i < 16; i++) {
 		char str[4];
 		int tens = i / 10;
@@ -271,7 +271,7 @@ void GenObjectBoss::doGenAge(AgeServer& server)
 	}
 	server.EndOptionBox();
 
-	server.StartOptionBox("ＵＦＯパーツ", &mPelletConfigIdx, 252);
+	server.StartOptionBox(TR_TODO("ＵＦＯパーツ"), &mPelletConfigIdx, 252);
 	server.NewOption("none", -1);
 	for (i = 0; i < pelletMgr->getNumConfigs(); i++) {
 		PelletConfig* config = pelletMgr->getConfigFromIdx(i);

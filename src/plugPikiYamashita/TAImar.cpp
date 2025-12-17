@@ -624,18 +624,18 @@ TAImarParameters::TAImarParameters()
 	ParaParameterInfo<int>* iParams = multiP->mIntParams->mParaInfo;
 	ParaParameterInfo<f32>* fParams = multiP->mFloatParams->mParaInfo;
 	int j                           = TPI_COUNT;
-	iParams[j++].init("空中振り払いまでの打撃数", 0, 100); // 'num hits before being knocked out of the air'
-	iParams[j++].init("降下する引っ付きピキ数", 0, 100);   // 'descending sticky piki num'
-	iParams[j++].init("離陸する引っ付きピキ数", 0, 100);   // 'num sticky pikis taking off'
+	iParams[j++].init(TR("空中振り払いまでの打撃数", "num hits before being knocked out of the air"), 0, 100);
+	iParams[j++].init(TR("降下する引っ付きピキ数", "descending sticky piki num"), 0, 100);
+	iParams[j++].init(TR("離陸する引っ付きピキ数", "num sticky pikis taking off"), 0, 100);
 
 	j = TPF_COUNT;
-	fParams[j++].init("攻撃位置オフセット", 0.0f, 300.0f);          // 'attack pos offset'
-	fParams[j++].init("突風攻撃当たり円錐角度", 0.0f, 360.0f);      // 'gust attack hit cone angle'
-	fParams[j++].init("突風攻撃モーション速度", 0.0f, 300.0f);      // 'gust attack motion speed'
-	fParams[j++].init("空中振り払いまでの時間（秒）", 0.0f, 30.0f); // 'time to air shake off (sec)'
-	fParams[j++].init("離陸までの時間（秒）", 0.0f, 30.0f);         // 'time until takeoff (sec)'
-	fParams[j++].init("強制的に降下する時間（秒）", 0.0f, 30.0f);   // 'forced descent time (sec)'
-	fParams[j++].init("上下移動の速度", 0.0f, 100.0f);              // 'up and down movement speed'
+	fParams[j++].init(TR("攻撃位置オフセット", "attack pos offset"), 0.0f, 300.0f);
+	fParams[j++].init(TR("突風攻撃当たり円錐角度", "gust attack hit cone angle"), 0.0f, 360.0f); // atari
+	fParams[j++].init(TR("突風攻撃モーション速度", "gust attack motion speed"), 0.0f, 300.0f);
+	fParams[j++].init(TR("空中振り払いまでの時間（秒）", "time to air shake off (sec)"), 0.0f, 30.0f);
+	fParams[j++].init(TR("離陸までの時間（秒）", "time until takeoff (sec)"), 0.0f, 30.0f);
+	fParams[j++].init(TR("強制的に降下する時間（秒）", "forced descent time (sec)"), 0.0f, 30.0f);
+	fParams[j++].init(TR("上下移動の速度", "up and down movement speed"), 0.0f, 100.0f);
 
 	multiP->setI(TAImarIntParams::Unk20, 30);
 	multiP->setI(TAImarIntParams::Unk21, 10);

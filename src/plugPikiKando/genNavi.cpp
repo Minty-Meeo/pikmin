@@ -21,7 +21,7 @@ DEFINE_PRINT("genNavi");
  * @note UNUSED Size: 000060
  */
 GenObjectNavi::GenObjectNavi()
-    : GenObject('navi', "プレイヤー２を生む") // 'generate player 2'
+    : GenObject('navi', TR("プレイヤー２を生む", "create player2"))
 {
 }
 

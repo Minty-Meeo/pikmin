@@ -331,7 +331,7 @@ void MonoInfMgr::saveCard(RandomAccessStream& stream)
 		inf->saveCard(stream);
 	}
 
-	PRINT(" SAVE CARD ***** %d です\n", activeNum); // " SAVE CARD ***** there are %d\n"
+	PRINT(TR(" SAVE CARD ***** %d です\n", " SAVE CARD ***** there are %d\n"), activeNum);
 }
 
 /**
@@ -355,7 +355,7 @@ void MonoInfMgr::loadCard(RandomAccessStream& input)
 		}
 		bi->loadCard(input);
 	}
-	PRINT("*** %d ピキ デス\n", max); // "*** %d Piki Death\n"
+	PRINT(TR("*** %d ピキ デス\n", "*** %d Piki Death\n"), max);
 }
 
 /**

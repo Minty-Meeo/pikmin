@@ -1323,7 +1323,7 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 	if (!preloadUFO) {
 		memStat->start("pellet");
 		pelletMgr = new PelletMgr(mMapMgr);
-		gameflow.addGenNode("ペレットマネージャ", pelletMgr); // 'pellet manager'
+		gameflow.addGenNode(TR("ペレットマネージャ", "pelletMgr"), pelletMgr);
 		memStat->end("pellet");
 	}
 
@@ -1331,7 +1331,7 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 
 	memStat->start("workobj");
 	workObjectMgr = new WorkObjectMgr();
-	gameflow.addGenNode("仕事オブジェマネージャ", workObjectMgr); // 'work object manager'
+	gameflow.addGenNode(TR("仕事オブジェマネージャ", "workObjectMgr"), workObjectMgr);
 	memStat->end("workobj");
 
 	memStat->end("mapMgr");
@@ -1375,7 +1375,7 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 	seMgr = new SeMgr();
 
 	AIConstant::createInstance();
-	gameflow.addGenNode("AI定数", AIConstant::_instance); // 'AI Constants'
+	gameflow.addGenNode(TR("AI定数", "AI Constant"), AIConstant::_instance);
 
 	KeyConfig::createInstance();
 	gameflow.addGenNode("Key Setting", KeyConfig::_instance);
@@ -1401,7 +1401,7 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 	memStat->start("generator");
 	generatorMgr = new GeneratorMgr();
 	generatorMgr->setName("default");
-	gameflow.addGenNode("ジェネレータ(default)", generatorMgr); // 'generator (default)'
+	gameflow.addGenNode(TR("ジェネレータ(default)", "generator (default)"), generatorMgr);
 
 	GenObjectDebug::initialise();
 	GenObjectItem::initialise();
@@ -1417,20 +1417,20 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 
 	onceGeneratorMgr = new GeneratorMgr();
 	onceGeneratorMgr->setName("init");
-	gameflow.addGenNode("ジェネレータ(init)", onceGeneratorMgr); // 'generator (init)'
+	gameflow.addGenNode(TR("ジェネレータ(init)", "generator (init)"), onceGeneratorMgr);
 
 	dailyGeneratorMgr = new GeneratorMgr();
 	dailyGeneratorMgr->setName("daily");
-	gameflow.addGenNode("ジェネレータ(daily)", dailyGeneratorMgr); // 'generator (daily)'
+	gameflow.addGenNode(TR("ジェネレータ(daily)", "generator (daily)"), dailyGeneratorMgr);
 
 	plantGeneratorMgr = new GeneratorMgr();
 	plantGeneratorMgr->setName("plant");
-	gameflow.addGenNode("ジェネレータ(plants)", plantGeneratorMgr); // 'generator (plants)'
+	gameflow.addGenNode(TR("ジェネレータ(plants)", "generator (plants)"), plantGeneratorMgr);
 
 	limitGeneratorMgr = new GeneratorMgr();
 	limitGeneratorMgr->setLimitGenerator(true);
 	limitGeneratorMgr->setName("limit");
-	gameflow.addGenNode("ジェネレータ(limit)", limitGeneratorMgr); // 'generator (limit)'
+	gameflow.addGenNode(TR("ジェネレータ(limit)", "generator (limit)"), limitGeneratorMgr);
 	memStat->end("generator");
 
 	memStat->start("boss");

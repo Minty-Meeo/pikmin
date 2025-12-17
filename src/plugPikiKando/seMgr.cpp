@@ -173,7 +173,7 @@ void SeWin::doRender(Graphics& gfx)
 {
 	char buffer[64];
 	printStart(gfx);
-	printcentre(gfx, 32, "SE テスト"); // "SE Test"
+	printcentre(gfx, 32, TR("SE テスト", "SE Test"));
 	sprintf(buffer, "SE %d", mCurrSeIndex);
 	printcentre(gfx, 80, buffer);
 	SeInfo* info = seMgr->getIndexInfo(mCurrSeIndex);

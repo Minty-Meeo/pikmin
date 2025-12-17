@@ -294,11 +294,11 @@ int WorkObjectMgr::getSize()
  * @note UNUSED Size: 00015C
  */
 GenObjectWorkObject::GenObjectWorkObject()
-    : GenObject('work', "仕事オブジェクト")
+    : GenObject('work', TR("仕事オブジェクト", "Work Object"))
     , mDay(this, 0, 0, MAX_DAYS, "p00", "day")
     , mHour(this, 0, 0, 24, "p01", "hour")
-    , _38(this, 10, 0, 100, "p02", "動かすのに必要なピキ数") // "Number of pikis required to move"
-    , _48(this, 30.0f, 0.0f, 400.0f, "p03", "移動速度")      // "movement speed"
+    , _38(this, 10, 0, 100, "p02", TR("動かすのに必要なピキ数", "Number of pikis required to move"))
+    , _48(this, 30.0f, 0.0f, 400.0f, "p03", TR("移動速度", "movement speed"))
 
 {
 	mObjectType = 0;
@@ -341,7 +341,7 @@ static GenObject* makeObjectWorkObject()
  */
 void GenObjectWorkObject::initialise()
 {
-	GenObjectFactory::factory->registerMember('work', makeObjectWorkObject, "仕事オブジェクトを発生", 'v0.3');
+	GenObjectFactory::factory->registerMember('work', makeObjectWorkObject, TR("仕事オブジェクトを発生", "generate WORK OBJECT"), 'v0.3');
 }
 
 /**
@@ -826,7 +826,7 @@ void HinderRock::update()
 			mState = 2;
 			mWayPoint->setFlag(true);
 			seSystem->playSysSe(SYSSE_WORK_FINISH);
-			PRINT("つきざました！\n"); // 'it's here!'
+			PRINT(TR("つきざました！\n", "it's here!\n"));
 			if (!playerState->mDemoFlags.isFlag(DEMOFLAG_FinishBoxPush)) {
 				PRINT("************ MOVEROCK END *************\n");
 				playerState->mDemoFlags.setFlag(DEMOFLAG_FinishBoxPush, nullptr);
@@ -1055,7 +1055,7 @@ void Bridge::update()
 			mStartWaypoint->setFlag(true);
 			mEndWaypoint->setFlag(true);
 			seSystem->playSysSe(SYSSE_WORK_FINISH);
-			PRINT("橋：完成しました\n"); // 'bridge: completed'
+			PRINT(TR("橋：完成しました\n", "bridge: completed\n"));
 			playerState->mResultFlags.setOn(zen::RESFLAG_BrokenBridge);
 		}
 	}
@@ -1494,7 +1494,7 @@ bool InteractBreak::actBridge(Bridge* bridge) immut
 			bridge->mStageProgressList[i] = 0.0f;
 		}
 
-		PRINT("こわした！ by やましたさん\n"); // 'I broke it! by Yamashita-san'
+		PRINT(TR("こわした！ by やましたさん\n", "I broke it! by Yamashita-san\n"));
 
 		bridge->mStartWaypoint->setFlag(false);
 		bridge->mEndWaypoint->setFlag(false);
@@ -1532,13 +1532,13 @@ void GenObjectWorkObject::doGenAge(AgeServer& server)
 {
 	int i;
 
-	server.StartOptionBox("仕事オブジェクト", &mObjectType, 252);
+	server.StartOptionBox(TR("仕事オブジェクト", "Work Object"), &mObjectType, 252);
 	for (i = 0; i < 2; i++) {
 		server.NewOption(workObjectMgr->getName(i), i);
 	}
 	server.EndOptionBox();
 
-	server.StartOptionBox("シェイプ", &mShapeType, 252);
+	server.StartOptionBox(TR_TODO("シェイプ"), &mShapeType, 252);
 	for (i = 0; i < 5; i++) {
 		server.NewOption(workObjectMgr->getShapeName(i), i);
 	}
