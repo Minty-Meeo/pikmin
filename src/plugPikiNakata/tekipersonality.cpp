@@ -186,7 +186,7 @@ void TekiPersonality::genAge(AgeServer& server)
 	server.NewOption("random", -1);
 	server.EndOptionBox();
 
-	server.StartOptionBox("item", (int*)&mID.mId, 252);
+	server.StartOptionBox("item", &reinterpret_cast<int&>(mID.mId), 252);
 	for (int i = 0; i < pelletMgr->getNumConfigs(); i++) {
 		PelletConfig* config = pelletMgr->getConfigFromIdx(i);
 		server.NewOption(config->mPelletName().mString, config->mPelletId.mId);

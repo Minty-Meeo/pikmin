@@ -708,7 +708,7 @@ public:
 	Parm<int> mHour;              // _28
 	Parm<int> _38;                // _38
 	Parm<f32> _48;                // _48
-	s32 mObjectType;              // _58
+	int mObjectType;              // _58
 	int mShapeType;               // _5C
 	Vector3f mHinderRockPosition; // _60, hinderrock position (or just position?)
 };

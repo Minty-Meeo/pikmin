@@ -45,7 +45,7 @@ void ActShoot::init(Creature* target)
 		mTargetIsPlayer = true;
 	} else {
 		mNavi             = nullptr;
-		mTargetObjectPool = 0;
+		mTargetObjectPool = nullptr;
 		mTargetIsPlayer   = false;
 		newTarget         = target;
 	}

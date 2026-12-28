@@ -255,7 +255,7 @@ void Jac_EventFrameCheck(void)
 /**
  * @TODO: Documentation
  */
-void Jac_UpdateCamera(struct SVector_* listenerPos, struct SVector_* listenerDir)
+void Jac_UpdateCamera(SVector_* listenerPos, SVector_* listenerDir)
 {
 	SEvent_* event;
 	u32 i;
@@ -304,7 +304,7 @@ void Jac_UpdateCamera(struct SVector_* listenerPos, struct SVector_* listenerDir
 /**
  * @TODO: Documentation
  */
-int Jac_CreateEvent(u32 eventType, struct SVector_* eventPos)
+int Jac_CreateEvent(u32 eventType, SVector_* eventPos)
 {
 	u32 i;
 	u32 idx;
@@ -361,7 +361,7 @@ int Jac_CreateEvent(u32 eventType, struct SVector_* eventPos)
 /**
  * @TODO: Documentation
  */
-BOOL Jac_UpdateEventPosition(int idx, struct SVector_* eventPos)
+BOOL Jac_UpdateEventPosition(int idx, SVector_* eventPos)
 {
 	if (idx == -1) {
 		return FALSE;

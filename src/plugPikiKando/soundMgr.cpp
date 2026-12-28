@@ -473,7 +473,7 @@ void SeContext::createEvent(int eventType)
 {
 	mEventType = eventType;
 	seSystem->calcCameraPos(getPos(), mSourceListenerOffset);
-	mEventHandle = seSystem->createEvent(this, mEventType, (SVector_*)&mSourceListenerOffset);
+	mEventHandle = seSystem->createEvent(this, mEventType, &reinterpret_cast<SVector_&>(mSourceListenerOffset));
 }
 
 /**
@@ -517,7 +517,7 @@ void SeContext::update()
 		return;
 	}
 	seSystem->calcCameraPos(getPos(), mSourceListenerOffset);
-	Jac_UpdateEventPosition(mEventHandle, (SVector_*)&mSourceListenerOffset);
+	Jac_UpdateEventPosition(mEventHandle, &reinterpret_cast<SVector_&>(mSourceListenerOffset));
 }
 
 /**
@@ -904,7 +904,7 @@ void SeSystem::update(Graphics& gfx, immut Vector3f& listenerPos)
 	mCameraMtx        = gfx.mCamera->mLookAtMtx;
 
 	Vector3f vec1, vec2;
-	Jac_UpdateCamera((SVector_*)&vec1, (SVector_*)&vec2);
+	Jac_UpdateCamera(&reinterpret_cast<SVector_&>(vec1), &reinterpret_cast<SVector_&>(vec2));
 	for (int i = 0; i < mMaxContextCount; i++) {
 		mContexts[i].update();
 	}

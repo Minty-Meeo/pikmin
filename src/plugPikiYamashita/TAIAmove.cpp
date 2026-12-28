@@ -143,14 +143,11 @@ bool TAIAgoGoalPath::act(Teki& teki)
 		// If Dororo (Smoky Progg) plots a route containing the maximum number of waypoints, `getRouteWayPoint` will
 		// eventually return an un-checked nullptr.  Without this bounds-check, a crash is possible in Distant Spring.
 #if defined(BUGFIX)
-		if (teki.getTableIndex() >= teki.mRouteWayPointMax) {
-			// Honestly, this was the cleanest option.  I had previously written this as `TERNARY_BUGFIX(..., false)`,
-			// but MSVC debug compiles the false condition with the instructions to test if zero is not equal to zero.
-			goto REROUTE_PATH;
-		}
+		if (teki.getTableIndex() >= teki.mRouteWayPointCount || teki.getTableIndex() >= teki.mRouteWayPointMax)
+#else
+		if (teki.getTableIndex() >= teki.mRouteWayPointCount)
 #endif
-		if (teki.getTableIndex() >= teki.mRouteWayPointCount) {
-		REROUTE_PATH:
+		{
 			teki.setTableIndex(0);
 			if (makePath(teki)) {
 				PRINT("GOAL! \n");

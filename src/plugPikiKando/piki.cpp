@@ -1968,8 +1968,8 @@ void Piki::checkBridgeWall(Creature* object, immut Vector3f& direction)
 
 	if (state != PIKISTATE_Pressed && state != PIKISTATE_Dead && state != PIKISTATE_Dying) {
 		if (object && object->mObjType == OBJTYPE_WorkObject) {
-			Action* action = mActiveAction->getCurrAction();
-			if (action && static_cast<ActCrowd*>(action)->mState == ActCrowd::STATE_Formed) {
+			ActCrowd* action = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
+			if (action && action->mState == ActCrowd::STATE_Formed) {
 				WorkObject* workObj = static_cast<WorkObject*>(object);
 				if (workObj->isBridge()) {
 					Bridge* bridge = static_cast<Bridge*>(workObj);

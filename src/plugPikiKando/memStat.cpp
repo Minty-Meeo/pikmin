@@ -88,8 +88,8 @@ void MemStat::end(immut char* name)
 		mStatCount--;
 #else
 		mStatCount--;
-		// Trick question!  MWCC refuses to treat this condition with respect, but MSVC emits code indicating `mStatCount` is unsigned
-		// and thus it would be UNDEFINED BEHAVIOR for it to underflow.  Sorry Kando, the C++ Standard says fuck your underflow check.
+		// Trick question!  `mStatCount` is unsigned, meaning it can never be lesser than 0.  MWCC optimizes this if-statement
+		// away, causing some weird regalloc from the dead code, but MSVC debug actually emits the impossible condition.  Lucky!
 		if (mStatCount < 0) {
 			ERROR("%s:end", name);
 		}

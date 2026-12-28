@@ -819,52 +819,43 @@ void GameCoreSection::exitStage()
  * @todo: Documentation
  * @note UNUSED Size: 000024
  */
-ASM void ps_vec3f_add(Vector3f&, Vector3f&) {
-#ifdef __MWERKS__ // clang-format off
-	nofralloc
-	trap  // TRAP_UNIMPLEMENTED
-	blr
-#endif
+void ps_vec3f_add(Vector3f&, Vector3f&)
+{
+	TRAP_UNIMPLEMENTED;
 }
 
 /**
  * @todo: Documentation
  * @note UNUSED Size: 000024
  */
-ASM void ps_vec3f_sub(Vector3f&, Vector3f&)
+void ps_vec3f_sub(Vector3f&, Vector3f&)
 {
-#ifdef __MWERKS__ // clang-format off
-	nofralloc
-	trap  // TRAP_UNIMPLEMENTED
-	blr
-#endif
+	TRAP_UNIMPLEMENTED;
 }
 
 /**
  * @todo: Documentation
  * @note UNUSED Size: 000020
  */
-ASM void ps_vec3f_multiply(Vector3f&, f32&)
+void ps_vec3f_multiply(Vector3f&, f32&)
 {
-#ifdef __MWERKS__ // clang-format off
-	nofralloc
-	trap  // TRAP_UNIMPLEMENTED
-	blr
-#endif
+	TRAP_UNIMPLEMENTED;
 }
 
 /**
  * @todo: Documentation
  * @note UNUSED Size: 000018
  */
-ASM void asmTest(f32, f32)
+void asmTest(f32, f32)
 {
-#ifdef __MWERKS__ // clang-format off
-	nofralloc
-	trap  // TRAP_UNIMPLEMENTED
-	blr
-#endif
+	TRAP_UNIMPLEMENTED;
 }
+
+// The above functions were obviously assembly functions, which would explain the peephole optimization bug.
+// However, since we don't have their implementations, we would prefer them to contain `TRAP_UNIMPLEMENTED`.
+#if defined(BUILD_MATCHING)
+#pragma peephole off
+#endif
 
 /**
  * @todo: Documentation
@@ -940,7 +931,7 @@ void GameCoreSection::initStage()
 	flowCont.mIsVersusMode = FALSE;
 	PRINT("initStage start\n");
 	seMgr->setPikiNum(0);
-	mNavi->_730 = flowCont._250;
+	mNavi->_730                 = flowCont._250;
 	mNavi->mSeedCollectionCount = flowCont.mNaviSeedCount;
 
 	memStat->start("routeMgr");
@@ -1340,8 +1331,7 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 
 	memStat->start("workobj");
 	workObjectMgr = new WorkObjectMgr();
-	gameflow.addGenNode("仕事オブジェマネージャ",
-	                    workObjectMgr); // 'work object manager'
+	gameflow.addGenNode("仕事オブジェマネージャ", workObjectMgr); // 'work object manager'
 	memStat->end("workobj");
 
 	memStat->end("mapMgr");
@@ -1411,8 +1401,7 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 	memStat->start("generator");
 	generatorMgr = new GeneratorMgr();
 	generatorMgr->setName("default");
-	gameflow.addGenNode("ジェネレータ(default)",
-	                    generatorMgr); // 'generator (default)'
+	gameflow.addGenNode("ジェネレータ(default)", generatorMgr); // 'generator (default)'
 
 	GenObjectDebug::initialise();
 	GenObjectItem::initialise();
@@ -1428,24 +1417,20 @@ GameCoreSection::GameCoreSection(Controller* controller, MapMgr* mgr, Camera& ca
 
 	onceGeneratorMgr = new GeneratorMgr();
 	onceGeneratorMgr->setName("init");
-	gameflow.addGenNode("ジェネレータ(init)",
-	                    onceGeneratorMgr); // 'generator (init)'
+	gameflow.addGenNode("ジェネレータ(init)", onceGeneratorMgr); // 'generator (init)'
 
 	dailyGeneratorMgr = new GeneratorMgr();
 	dailyGeneratorMgr->setName("daily");
-	gameflow.addGenNode("ジェネレータ(daily)",
-	                    dailyGeneratorMgr); // 'generator (daily)'
+	gameflow.addGenNode("ジェネレータ(daily)", dailyGeneratorMgr); // 'generator (daily)'
 
 	plantGeneratorMgr = new GeneratorMgr();
 	plantGeneratorMgr->setName("plant");
-	gameflow.addGenNode("ジェネレータ(plants)",
-	                    plantGeneratorMgr); // 'generator (plants)'
+	gameflow.addGenNode("ジェネレータ(plants)", plantGeneratorMgr); // 'generator (plants)'
 
 	limitGeneratorMgr = new GeneratorMgr();
 	limitGeneratorMgr->setLimitGenerator(true);
 	limitGeneratorMgr->setName("limit");
-	gameflow.addGenNode("ジェネレータ(limit)",
-	                    limitGeneratorMgr); // 'generator (limit)'
+	gameflow.addGenNode("ジェネレータ(limit)", limitGeneratorMgr); // 'generator (limit)'
 	memStat->end("generator");
 
 	memStat->start("boss");

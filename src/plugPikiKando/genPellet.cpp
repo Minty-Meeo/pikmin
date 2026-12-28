@@ -107,7 +107,7 @@ Creature* GenObjectPellet::birth(BirthInfo& info)
 
 void GenObjectPellet::doGenAge(AgeServer& server)
 {
-	server.StartOptionBox("ペレット", (int*)&mPelletId.mId, 252);
+	server.StartOptionBox("ペレット", &reinterpret_cast<int&>(&mPelletId.mId), 252);
 	for (int i = 0; i < pelletMgr->getNumConfigs(); i++) {
 		PelletConfig* config = pelletMgr->getConfigFromIdx(i);
 		server.NewOption(config->mPelletName().mString, config->mPelletId.mId);

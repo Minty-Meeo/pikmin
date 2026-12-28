@@ -55,8 +55,7 @@ void PikiHeadItem::playSound(int id)
 		int sound = id + 0x108;
 		seSystem->playPikiSound(sound, mSRT.t);
 		PRINT("SEF_PIKI_GROW1 = %d / seIdx = %d\n", SEF_PIKI_GROW1, sound);
-		seSystem->getJacID(sound);
-		PRINT("play (idx=%d) Pikihead sound jac =%d/simz(dmg=%d grow1=%d)\n", id, sound, SE_PIKI_DAMAGED, 0x23);
+		PRINT("play (idx=%d) Pikihead sound jac =%d/simz(dmg=%d grow1=%d)\n", id, seSystem->getJacID(sound), 34, 35);
 	}
 }
 
@@ -259,7 +258,7 @@ void PikiHeadItem::refresh(Graphics& gfx)
 bool PikiHeadItem::interactBikkuri(immut InteractBikkuri& act)
 {
 	PikiMgr::meBirthMode = true;
-	Piki* piki           = (Piki*)pikiMgr->birth();
+	Piki* piki           = static_cast<Piki*>(pikiMgr->birth());
 	PikiMgr::meBirthMode = false;
 
 	if (piki) {
@@ -286,7 +285,7 @@ bool PikiHeadItem::interactBikkuri(immut InteractBikkuri& act)
 bool PikiHeadItem::interactSwallow(immut InteractSwallow& act)
 {
 	PikiMgr::meBirthMode = true;
-	Piki* piki           = (Piki*)pikiMgr->birth();
+	Piki* piki           = static_cast<Piki*>(pikiMgr->birth());
 	PikiMgr::meBirthMode = false;
 
 	if (piki) {

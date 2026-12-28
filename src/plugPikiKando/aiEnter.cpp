@@ -46,7 +46,7 @@ void ActEnter::init(Creature* target)
 	onionPosition       = onionPosition - mPiki->mSRT.t;
 	f32 distanceToOnion = onionPosition.length();
 	if (distanceToOnion > 400.0f) {
-		mState = 0;
+		mState = STATE_RouteMove;
 		if (!mPiki->initRouteTrace(mOnyon->mSRT.t, false)) {
 			PRINT("zannen !\n");
 			mPiki->mOdometer.start(1.0f, 5.0f);

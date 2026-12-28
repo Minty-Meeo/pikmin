@@ -460,7 +460,7 @@ void ActJumpAttack::procCollideMsg(Piki* piki, MsgCollide* msg)
 
 	PRINT_KANDO("JUMP STICK ###\n");
 
-	if (msg->mEvent.mColliderPart == 0) {
+	if (!msg->mEvent.mColliderPart) {
 		PRINT("ざまし! ta no coll part\n"); // 'alarm clock! ta no coll part'
 		return;
 	}
@@ -753,7 +753,7 @@ void ActJumpAttack::cleanup()
  */
 void ActJumpAttack::attackHit()
 {
-	mPiki->playEventSound(mTarget.getPtr(), 25);
+	mPiki->playEventSound(mTarget.getPtr(), SE_PIKI_ATTACK_HIT);
 }
 
 /**

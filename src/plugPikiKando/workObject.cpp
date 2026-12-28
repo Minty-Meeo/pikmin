@@ -1532,7 +1532,7 @@ void GenObjectWorkObject::doGenAge(AgeServer& server)
 {
 	int i;
 
-	server.StartOptionBox("仕事オブジェクト", (int*)&mObjectType, 252);
+	server.StartOptionBox("仕事オブジェクト", &mObjectType, 252);
 	for (i = 0; i < 2; i++) {
 		server.NewOption(workObjectMgr->getName(i), i);
 	}

@@ -670,7 +670,7 @@ public:
 	bool _10;               // _10
 	bool _11;               // _11
 	u16 mGameOverCountdown; // _12
-	u32 _14;                // _14
+	u8 _14[0x18 - 0x14];    // _14
 };
 
 /**
@@ -708,7 +708,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	int mHasPushContact; // _10
+	BOOL mHasPushContact; // _10
 };
 
 /**
@@ -972,10 +972,10 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	Creature* _10;       // _10, unknown
-	f32 _14;             // _14
-	int mIsTouchingWall; // _18
-	f32 _1C;             // _1C
+	Creature* _10;        // _10, unknown
+	f32 _14;              // _14
+	BOOL mIsTouchingWall; // _18
+	f32 _1C;              // _1C
 };
 
 /**

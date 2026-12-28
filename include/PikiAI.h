@@ -615,8 +615,6 @@ struct ActBreakWall : public Action, public PaniAnimKeyListener {
 public:
 	/**
 	 * @brief TODO
-	 *
-	 * @note Size: 0x34.
 	 */
 	enum StateID {
 		STATE_GotoWall  = 0,
@@ -820,7 +818,7 @@ protected:
 	u32 _38;                      // _38, unknown
 	Vector3f _3C;                 // _3C
 	Vector3f _48;                 // _48
-	u8 _54[0x4];                  // _54, unknown
+	u8 _54[0x58 - 0x54];          // _54, unknown
 	int mCPlateSlotID;            // _58
 	int mTripLoopCounter;         // _5C
 	f32 mTravelDistance;          // _60
@@ -981,7 +979,7 @@ protected:
 	// _00-_14 = Action
 	SmartPtr<Creature> mTarget; // _14
 	f32 mEscapeTimer;           // _18
-	u8 _1C[0x4];                // _1C, unknown
+	u8 _1C[0x20 - 0x1C];        // _1C, unknown
 	int mState;                 // _20
 	Vector3f mAvoidDirection;   // _24
 };
@@ -1361,7 +1359,7 @@ protected:
 	// _14     = PaniAnimKeyListener ptr
 	BombGenItem* mBombGen;   // _18
 	u16 mState;              // _1C
-	u32 _20;                 // _20, unknown
+	u8 _1E[0x24 - 0x1E];     // _1E, unknown
 	bool mIsMineActionReady; // _24
 	                         // _28-_30 = PaniAnimKeyListener
 };
@@ -1573,9 +1571,9 @@ protected:
 	HinderRock* mHinderRock; // _18
 	u8 mPushAnimationState;  // _1C
 	u16 mState;              // _1E
-	u8 _20[0x4];             // _20, unknown
+	u8 _20[0x24 - 0x20];     // _20, unknown
 	int _24;                 // _24
-	u8 _28[0x4];             // _28, unknown
+	u8 _28[0x2C - 0x28];     // _28, unknown
 	Vector3f _2C;            // _2C
 	f32 _38;                 // _38
 	bool mPushObjectStopped; // _3C
@@ -1756,7 +1754,7 @@ protected:
 	int mState;              // _14
 	int mStateTimer;         // _18
 	bool mIsAnimFinishing;   // _1C
-	u32 _20;                 // _20, unknown
+	u8 _20[0x24 - 0x20];     // _20, unknown
 	AnimListener* mListener; // _24
 };
 
@@ -2128,7 +2126,7 @@ protected:
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener
 	u16 mState;              // _18
-	u8 _1A[0x6];             // _1A, unknown
+	u8 _1A[0x20 - 0x1A];     // _1A, unknown
 	Grass* mCurrGrass;       // _20
 	GrassGen* mGrassGen;     // _24
 	u16 _28;                 // _28

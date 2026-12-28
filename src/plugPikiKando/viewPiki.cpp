@@ -466,7 +466,7 @@ void ViewPiki::demoDraw(Graphics& gfx, immut Matrix4f* mtx)
 
 	if (mMode == PikiMode::FormationMode && AIPerf::kandoOnly) {
 		gfx.useMatrix(Matrix4f::ident, 0);
-		ActCrowd* act = (ActCrowd*)mActiveAction->getCurrAction();
+		ActCrowd* act = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
 		if (act) {
 			Vector3f pos = mSRT.t;
 			int slotID   = act->getSlotID();
@@ -573,7 +573,7 @@ void ViewPiki::refresh(Graphics& gfx)
 			scaleXZ = (mDeathTimer / norm) + 1.0f;
 			scaleY  = (1.0f - (mDeathTimer / norm)) * 0.99f + 0.01f;
 			if (scaleY < 0.0f) {
-				ERROR("sacle minus!\n");
+				ERROR("sacle minus!\n"); // Nice typo
 			}
 		}
 		mSRT.s.set(scaleFactor * scaleXZ, scaleFactor * scaleY, scaleFactor * scaleXZ);

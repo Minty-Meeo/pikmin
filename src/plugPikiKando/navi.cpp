@@ -1144,9 +1144,9 @@ void Navi::callDebugs(f32 radius)
  * and then organizes the remaining Pikmin by their color. It calculates the center of mass and size for each color group,
  * adjusts their positions to avoid overlap, and finally changes their mode to FreeMode.
  *
- * @dor, and bomb-carrying Pikmin are treated as aetails
+ * @details
  * - Pikmin that are dead, dying, or in certain states are not considered for release.
- * - Pikmin are grouped by their col separate group.
+ * - Pikmin are grouped by their color, and bomb-carrying Pikmin are treated as a separate group.
  * - The center of mass and size for each color group are calculated.
  * - The positions of the color groups are adjusted to avoid overlap with the Navi and with each other.
  * - The mode of each Pikmin is changed to FreeMode, and their positions are updated based on the calculated center of mass and size.
@@ -1313,7 +1313,7 @@ bool Navi::insideOnyon()
 		if (onyon) {
 			f32 xDiff = onyon->mSRT.t.x - mSRT.t.x;
 			f32 zDiff = onyon->mSRT.t.z - mSRT.t.z;
-			f32 sqrXZ = xDiff * xDiff + zDiff * zDiff;
+			f32 sqrXZ = SQUARE(xDiff) + SQUARE(zDiff);
 
 			if (sqrXZ <= SQUARE(220.0f)) {
 				return true;

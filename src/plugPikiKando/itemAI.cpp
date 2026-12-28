@@ -102,7 +102,7 @@ void SluiceAI::AddCount::act(AICreature* item)
  */
 void SluiceAI::WaitInit::act(AICreature* item)
 {
-	BuildingItem* obj = (BuildingItem*)item;
+	BuildingItem* obj = static_cast<BuildingItem*>(item);
 	if (obj->isCompleted()) {
 		obj->mWayPoint->setFlag(true);
 		if (obj->mSeContext) {
@@ -121,7 +121,7 @@ void SluiceAI::WaitInit::act(AICreature* item)
  */
 void SluiceAI::ChangeInit::act(AICreature* item)
 {
-	BuildingItem* obj = (BuildingItem*)item;
+	BuildingItem* obj = static_cast<BuildingItem*>(item);
 	PRINT("******* CHANGE INIT ******** aiContext.int=%d curr=%d\n", obj->mCurrStage, obj->mSAICtx.mCurrAnimId);
 
 	item->setMotionSpeed(30.0f);
@@ -138,7 +138,7 @@ void SluiceAI::ChangeInit::act(AICreature* item)
  */
 void SluiceAI::DamageInit::act(AICreature* item)
 {
-	BuildingItem* obj = (BuildingItem*)item;
+	BuildingItem* obj = static_cast<BuildingItem*>(item);
 
 	if (obj->mCurrStage < obj->mNumStages) {
 		item->setMotionSpeed(30.0f);
@@ -180,7 +180,7 @@ PikiHeadAI::PikiHeadAI()
  */
 void PikiHeadAI::BounceSound::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 
 	CollTriInfo* tri = mapMgr->getCurrTri(item->mSRT.t.x, item->mSRT.t.z, true);
 	if (tri && MapCode::getAttribute(tri) == ATTR_Water) {
@@ -209,7 +209,7 @@ void PikiHeadAI::BounceSound::act(AICreature* item)
  */
 void PikiHeadAI::FlyingEffect::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 	obj->mSparkleEffect.init(obj->mSRT.t, EffectMgr::EFF_SD_Sparkle);
 	obj->finishFix();
 }
@@ -219,7 +219,7 @@ void PikiHeadAI::FlyingEffect::act(AICreature* item)
  */
 void PikiHeadAI::FlyingExec::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 	obj->mSparkleEffect.updatePos(obj->mSRT.t);
 }
 
@@ -228,7 +228,7 @@ void PikiHeadAI::FlyingExec::act(AICreature* item)
  */
 void PikiHeadAI::FlyingCleanup::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 	obj->mSparkleEffect.kill();
 }
 
@@ -237,7 +237,7 @@ void PikiHeadAI::FlyingCleanup::act(AICreature* item)
  */
 void PikiHeadAI::BuryInit2::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 	obj->mFlowerStage = Leaf;
 }
 
@@ -248,7 +248,7 @@ void PikiHeadAI::BuryExec2::act(AICreature* item)
 {
 	PRINT("to save or not to save ....\n"); // Alright mr shakespeare over here
 
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 	obj->mSAICtx.mStateMachine->transit(item, PIKIHEAD_Dead);
 }
 
@@ -257,7 +257,7 @@ void PikiHeadAI::BuryExec2::act(AICreature* item)
  */
 void PikiHeadAI::BuryInit::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 	obj->startFix();
 	obj->mFlowerStage               = Leaf;
 	obj->mSAICtx.mCurrentItemHealth = pikiMgr->mPikiParms->mPikiParms.mSeedUpTime() + gsys->getRand(1.0f) * 2.0f;
@@ -304,7 +304,7 @@ void PikiHeadAI::TaneExec::act(AICreature* item)
  */
 void PikiHeadAI::WaitInit::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 
 	if (obj->mFlowerStage == Flower) {
 		item->mSAICtx.mCurrentItemHealth = pikiMgr->mPikiParms->mPikiParms.mWiltTime() + gsys->getRand(1.0f) * 2.0f;
@@ -319,9 +319,9 @@ void PikiHeadAI::WaitInit::act(AICreature* item)
  */
 void PikiHeadAI::WaitExec::act(AICreature* item)
 {
-	f32 badocmpiler[2];
+	STACK_PAD_VAR(2);
 
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 
 	f32& health = item->mSAICtx.mCurrentItemHealth;
 	health -= gsys->getFrameTime();
@@ -345,7 +345,7 @@ void PikiHeadAI::WaitExec::act(AICreature* item)
  */
 void PikiHeadAI::GrowupedExec::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 	obj->mFlowerStage = (obj->mFlowerStage + 1) % 3;
 
 	int soundsA[3] = { SE_PIKI_GROW3, SE_PIKI_GROW2, SE_PIKI_GROW4 };
@@ -376,7 +376,7 @@ void PikiHeadAI::GrowEffect::act(AICreature* item)
  */
 void PikiHeadAI::KaretaInit::act(AICreature* item)
 {
-	PikiHeadItem* obj = (PikiHeadItem*)item;
+	PikiHeadItem* obj = static_cast<PikiHeadItem*>(item);
 
 	item->mSAICtx.mCurrentItemHealth = pikiMgr->mPikiParms->mPikiParms.mRebirthSeedTime() + 2.0f * gsys->getRand(1.0f);
 	obj->mFlowerStage                = Leaf;
@@ -505,7 +505,7 @@ void BombAI::BombInit::act(AICreature* item)
 	Iterator pikiIt(pikiMgr);
 	CI_LOOP(pikiIt)
 	{
-		Piki* obj = (Piki*)*pikiIt;
+		Piki* obj = static_cast<Piki*>(*pikiIt);
 		f32 dist  = circleDist(item, obj) + obj->getCentreSize();
 		if (obj->isAlive() && (obj->isVisible() || obj->getState() == PIKISTATE_Flying) && dist <= maxRange
 		    && obj->getState() != PIKISTATE_Pressed) {
@@ -597,7 +597,7 @@ void BombAI::BombInit::act(AICreature* item)
 
 		bool check = false;
 		if (c->mObjType == OBJTYPE_Bomb && dist <= maxRange) {
-			BombItem* otherBomb = (BombItem*)c;
+			BombItem* otherBomb = static_cast<BombItem*>(c);
 			int state           = otherBomb->getCurrState()->getID();
 			if (state != BombAI::BOMB_Die && state != BombAI::BOMB_Mizu && state != BombAI::BOMB_Bomb) {
 				check = true;
@@ -714,18 +714,18 @@ bool GoalAI::NotFinished::satisfy(AICreature* item)
  */
 void GoalAI::WaitInit::act(AICreature* item)
 {
-	GoalItem* obj = (GoalItem*)item;
-	int anim      = ((ItemCreature*)item)->mItemAnimator.getCurrentMotionIndex();
+	GoalItem* obj = static_cast<GoalItem*>(item);
+	int anim      = obj->mItemAnimator.getCurrentMotionIndex();
 	if (anim >= 6 && anim <= 8) {
 		ERROR("wait and takeoff\n");
 		return;
 	}
 	if (obj->getTotalStorePikis() > 0) {
-		((ItemCreature*)item)->startMotion(12);
-		((ItemCreature*)item)->setMotionSpeed(30.0f);
+		item->startMotion(12);
+		item->setMotionSpeed(30.0f);
 	} else {
-		((ItemCreature*)item)->startMotion(1);
-		((ItemCreature*)item)->setMotionSpeed(30.0f);
+		item->startMotion(1);
+		item->setMotionSpeed(30.0f);
 	}
 }
 
@@ -734,7 +734,7 @@ void GoalAI::WaitInit::act(AICreature* item)
  */
 void GoalAI::BootInit::act(AICreature* item)
 {
-	GoalItem* obj = (GoalItem*)item;
+	GoalItem* obj = static_cast<GoalItem*>(item);
 	item->startMotion(obj->mOnionColour + 3);
 }
 
@@ -769,7 +769,7 @@ void GoalAI::BootEmit::act(AICreature* item)
 	Iterator it(itemMgr->getPikiHeadMgr());
 	CI_LOOP(it)
 	{
-		PikiHeadItem* item = (PikiHeadItem*)*it;
+		PikiHeadItem* item = static_cast<PikiHeadItem*>(*it);
 		f32 dist           = qdist2(item->mSRT.t.x, item->mSRT.t.z, obj->mSRT.t.x, obj->mSRT.t.z);
 		if (dist > seeddist) {
 			seeddist = dist;
@@ -794,7 +794,7 @@ void GoalAI::BootEmit::act(AICreature* item)
 		Iterator pikiIt(pikiMgr);
 		CI_LOOP(pikiIt)
 		{
-			Piki* item = (Piki*)*pikiIt;
+			Piki* item = static_cast<Piki*>(*pikiIt);
 			f32 dist   = qdist2(item->mSRT.t.x, item->mSRT.t.z, obj->mSRT.t.x, obj->mSRT.t.z);
 			if (dist > pikidist) {
 				pikidist = dist;
@@ -833,7 +833,7 @@ void GoalAI::BootDone::act(AICreature* item)
  */
 void GoalAI::EmitPiki::act(AICreature* item)
 {
-	GoalItem* obj = (GoalItem*)item;
+	GoalItem* obj = static_cast<GoalItem*>(item);
 
 	if (item->mSAICtx.mCounter > 0) {
 		Vector3f pos = item->mSRT.t;
@@ -985,8 +985,8 @@ void GemAI::RiseExec::act(AICreature* item)
  */
 void GemAI::Die::act(AICreature* item)
 {
-	GemItem* obj   = (GemItem*)item;
-	GoalItem* goal = (GoalItem*)item->mSAICtx.mTargetCreature;
+	GemItem* obj   = static_cast<GemItem*>(item);
+	GoalItem* goal = static_cast<GoalItem*>(item->mSAICtx.mTargetCreature);
 	int seeds;
 	if (goal->mOnionColour == obj->mColor) {
 		seeds = obj->mMatchingSeeds;

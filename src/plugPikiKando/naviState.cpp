@@ -442,7 +442,7 @@ void NaviBuryState::exec(Navi* navi)
 	}
 	}
 
-	if (mEscapeTimer) {
+	if (mEscapeTimer > 0) {
 		mEscapeTimer--;
 		if (mEscapeTimer == 0) {
 			mBuryState = 3;
@@ -546,7 +546,7 @@ void NaviWalkState::init(Navi* navi)
 {
 	navi->startMotion(PaniMotionInfo(PIKIANIM_Walk), PaniMotionInfo(PIKIANIM_Walk));
 	_14             = 1.0f;
-	mIsTouchingWall = 0;
+	mIsTouchingWall = FALSE;
 	_1C             = 0.0f;
 	_10             = 0;
 }
@@ -732,7 +732,7 @@ void NaviWalkState::exec(Navi* navi)
 		Iterator plateIter(navi->mPlateMgr);
 		CI_LOOP(plateIter)
 		{
-			Piki* piki = (Piki*)*plateIter;
+			Piki* piki = static_cast<Piki*>(*plateIter);
 			if (!roughCull(piki, navi, maxDist)) {
 				f32 distance = qdist2(piki, navi);
 				if (distance < maxDist && piki->getState() == 0 && !piki->isHolding()) {
@@ -792,8 +792,8 @@ void NaviWalkState::cleanup(Navi* navi)
  */
 void NaviWalkState::procWallMsg(Navi* navi, MsgWall* msg)
 {
-	if (mIsTouchingWall == 0) {
-		mIsTouchingWall = 1;
+	if (!mIsTouchingWall) {
+		mIsTouchingWall = TRUE;
 		_1C             = 0.0f;
 	}
 
@@ -806,7 +806,7 @@ void NaviWalkState::procWallMsg(Navi* navi, MsgWall* msg)
  */
 void NaviWalkState::procOffWallMsg(Navi* navi, MsgOffWall* msg)
 {
-	mIsTouchingWall = 0;
+	mIsTouchingWall = FALSE;
 	_1C             = 0.0f;
 }
 
@@ -979,7 +979,7 @@ void NaviContainerState::init(Navi* navi)
 	Iterator iter(navi->mPlateMgr);
 	CI_LOOP(iter)
 	{
-		Piki* piki = (Piki*)*iter;
+		Piki* piki = static_cast<Piki*>(*iter);
 		if (piki->mColor == navi->mGoalItem->mOnionColour) {
 			numOnionColoredPikis++;
 		}
@@ -1904,7 +1904,7 @@ void NaviThrowWaitState::init(Navi* navi)
 	f32 maxDist     = 80.0f;
 	CI_LOOP(it)
 	{
-		Piki* piki = (Piki*)*it;
+		Piki* piki = static_cast<Piki*>(*it);
 		if (!roughCull(piki, navi, maxDist)) {
 			Vector3f diff = piki->mSRT.t - navi->mSRT.t;
 			Vector3f dir(sinf(navi->mFaceDirection), 0.0f, cosf(navi->mFaceDirection));
@@ -2080,7 +2080,7 @@ void NaviThrowWaitState::sortPikis(Navi* navi)
 	Iterator it(navi->mPlateMgr);
 	CI_LOOP(it)
 	{
-		Piki* piki = (Piki*)*it;
+		Piki* piki = static_cast<Piki*>(*it);
 		if (piki->mMode == 1) {
 			ActCrowd* act = (ActCrowd*)piki->mActiveAction->getCurrAction();
 			if (act) {
@@ -2125,7 +2125,7 @@ void NaviThrowState::init(Navi* navi)
  */
 void NaviThrowState::procTargetMsg(Navi* navi, MsgTarget* msg)
 {
-	mTargetPiki = (Piki*)msg->mTarget;
+	mTargetPiki = static_cast<Piki*>(msg->mTarget);
 }
 
 /**
@@ -2302,7 +2302,7 @@ void NaviPushPikiState::init(Navi* navi)
 {
 	navi->startMotion(PaniMotionInfo(PIKIANIM_Push, navi), PaniMotionInfo(PIKIANIM_Push));
 	navi->mMotionSpeed = 30.0f;
-	mHasPushContact    = 1;
+	mHasPushContact    = TRUE;
 	PRINT("push piki start +++ \n");
 }
 
@@ -2325,7 +2325,7 @@ void NaviPushPikiState::exec(Navi* navi)
 	if (navi->mMainStick.length() < 0.1f) {
 		navi->mNaviAnimMgr.finishMotion(navi);
 	}
-	mHasPushContact = 0;
+	mHasPushContact = FALSE;
 }
 
 /**
@@ -2363,7 +2363,7 @@ void NaviPushPikiState::procAnimMsg(Navi* navi, MsgAnim* msg)
  */
 void NaviPushPikiState::procCollideMsg(Navi* navi, MsgCollide*)
 {
-	mHasPushContact = 1;
+	mHasPushContact = TRUE;
 }
 
 /**
@@ -2569,7 +2569,7 @@ void NaviNukuAdjustState::exec(Navi* navi)
 		PRINT("dist = %f ang diff is %f\n", len, ang);
 		if (DelayPikiBirth) {
 			pikiMgr->meBirthMode = true;
-			Piki* piki           = (Piki*)pikiMgr->birth();
+			Piki* piki           = static_cast<Piki*>(pikiMgr->birth());
 			pikiMgr->meBirthMode = false;
 			if (!piki) {
 				transit(navi, NAVISTATE_Walk);

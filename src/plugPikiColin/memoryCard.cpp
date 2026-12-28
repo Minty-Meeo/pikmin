@@ -932,13 +932,12 @@ void MemoryCard::initBannerArea(CARDStat& state, immut char* p2)
 #elif defined(VERSION_PIKIDEMO)
 	sprintf(comment1, "ピクミン");
 	sprintf(comment2, p2);
-#else
+#elif defined(VERSION_GPIP01)
 	sprintf(comment1, "Pikmin");
-#if defined(VERSION_GPIP01)
 	sprintf(comment2, "");
 #else
+	sprintf(comment1, "Pikmin");
 	sprintf(comment2, "Blocks");
-#endif
 #endif
 	CARDSetCommentAddress(&state, stream.mPosition);
 	stream.write(comment1, 0x20);
@@ -1263,7 +1262,8 @@ void MemoryCard::repairFile()
 	if (!(mOkSectionsMask & 0x1)) {
 		OSCalendarTime calendar;
 		OSTicksToCalendarTime(OSGetTime(), &calendar);
-		char buf[36];
+		STACK_PAD_VAR(1);
+		char buf[0x20];
 		STACK_PAD_VAR(1);
 		sprintf(buf, "%02d/%02d %02d:%02d", calendar.mon + 1, calendar.mday, calendar.hour, calendar.min);
 		memset(&cst, 0, sizeof(CARDStat));

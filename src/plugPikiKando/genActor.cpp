@@ -55,7 +55,7 @@ Creature* GenObjectActor::birth(BirthInfo& info)
 
 void GenObjectActor::doGenAge(AgeServer& server)
 {
-	server.StartOptionBox("Actor", (int*)&mActorId, 252);
+	server.StartOptionBox("Actor", *reinterpret_cast<int&>(mActorId.mID), 252);
 	server.NewOption("POLICE", 0);
 	server.EndOptionBox();
 }

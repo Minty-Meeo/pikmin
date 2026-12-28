@@ -16,7 +16,7 @@
 static s16 sjis_convert_table[0x258] ATTRIBUTE_ALIGN(32) = {
 	0,     0x118, 0x119, 0xC,   0xE,   0x60,  0x1A,  0x1B,  0x1F,  0x1,   0x2,   0,     0,     0,     0,     0x3E,  0,     0,     0,
 	0,     0,     0,     0,     0,     0x123, 0,     0,     0xD,   0xD,   0xD,   0xF,   0x3C,  0x11A, 0,     0,     0x117, 0,     0x7,
-	0x7,   0x2,   0x2,   0x8,   0x9,   0x0,   0,     0x3B,  0x3D,  0,     0,     0,     0,     0,     0,     0x11F, 0x120, 0,     0,
+	0x7,   0x2,   0x2,   0x8,   0x9,   0,     0,     0x3B,  0x3D,  0,     0,     0,     0,     0,     0,     0x11F, 0x120, 0,     0,
 	0,     0,     0xB,   0xD,   0,     0,     0,     0,     0x1D,  0,     0x1C,  0x1E,  0,     0,     0,     0,     0,     0,     0,
 	0x7,   0x2,   0,     0,     0x4,   0,     0,     0x5,   0x3,   6,     0xA,   0x20,  0,     0,     0x122, 0,     0x121, 0,     0,
 	0,     0,     0x5C,  0,     0,     0,     0,     0,     0,     0x11C, 0x11B, 0x11E, 0x11D, 0,     0,     0,     0,     0,     0,
@@ -45,30 +45,28 @@ static s16 sjis_convert_table[0x258] ATTRIBUTE_ALIGN(32) = {
 	0xD5,  0xD6,  0xD7,  0xD8,  0xD9,  0xDA,  0xDB,  0xDC,  0xDD,  0xDE,  0xDF,  0xE0,  0xE1,  0xE2,  0xE3,  0xE4,  0xE5,  0xE6,  0xE7,
 	0xE8,  0xE9,  0xEA,  0xEB,  0xEC,  0xED,  0xEE,  0xEF,  0xF0,  0xF1,  0xF2,  0xF3,  0xF4,  0xF5,  0xF6,  0xF7,  0xF8,  0xF9,  0xFA,
 	0xFB,  0xFC,  0xFD,  0xFE,  0xFF,  0,     0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x106, 0x107, 0x108, 0x109, 0x10A, 0x10B, 0x10C,
-	0x10D, 0x10E, 0x10F, 0x110, 0x111, 0x112, 0x113, 0x114, 0x115, 0x116, 0x0,
+	0x10D, 0x10E, 0x10F, 0x110, 0x111, 0x112, 0x113, 0x114, 0x115, 0x116, 0,
 };
 #endif
 
 #if defined(VERSION_PIKIDEMO) || defined(VERSION_GPIJ01)
 #else
-// PAL changed exactly ONE character in this table and its an extremely specific instance of "・" that
-// doesn't want to match  when copy-pasted from anywhere in the actual code (there seems to be dozens
-// of "・"s in the shift-jis table and its using the wrong one  if you dont manually specify it)
 static char kanji_convert_table[] ATTRIBUTE_ALIGN(32) = {
+	"日目時私未知星大地"
 #if defined(VERSION_GPIP01)
-	"日目時私未知星大地\x85\x20名前宇宙旅途中流墜落愛機号多失無残姿動一重迎教気猛毒酸素含生命維持装置限度修復考船探検奇妙物体待立上何械観察"
-	"芽光放"
+	"\x85\x20" // PAL changed exactly ONE character in this table to an invalid Shift-JIS codepoint.  Why?
 #else
-	"日目時私未知星大地横名前宇宙旅途中流墜落愛機号多失無残姿動一重迎教気猛毒酸素含生命維持装置限度修復考船探検奇妙物体待立上何械観察芽光放"
+	"横"
 #endif
-	"思試引抜植見害好野菜呼投反応操作回転今来倒取増殖母彼態不議少能力調必要興味集団合行習性利用繰希望灯近押解散隊列記録画面安心幸運事離陸可"
-	"飛明捜索後入森昨出下全滅種掴切色同赤注意深口部分他違黄帰特穴掘石割内高収個範囲没太陽仕暗去食発荷伝質超科学結晶除汚移永久燃料電済位確認"
-	"間叩当最激本妻子供顔浮射線遠外音鳴役息座娘元空欠嵐強噴脱速加費良家計衝撃吸亜複通雑場所父親人美咲別感続金属品買理遊泳腰晩庫以状実組異常"
-	"聞快配乗約束尾現念故終巻頭土製値打夜楽身向算果焼便成功驚緒暮付借戻昇窓広満帯始惑遭難協者郷長眠油断服界達非送闘左表示族存在徴耳奥開洞窟"
-	"青会視手足小水自助消原周辺映十字効率眼定降樹海備早就湿源朝進完練寝指正直勇初恐景員険話情報数変化与方整奮新道恵単判葉花仲然獲冒破壊敵圏"
-	"平歩炎天卵軟接触至死攻駆繁栄巨丸呑弾半折胞吐連錯乱振払堅夢追昼怖揺丈先止胴弱点簡甲羅岩量込捕透核法怒奴等構厄介橋苦労系貝真珠価罠禁巣風"
-	"造勢戦襲言遮和厳密頂着休年昔想像響返白敏再還我懸草誰工月司髪毛細番予殊影過関係誇育腹次矢窒寸覚覗屋忘血航誌亡泉夕使期敗容制挿読扱説書閉"
-	"績匹累替角更包獰吹遇悪似謎守有軽様告武器危崩順形養境届両衛貫渦砕淵裂凡義務貴毎賊突測庭円翔魅夫秩低爆住笑"
+	"名前宇宙旅途中流墜落愛機号多失無残姿動一重迎教気猛毒酸素含生命維持装置限度修復考船探検奇妙物体待立上何械観察芽光放思試引抜植見害好野菜"
+	"呼投反応操作回転今来倒取増殖母彼態不議少能力調必要興味集団合行習性利用繰希望灯近押解散隊列記録画面安心幸運事離陸可飛明捜索後入森昨出下"
+	"全滅種掴切色同赤注意深口部分他違黄帰特穴掘石割内高収個範囲没太陽仕暗去食発荷伝質超科学結晶除汚移永久燃料電済位確認間叩当最激本妻子供顔"
+	"浮射線遠外音鳴役息座娘元空欠嵐強噴脱速加費良家計衝撃吸亜複通雑場所父親人美咲別感続金属品買理遊泳腰晩庫以状実組異常聞快配乗約束尾現念故"
+	"終巻頭土製値打夜楽身向算果焼便成功驚緒暮付借戻昇窓広満帯始惑遭難協者郷長眠油断服界達非送闘左表示族存在徴耳奥開洞窟青会視手足小水自助消"
+	"原周辺映十字効率眼定降樹海備早就湿源朝進完練寝指正直勇初恐景員険話情報数変化与方整奮新道恵単判葉花仲然獲冒破壊敵圏平歩炎天卵軟接触至死"
+	"攻駆繁栄巨丸呑弾半折胞吐連錯乱振払堅夢追昼怖揺丈先止胴弱点簡甲羅岩量込捕透核法怒奴等構厄介橋苦労系貝真珠価罠禁巣風造勢戦襲言遮和厳密頂"
+	"着休年昔想像響返白敏再還我懸草誰工月司髪毛細番予殊影過関係誇育腹次矢窒寸覚覗屋忘血航誌亡泉夕使期敗容制挿読扱説書閉績匹累替角更包獰吹遇"
+	"悪似謎守有軽様告武器危崩順形養境届両衛貫渦砕淵裂凡義務貴毎賊突測庭円翔魅夫秩低爆住笑",
 };
 #endif
 
@@ -257,7 +255,7 @@ void zen::ogScrMessageMgr::cnvSingleMulti(char* str)
 {
 	char tag[PATH_MAX];
 	char strTmp[1024];
-	char* strAfterEsc = strchr(str, 0x1B); // esc character
+	char* strAfterEsc = strchr(str, '\x1B'); // ESC character in ASCII
 	strTmp[0]         = 0;
 	if (!strAfterEsc) {
 		return;
@@ -329,7 +327,7 @@ void zen::ogScrMessageMgr::cnvButtonIcon(char* str)
 		return;
 	}
 
-	char* tmp = strchr(str, 0x1B); // pointer to esc character
+	char* tmp = strchr(str, '\x1B'); // ESC character in ASCII
 	if (!tmp) {
 		return;
 	}
@@ -340,7 +338,7 @@ void zen::ogScrMessageMgr::cnvButtonIcon(char* str)
 	char tc1[4];
 	tc1[0]     = c;
 	tc1[1]     = 0;
-	char* data = strchr(&mButtonTagChars[0], c);
+	const char* data = strchr(mButtonTagChars, c);
 	PRINT("tc1 = \'%s\' \n", tc1);
 	int len = 2;
 	if (data) {
@@ -352,7 +350,7 @@ void zen::ogScrMessageMgr::cnvButtonIcon(char* str)
 			tmp1[1] = a[1];
 			tmp1[2] = 0;
 			char tmp2[4];
-			tmp2[0] = 0x1B; // esc character
+			tmp2[0] = '\x1B'; // ESC character in ASCII
 			tmp2[1] = 0;
 
 			char buf1[PATH_MAX];
@@ -369,10 +367,10 @@ void zen::ogScrMessageMgr::cnvButtonIcon(char* str)
 			PRINT("Button \'%s\'\n", tmp);
 		}
 	} else if (c == 'm') {
-		// i assume this is a shift-jis character
-		char terminator[3] = { 0x92, 0x6E, 0x00 };
-		tmp[0]             = terminator[0];
-		tmp[1]             = terminator[1];
+		// "地" in Shift-JIS, but this string must not be translated or re-encoded or else things will break.
+		char terminator[] = "\x92\x6e";
+		tmp[0]            = terminator[0];
+		tmp[1]            = terminator[1];
 	}
 	cnvButtonIcon(tmp + len);
 }
@@ -501,7 +499,8 @@ zen::ogScrMessageMgr::ogScrMessageMgr(immut char* path)
 #if defined(VERSION_PIKIDEMO) || defined(VERSION_GPIJ01)
 #else
 	sprintf(mButtonTagChars, "abcxyzlr");
-	sprintf(mButtonTagIconStrings, "日目時私未知星大地横名");
+	// "日目時私未知星大地横名" in Shift-JIS, but this string must not be translated or re-encoded or else things will break.
+	sprintf(mButtonTagIconStrings, "\x93\xfa\x96\xda\x8e\x9e\x8e\x84\x96\xa2\x92\x6d\x90\xaf\x91\xe5\x92\x6e\x89\xa1\x96\xbc");
 	mDefaultButtonMarkupColour = "b4ffff";
 	mButtonMarkupColours[0]    = "00ff00";
 	mButtonMarkupColours[1]    = "ff0000";

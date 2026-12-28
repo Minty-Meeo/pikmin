@@ -79,7 +79,7 @@ void GenObjectMapObject::refreshSection(AgeServer& server)
 
 void GenObjectMapObject::doGenAge(AgeServer& server)
 {
-	server.StartOptionBox("Map Object", (int*)&mObjType, 252);
+	server.StartOptionBox("Map Object", &reinterpret_cast<int&>(mObjType), 252);
 	for (int i = 0; i < numObjects; i++) {
 		server.NewOption(objectNames[i], i);
 	}

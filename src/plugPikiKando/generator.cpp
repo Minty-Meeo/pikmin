@@ -1534,10 +1534,10 @@ void Generator::genAge(AgeServer& server)
 
 	server.StartGroup("Carry Over");
 	server.StartBitGroup("flags", &mCarryOverFlags, 200);
-	server.NewBit("ジェネレータを残す", GENCARRY_SaveGenerator, 0);  // Leave Generator
-	server.NewBit("生んだやつを残す", GENCARRY_SaveCreature, 0);     // Leave the one you gave birth to
-	server.NewBit("数を残す", GENCARRY_SaveSpawnCount, 0);           // Leave a number
-	server.NewBit("ジェネレータを残す", GENCARRY_SaveProperties, 0); // Leave a place
+	server.NewBit("ジェネレータを残す", GENCARRY_SaveGenerator, 0); // Leave Generator
+	server.NewBit("生んだやつを残す", GENCARRY_SaveCreature, 0);    // Leave the one you gave birth to
+	server.NewBit("数を残す", GENCARRY_SaveSpawnCount, 0);          // Leave a number
+	server.NewBit("場所を残す", GENCARRY_SaveProperties, 0);        // Leave a place
 	server.EndBitGroup();
 	server.EndGroup();
 
@@ -1568,10 +1568,10 @@ void Generator::genAge(AgeServer& server)
 	sprintf(buf2, "Object : version(%s)", &id);
 	server.StartGroup(buf2);
 	server.setOnChange(new Delegate1<Generator, AgeServer&>(this, changeObject));
-	server.StartOptionBox("change", (int*)&mGenObjectID, 0x110);
+	server.StartOptionBox("change", &reinterpret_cast<int&>(mGenObjectID), 0x110);
 	// some jank here
 	server.EndOptionBox();
-	server.setOnChange((Delegate<Generator>*)nullptr);
+	server.setOnChange(nullptr);
 	if (mGenObject) {
 		mGenObject;
 	} else {
@@ -1581,10 +1581,10 @@ void Generator::genAge(AgeServer& server)
 
 	server.StartGroup("Area");
 	server.setOnChange(new Delegate1<Generator, AgeServer&>(this, changeArea));
-	server.StartOptionBox("change", (int*)&mGenAreaID, 0x110);
+	server.StartOptionBox("change", &reinterpret_cast<int&>(mGenAreaID), 0x110);
 	// some jank here
 	server.EndOptionBox();
-	server.setOnChange((Delegate<Generator>*)nullptr);
+	server.setOnChange(nullptr);
 	if (mGenArea) {
 		mGenArea;
 	} else {
@@ -1594,10 +1594,10 @@ void Generator::genAge(AgeServer& server)
 
 	server.StartGroup("Number");
 	server.setOnChange(new Delegate1<Generator, AgeServer&>(this, changeType));
-	server.StartOptionBox("change", (int*)&mGenTypeID, 0x110);
+	server.StartOptionBox("change", &reinterpret_cast<int&>(mGenTypeID), 0x110);
 	// some jank here
 	server.EndOptionBox();
-	server.setOnChange((Delegate<Generator>*)nullptr);
+	server.setOnChange(nullptr);
 	if (mGenArea) {
 		mGenArea;
 	} else {
