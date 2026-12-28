@@ -1234,7 +1234,7 @@ void GameCoreSection::finalSetup()
 			playerState->mDemoFlags.setFlag(DEMOFLAG_PostExtinctionSeed, nullptr);
 			playerState->mHasExtinctionDemoPlayed = true;
 		} else {
-			gameflow.mGameInterface->movie(DEMOID_Unk64Cat, 0, nullptr, nullptr, nullptr, CAF_AllVisibleMask, true);
+			gameflow.mGameInterface->movie(DEMOID_AfterAnotherExtinction, 0, nullptr, nullptr, nullptr, CAF_AllVisibleMask, true);
 			playerState->mHasExtinctionDemoPlayed = true;
 		}
 	}
@@ -1488,7 +1488,7 @@ void GameCoreSection::update()
 	}
 
 	if (!gameflow.mMoviePlayer->mIsActive && hurryupWindow->update()) {
-		PRINT("ZAMA*HURRY!!\n");
+		PRINT("ZAMA*HURRY!!\n"); // ZAMA = ざま
 	}
 	accountWindow->update();
 	routeMgr->update();
@@ -1545,10 +1545,10 @@ void GameCoreSection::update()
 		// 0 = no next throw piki
 		encodedNextThrowType = 0;
 	}
-	zen::pGameInfo->mEncodedNextThrowType = encodedNextThrowType;
-	zen::pGameInfo->mTotalPikiNum         = GameStat::allPikis;
-	zen::pGameInfo->mMapPikiNum           = GameStat::mapPikis;
-	zen::pGameInfo->mFormationPikiNum     = GameStat::formationPikis;
+	zen::pGameInfo->mNextThrowTexNum  = encodedNextThrowType;
+	zen::pGameInfo->mTotalPikiNum     = GameStat::allPikis;
+	zen::pGameInfo->mMapPikiNum       = GameStat::mapPikis;
+	zen::pGameInfo->mFormationPikiNum = GameStat::formationPikis;
 	Node::update();
 }
 

@@ -51,7 +51,7 @@ int ActBoMake::exec()
 		return ACTOUT_Success;
 	}
 
-	switch (mState) {
+	switch (mBoMakeState) {
 	case STATE_Approach:
 	{
 		return exeApproach();
@@ -70,7 +70,7 @@ int ActBoMake::exec()
  */
 void ActBoMake::initApproach()
 {
-	mState = STATE_Approach;
+	mBoMakeState = STATE_Approach;
 	mPiki->startMotion(PaniMotionInfo(PIKIANIM_Walk), PaniMotionInfo(PIKIANIM_Walk));
 }
 

@@ -416,7 +416,7 @@ protected:
 	// _00     = VTBL
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener
-	u16 mState;             // _18, see StateID enum
+	u16 mBoMakeState;       // _18, see StateID enum
 	Creature* mBuildObject; // _1C
 	u8 _20[0x24 - 0x20];    // _20, unknown
 };
@@ -491,7 +491,7 @@ protected:
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener ptr
 	bool mIsFinished;     // _18
-	int mRestState;       // _1C
+	int mBoreRestState;   // _1C
 	f32 mRestTimer;       // _20, unknown
 	bool mIsAnimFinished; // _24
 	bool mForceComplete;  // _25
@@ -599,7 +599,7 @@ public:
 protected:
 	// _00     = VTBL
 	// _00-_14 = Action
-	u16 mState;               // _14
+	u16 mBouState;            // _14, see `StateID` enum
 	s16 mTimeoutCounter;      // _16
 	Vector3f mClimbDirection; // _18
 	Creature* mTargetStick;   // _24
@@ -640,7 +640,7 @@ protected:
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener
 	BuildingItem* mWall;         // _18
-	u16 mState;                  // _1C
+	u16 mBreakWallState;         // _1C
 	Vector3f mHitPikminPosition; // _20
 	int mStartAttackTime;        // _2C
 	u8 mWorkTimer;               // _30
@@ -707,7 +707,7 @@ protected:
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener ptr
 	Bridge* mBridge;            // _18, unknown
-	u16 mState;                 // _1C
+	u16 mBridgeState;           // _1C, see `StateID` enum
 	int mStartWorkTime;         // _20, unknown - same as _300 in gameflow
 	BOOL mIsAttackReady;        // _24
 	u16 mCollisionCount;        // _28
@@ -808,9 +808,9 @@ protected:
 	// _14     = SlotChangeListner ptr
 	OdoMeter mOdometer;           // _18
 	ActBoreSelect* mSelectAction; // _28
-	u16 mState;                   // _2C
-	u16 mMode;                    // _2E
-	u16 mPrevMode;                // _30
+	u16 mCrowdState;              // _2C, see `StateID` enum
+	u16 mCurrFormMode;            // _2E
+	u16 mPrevFormMode;            // _30
 	u16 mNearSlotCounter;         // _32
 	bool mHasRequestedNewSlot;    // _34
 	bool _35;                     // _35
@@ -855,7 +855,7 @@ protected:
 	// _00     = VTBL
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener
-	int mState;      // _18
+	int mDecoyState; // _18
 	f32 mDecoyTimer; // _1C
 };
 
@@ -933,7 +933,7 @@ public:
 protected:
 	// _00     = VTBL
 	// _00-_14 = Action
-	u16 mState;             // _14
+	u16 mEnterState;        // _14, see `StateID` enum
 	GoalItem* mOnyon;       // _18
 	CollPart* mLeg;         // _1C
 	Vector3f mLastPosition; // _20
@@ -980,7 +980,7 @@ protected:
 	SmartPtr<Creature> mTarget; // _14
 	f32 mEscapeTimer;           // _18
 	u8 _1C[0x20 - 0x1C];        // _1C, unknown
-	int mState;                 // _20
+	int mEscapeState;           // _20, see `StateID` enum
 	Vector3f mAvoidDirection;   // _24
 };
 

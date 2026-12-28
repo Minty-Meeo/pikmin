@@ -303,8 +303,8 @@ void KingAi::setAttackPosition()
  */
 void KingAi::calcDamageScale()
 {
-	f32 xzScale = C_KING_PARM(mKing, mNormalKingScale);
-	f32 yScale  = C_KING_PARM(mKing, mNormalKingScale);
+	f32 xzScale = C_KING_PARM(mKing, mModelScale);
+	f32 yScale  = C_KING_PARM(mKing, mModelScale);
 
 	if (mDamageScaleOscillation == 0.0f) {
 		int currState = mKing->getCurrentState();
@@ -464,7 +464,7 @@ void KingAi::pikiStickToKingMouth()
 
 					// Check if the king's mouth is full
 					if (isMouthFull) {
-						InteractSwallow eat(mKing, slot1->getChildAt(0), 0);
+						InteractSwallow eat(mKing, slot1->getChildAt(0), FALSE);
 						cPiki->stimulate(eat);
 						continue;
 					}
@@ -480,10 +480,10 @@ void KingAi::pikiStickToKingMouth()
 						if (!getMouthCollPart(randSlotIndex)) {
 							// Stick the piki in the slot
 							if (randSlotIndex < slot1Num) {
-								InteractSwallow eat(mKing, slot1->getChildAt(randSlotIndex), 0);
+								InteractSwallow eat(mKing, slot1->getChildAt(randSlotIndex), FALSE);
 								cPiki->stimulate(eat);
 							} else {
-								InteractSwallow eat(mKing, slot2->getChildAt(randSlotIndex - slot1Num), 0);
+								InteractSwallow eat(mKing, slot2->getChildAt(randSlotIndex - slot1Num), FALSE);
 								cPiki->stimulate(eat);
 							}
 
@@ -493,7 +493,7 @@ void KingAi::pikiStickToKingMouth()
 
 						// Check if the last slot has been reached
 						if (i == lastSlot) {
-							InteractSwallow eat(mKing, slot1->getChildAt(0), 0);
+							InteractSwallow eat(mKing, slot1->getChildAt(0), FALSE);
 							cPiki->stimulate(eat);
 							isMouthFull = true;
 						}
@@ -1054,7 +1054,7 @@ bool KingAi::eatThrowPikiTransit()
 			    && qdist2(piki->mSRT.t.x, piki->mSRT.t.z, attackCentre.x, attackCentre.z) < slotRad) {
 				// check actual distance
 				if (piki->mSRT.t.distance(attackCentre) < slotRad) {
-					InteractSwallow eat(mKing, slot3, 0);
+					InteractSwallow eat(mKing, slot3, FALSE);
 					piki->stimulate(eat);
 					result = true;
 				}

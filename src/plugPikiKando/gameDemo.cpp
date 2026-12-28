@@ -41,7 +41,7 @@ DemoParms::Parms::Parms()
     , mOnionBootTriggerRadius(this, 150.0f, 0.0f, 1000.0f, "p00", "コンテナ接近距離")
     , mSeedDemoTriggerRadius(this, 100.0f, 0.0f, 1000.0f, "p01", "芽ピキ接近距離")
     , mSeedDemoWaitTime(this, 6.0f, 0.0f, 500.0f, "p02", "芽ピキ抜かずタイムアウト")
-    , _30(this, 30.0f, 0.0f, 500.0f, "p03", "ペレット草バトルタイムアウト")
+    , mPelletGrassBattleTimeout(this, 30.0f, 0.0f, 500.0f, "p03", "ペレット草バトルタイムアウト")
     , mDemoTriggerRadius(this, 150.0f, 0.0f, 1000.0f, "p04", "エンジン接近距離")
 {
 }
@@ -68,43 +68,43 @@ DemoFlags::DemoFlags()
 	mCurrentDemoIndex = DEMOFLAG_NULL;
 	mWaitTimer        = 0.0f;
 
-	registerDemoFlag(DEMOFLAG_DiscoverRedOnyon, "赤コンテナに初めて接近", 4, 0, 0); // "Approaching the red container for the first time"
-	registerDemoFlag(DEMOFLAG_DiscoverYellowOnyon, "黄コンテナに初めて接近", 5, 0,
-	                 0); // "Approaching the yellow container for the first time"
-	registerDemoFlag(DEMOFLAG_DiscoverBlueOnyon, "青コンテナに初めて接近", 6, 0, 0); // "Approaching the blue container for the first time"
-	registerDemoFlag(DEMOFLAG_ApproachSeed, "芽ピキに初めて接近", 7, 0, 0);        // "Approaching Mepiki for the first time" (pikmin seed)
-	registerDemoFlag(DEMOFLAG_PluckRedPikmin, "赤ピキ抜いた", 9, 0, 0);            // "I pulled out the red piki"
-	registerDemoFlag(DEMOFLAG_PluckYellowPikmin, "黄ピキ抜いた", 10, 0, 0);        // "I pulled out the yellow piki"
-	registerDemoFlag(DEMOFLAG_PluckBluePikmin, "青ピキ抜いた", 11, 0, 0);          // "I pulled out the blue piki"
-	registerDemoFlag(DEMOFLAG_NoPikminTimeout, "ピキ抜かずタイムアウト", 8, 0, 0); // "Timeout without piki"
-	registerDemoFlag(DEMOFLAG_CameraInfo, "カメラ説明", 0, 0, 0);                  // "camera description"
-	registerDemoFlag(DEMOFLAG_Unk9, "ペレット草バトルタイムアウト", 13, 0, 0);     // "pellet grass battle timeout"
-	registerDemoFlag(DEMOFLAG_CollectFirstPellet, "最初のペレットイン", 14, 0, 0); // "first pellet in"
-	registerDemoFlag(DEMOFLAG_FirstSluiceDown, "初めて水門を開けた", 0, 0, 0);     // "opened the floodgates for the first time"
-	registerDemoFlag(DEMOFLAG_ApproachEngine, "初めてエンジンに接近", 16, 0, 0);   // "Approaching the engine for the first time"
-	registerDemoFlag(DEMOFLAG_CollectEngine, "エンジンを吸い込み", 20, 0, 0);      // "suck the engine"
-	registerDemoFlag(DEMOFLAG_StartBoxPush, "岩を押し始めた", 15, 0, 0);           // "started pushing the rock"
-	registerDemoFlag(DEMOFLAG_FinishBoxPush, "岩を押し切った", -1, 0, 0);          // "pushed through the rock"
-	registerDemoFlag(DEMOFLAG_OnyonMenuInfo, "コンテナ出し入れ説明", 44, 0, 1);    // "Explanation of container loading and unloading"
-	registerDemoFlag(DEMOFLAG_PostExtinctionSeed, "ピキ全滅で１匹まく説明", 60, 0,
-	                 1); // "Explanation of how to sow one piki when all of them are wiped out"
-	registerDemoFlag(DEMOFLAG_GrabFirstBomb, "ボム持ち帰り", 68, 0, 0); // "Take home the bomb"
-	registerDemoFlag(DEMOFLAG_FirstHurryUp, "First HurryUp", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_FirstBombExplode, "First Bomb Explode", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_PikminLimitTutorial, "Exceed 100 pikis Tutorial", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_PikminLimitForest, "Exceed 100 pikis Forest", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_PikminLimitCave, "Exceed 100 pikis Cave", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_PikminLimitYakushima, "Exceed 100 pikis Yakushima", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_PikminLimitLast, "Exceed 100 pikis Last", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_FirstNectar, "First Honey Dew", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_FirstBombDeath, "First Bomb Dead", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_CarryPathBlocked, "GURU GURU", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_OlimarLowHealth, "ORIMA DAMAGED", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_Pluck15thPikmin, "15 NUKI", 12, 0, 0);
-	registerDemoFlag(DEMOFLAG_FirstNoon, "FIRST NOON", 12, 0, 0);
+	// clang-format off
+	registerDemoFlag(DEMOFLAG_DiscoverRedOnyon, "赤コンテナに初めて接近", DEMOID_FindRedOnyon, 0, false); // "Approaching the red container for the first time"
+	registerDemoFlag(DEMOFLAG_DiscoverYellowOnyon, "黄コンテナに初めて接近", DEMOID_FindYellowOnyon, 0, false); // "Approaching the yellow container for the first time"
+	registerDemoFlag(DEMOFLAG_DiscoverBlueOnyon, "青コンテナに初めて接近", DEMOID_FindBlueOnyon, 0, false); // "Approaching the blue container for the first time"
+	registerDemoFlag(DEMOFLAG_ApproachSeed, "芽ピキに初めて接近", DEMOID_LookAtFirstSprout, 0, false); // "Approaching Mepiki for the first time" (pikmin seed)
+	registerDemoFlag(DEMOFLAG_PluckRedPikmin, "赤ピキ抜いた", DEMOID_MeetRedPikmin, 0, false); // "I pulled out the red piki"
+	registerDemoFlag(DEMOFLAG_PluckYellowPikmin, "黄ピキ抜いた", DEMOID_MeetYellowPikmin, 0, false); // "I pulled out the yellow piki"
+	registerDemoFlag(DEMOFLAG_PluckBluePikmin, "青ピキ抜いた", DEMOID_MeetBluePikmin, 0, false); // "I pulled out the blue piki"
+	registerDemoFlag(DEMOFLAG_NoPikminTimeout, "ピキ抜かずタイムアウト", DEMOID_WaitForFirstSprout, 0, false); // "Timeout without piki"
+	registerDemoFlag(DEMOFLAG_CameraInfo, "カメラ説明", DEMOID_NULL, 0, false); // "camera description"
+	registerDemoFlag(DEMOFLAG_FirstPelletTimeout, "ペレット草バトルタイムアウト", DEMOID_FirstPelletTimeout, 0, false); // "pellet grass battle timeout"
+	registerDemoFlag(DEMOFLAG_CollectFirstPellet, "最初のペレットイン", DEMOID_CollectFirstPellet, 0, false); // "first pellet in"
+	registerDemoFlag(DEMOFLAG_FirstSluiceOpen, "初めて水門を開けた", DEMOID_NULL, 0, false); // "opened the floodgates for the first time"
+	registerDemoFlag(DEMOFLAG_ApproachEngine, "初めてエンジンに接近", DEMOID_DiscoverMainEngine, 0, false); // "Approaching the engine for the first time"
+	registerDemoFlag(DEMOFLAG_CollectEngine, "エンジンを吸い込み", DEMOID_CollectFirstPartPractice, 0, false); // "suck the engine"
+	registerDemoFlag(DEMOFLAG_StartBoxPush, "岩を押し始めた", DEMOID_PushFirstBox, 0, false); // "started pushing the rock"
+	registerDemoFlag(DEMOFLAG_FinishBoxPush, "岩を押し切った", DEMOID_FINISHED, 0, false); // "pushed through the rock"
+	registerDemoFlag(DEMOFLAG_OnyonMenuInfo, "コンテナ出し入れ説明", DEMOID_PikminInOnyon, 0, true); // "Explanation of container loading and unloading"
+	registerDemoFlag(DEMOFLAG_PostExtinctionSeed, "ピキ全滅で１匹まく説明", DEMOID_AfterFirstExtinction, 0, true); // "Explanation of how to sow one piki when all of them are wiped out"
+	registerDemoFlag(DEMOFLAG_GrabFirstBomb, "ボム持ち帰り", DEMOID_YellowWithBomb, 0, false); // "Take home the bomb"
+	registerDemoFlag(DEMOFLAG_FirstHurryUp, "First HurryUp", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_FirstBombExplode, "First Bomb Explode", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_PikminLimitTutorial, "Exceed 100 pikis Tutorial", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_PikminLimitForest, "Exceed 100 pikis Forest", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_PikminLimitCave, "Exceed 100 pikis Cave", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_PikminLimitYakushima, "Exceed 100 pikis Yakushima", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_PikminLimitLast, "Exceed 100 pikis Last", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_FirstNectar, "First Honey Dew", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_FirstBombDeath, "First Bomb Dead", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_CarryPathBlocked, "GURU GURU", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_OlimarLowHealth, "ORIMA DAMAGED", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_Pluck15thPikmin, "15 NUKI", DEMOID_Unk12, 0, false);
+	registerDemoFlag(DEMOFLAG_FirstNoon, "FIRST NOON", DEMOID_Unk12, 0, false);
+	// clang-format on
 
 	for (i = 0; i < MAX_UFO_PARTS; i++) {
-		registerDemoFlag(i + DEMOFLAG_UfoPartDiscoveryOffset, "UFO PARTS", 12, i, 0);
+		registerDemoFlag(i + DEMOFLAG_UfoPartDiscoveryOffset, "UFO PARTS", DEMOID_Unk12, i, 0);
 	}
 
 	// Set main engine discovery text as seen

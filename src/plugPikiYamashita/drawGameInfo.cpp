@@ -59,7 +59,7 @@ struct PikiIconCallBack : public P2DPaneCallBack {
 		}
 		pic->setTexture(mPikiTextures[0], 0);
 		pic->setOffset(pic->getWidth() >> 1, pic->getHeight() >> 1);
-		mNextThrowType = 0;
+		mCurrThrowTexNum = 0;
 	}
 
 	virtual bool invoke(P2DPane* pane) // _08
@@ -72,16 +72,16 @@ struct PikiIconCallBack : public P2DPaneCallBack {
 		f32 t  = mFrameTimer / frameMax;
 		f32 t2 = (1.0f - t) * 0.2f;
 		pane->setScale(NMathF::cos(2.0f * TAU * t) * t2 + 1.0f);
-		if (zen::pGameInfo->mEncodedNextThrowType < 0 || zen::pGameInfo->mEncodedNextThrowType >= 19) {
-			zen::pGameInfo->mEncodedNextThrowType = 0;
+		if (zen::pGameInfo->mNextThrowTexNum < 0 || zen::pGameInfo->mNextThrowTexNum >= 19) {
+			zen::pGameInfo->mNextThrowTexNum = 0;
 		}
 
-		static_cast<P2DPicture*>(pane)->setTexture(mPikiTextures[zen::pGameInfo->mEncodedNextThrowType], 0);
-		if (mNextThrowType != zen::pGameInfo->mEncodedNextThrowType && zen::pGameInfo->mEncodedNextThrowType != 0) {
+		static_cast<P2DPicture*>(pane)->setTexture(mPikiTextures[zen::pGameInfo->mNextThrowTexNum], 0);
+		if (mCurrThrowTexNum != zen::pGameInfo->mNextThrowTexNum && zen::pGameInfo->mNextThrowTexNum != 0) {
 			mFrameTimer = 0.0f;
 		}
 
-		mNextThrowType = zen::pGameInfo->mEncodedNextThrowType;
+		mCurrThrowTexNum = zen::pGameInfo->mNextThrowTexNum;
 		return true;
 	}
 
@@ -91,7 +91,7 @@ struct PikiIconCallBack : public P2DPaneCallBack {
 	// _00-_04 = P2DPaneCallBack
 	f32 mFrameTimer;            // _04
 	Texture* mPikiTextures[19]; // _08
-	int mNextThrowType;         // _54
+	int mCurrThrowTexNum;       // _54
 };
 
 const f32 PikiIconCallBack::frameMax = 0.5f;

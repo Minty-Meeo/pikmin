@@ -325,7 +325,7 @@ void GenTypeAtOnce::ramLoadParameters(RandomAccessStream& input)
 void GenTypeInitRand::ramSaveParameters(RandomAccessStream& output)
 {
 	GenType::ramSaveParameters(output);
-	output.writeByte(_38());
+	output.writeByte(mMinCount());
 	output.writeByte(mMaxCount());
 }
 
@@ -335,7 +335,7 @@ void GenTypeInitRand::ramSaveParameters(RandomAccessStream& output)
 void GenTypeInitRand::ramLoadParameters(RandomAccessStream& input)
 {
 	GenType::ramLoadParameters(input);
-	_38()       = input.readByte();
+	mMinCount() = input.readByte();
 	mMaxCount() = input.readByte();
 }
 
@@ -529,7 +529,7 @@ void Generator::loadCreature(RandomAccessStream& input)
 		if (mLatestSpawnCreature) {
 			mLatestSpawnCreature->mGenerator = this;
 			mAliveCount++;
-			if (mCarryOverFlags & GENCARRY_SaveProperties) {
+			if (mCarryOverFlags & GENCARRY_SavePosition) {
 				mLatestSpawnCreature->load(input, true);
 			} else {
 				mLatestSpawnCreature->load(input, false);
@@ -550,7 +550,7 @@ void Generator::saveCreature(RandomAccessStream& output)
 	if (mLatestSpawnCreature) {
 		PRINT("SAVING CREATURE %s\n", ObjType::getName(mLatestSpawnCreature->mObjType));
 
-		if (mCarryOverFlags & GENCARRY_SaveProperties) {
+		if (mCarryOverFlags & GENCARRY_SavePosition) {
 			mLatestSpawnCreature->save(output, true);
 		} else {
 			mLatestSpawnCreature->save(output, false);
@@ -1227,7 +1227,7 @@ int GenTypeInitRand::getMaxCount()
  */
 void GenTypeInitRand::init(Generator* gen)
 {
-	int randCount = _38() + int(gsys->getRand(1.0f) * f32(mMaxCount() - _38()));
+	int randCount = mMinCount() + int(gsys->getRand(1.0f) * f32(mMaxCount() - mMinCount()));
 	for (int i = 0; i < randCount; i++) {
 		BirthInfo info;
 		setBirthInfo(info, gen);
@@ -1537,7 +1537,7 @@ void Generator::genAge(AgeServer& server)
 	server.NewBit("ジェネレータを残す", GENCARRY_SaveGenerator, 0); // Leave Generator
 	server.NewBit("生んだやつを残す", GENCARRY_SaveCreature, 0);    // Leave the one you gave birth to
 	server.NewBit("数を残す", GENCARRY_SaveSpawnCount, 0);          // Leave a number
-	server.NewBit("場所を残す", GENCARRY_SaveProperties, 0);        // Leave a place
+	server.NewBit("場所を残す", GENCARRY_SavePosition, 0);          // Leave a place
 	server.EndBitGroup();
 	server.EndGroup();
 

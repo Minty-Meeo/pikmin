@@ -113,7 +113,7 @@ bool TaiAnimationSwallowingAction::act(Teki& teki)
 		Navi* navi             = naviMgr->getNavi();
 
 		if (andCond3.satisfy(navi)) {
-			navi->stimulate(InteractSwallow(&teki, nullptr, 0));
+			navi->stimulate(InteractSwallow(&teki, nullptr, FALSE));
 			check1 = true;
 		}
 
@@ -137,7 +137,7 @@ bool TaiAnimationSwallowingAction::act(Teki& teki)
 
 			if (mouth && swallowPikiNum < numSlots) {
 				PRINT_NAKATA("TaiAnimationSwallowingAction::act:ACTION_0:swallow:%08x:%08x,%d\n", &teki, piki, swallowPikiNum);
-				piki->stimulate(InteractSwallow(&teki, mouth->getChildAt(swallowPikiNum++), 0));
+				piki->stimulate(InteractSwallow(&teki, mouth->getChildAt(swallowPikiNum++), FALSE));
 			} else {
 				piki->stimulate(kill);
 				swallowPikiNum++;

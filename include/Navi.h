@@ -166,8 +166,8 @@ public:
 	f32 mCollidedWorkObjTimer;            // _300
 	Pellet* mSelectedShipPart;            // _304
 	bool mIsInWater;                      // _308
-	int mPluckCursorVisibilityTimer;      // _30C, when a Pikmin is plucked, this timer counts up to make the cursor visible again
-	BOOL mIsCursorVisible;                // _310
+	int mPikiNukareCounter;               // _30C, when a piki is plucked, this counter increments
+	BOOL mIsCursorVisible;                // _310, hides cursor until a certain number of piki are plucked (unused mechanic)
 	BurnEffect* mBurnEffect;              // _314
 	RippleEffect* mRippleEffect;          // _318
 	SlimeEffect* mSlimeEffect;            // _31C
@@ -189,8 +189,8 @@ public:
 	f32 mPlateYaw;                        // _714
 	bool mPlateDirLocked;                 // _718
 	bool mRearrangePending;               // _719
-	int mFormationBand;                   // _71C
-	int mFormationBandStableTimer;        // _720
+	int mFormationState;                  // _71C
+	int mFormationStateCounter;           // _720, how many frames the formation has been in its current state
 	bool mIsCStickNeutral;                // _724
 	u8 _725[0x72C - 0x725];               // _725, TODO: work out members
 	u32 mSeedCollectionCount;             // _72C, seeded from flow controller and incremented when seeds are picked up
@@ -225,7 +225,7 @@ public:
 	int mPreBlendLowerMotionID;           // _7E0
 	bool mIsPlucking;                     // _7E4
 	u8 mFastPluckKeyTaps;                 // _7E5, number of times A has been pressed to continue (fast) plucking
-	u8 mNoPluckTimer;                     // _7E6, count after plucking stops to zoom out camera/stop fast pluck
+	u8 mAttentionCameraTimer;             // _7E6, count after plucking stops to zoom out camera/stop fast pluck
 	u8 _7E7[0x7F0 - 0x7E7];               // _7E7, TODO: work out members
 	int mLociCount;                       // _7F0
 	Locus* mLoci;                         // _7F4

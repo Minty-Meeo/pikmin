@@ -375,7 +375,7 @@ bool TaiShellEatAction::act(Teki& teki)
 	NVector3f spawnPos;
 	teki.outputSpawnPosition(spawnPos);
 	TekiAndCondition posDistAndAnd(&andCond, stack_new(TekiPositionDistanceCondition)(spawnPos, teki.getAttackableRange()));
-	return teki.interactNaviPiki(InteractSwallow(&teki, nullptr, 0), posDistAndAnd);
+	return teki.interactNaviPiki(InteractSwallow(&teki, nullptr, FALSE), posDistAndAnd);
 
 	// i am not proud of what this project has required of me spiritually
 	TekiAndCondition(nullptr, nullptr);

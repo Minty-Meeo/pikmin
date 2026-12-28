@@ -526,7 +526,7 @@ bool TaiPalmFlowerDamageAction::act(Teki& teki)
 	if (teki.mStoredDamage <= 0.0f) {
 		return false;
 	}
-	if (teki._344 == 0) {
+	if (teki.mDamagePortion == 0) {
 		PRINT_NAKATA("TaiPalmFlowerDamageAction::act:%08x:DMG_0\n", &teki);
 		return true;
 	}

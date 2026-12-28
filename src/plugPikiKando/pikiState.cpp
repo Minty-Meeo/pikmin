@@ -844,7 +844,7 @@ void PikiBubbleState::init(Piki* piki)
 	piki->changeMode(PikiMode::FreeMode, piki->mNavi);
 	piki->startMotion(PaniMotionInfo(PIKIANIM_Moeru), PaniMotionInfo(PIKIANIM_Moeru));
 	piki->enableMotionBlend();
-	mSurvivalTimer = C_PIKI_PARM(piki, mPanicTime);
+	mSurvivalTimer = C_PIKI_PARM(piki, mHazardPanicTime);
 	mSurvivalTimer *= (0.1f * gsys->getRand(1.0f)) + 1.0f;
 	mChangeDirectionTimer = 0.1f;
 	mMoveDirection        = piki->mFaceDirection;
@@ -901,7 +901,7 @@ void PikiFiredState::init(Piki* piki)
 	piki->changeMode(PikiMode::FreeMode, piki->mNavi);
 	piki->startMotion(PaniMotionInfo(PIKIANIM_Moeru), PaniMotionInfo(PIKIANIM_Moeru));
 	piki->enableMotionBlend();
-	mSurvivalTimer = C_PIKI_PARM(piki, mPanicTime);
+	mSurvivalTimer = C_PIKI_PARM(piki, mHazardPanicTime);
 	mSurvivalTimer *= (0.1f * gsys->getRand(1.0f)) + 1.0f;
 	mChangeDirectionTimer = 0.1f;
 	mMoveDirection        = piki->mFaceDirection;
@@ -1486,7 +1486,7 @@ void PikiCliffState::init(Piki* piki)
 	piki->startMotion(PaniMotionInfo(PIKIANIM_LSuberu, piki), PaniMotionInfo(PIKIANIM_LSuberu));
 	piki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 	mState = CS_SlideStart;
-	PRINT_KANDO("%x cliff start :: %s\n", piki, mCliffHangType ? "BURAN" : "OTIKAKE"); // 'hang' and 'fall' (i think)
+	PRINT_KANDO("%x cliff start :: %s\n", piki, mCliffHangType ? "BURAN" : "OTIKAKE"); // "ぶらん" ("hang") or "落ちかけ"(?) ("fall")
 	mInitialFaceDir = piki->mFaceDirection;
 }
 
@@ -1691,7 +1691,7 @@ void PikiGoHangState::exec(Piki* piki)
 	Vector3f dir       = naviHand->mCentre - piki->mSRT.t;
 	f32 dist           = dir.normalise();
 	f32 speedFactor    = 1.0f;
-	if (dist > 2.0f * C_NAVI_PARM(piki->mNavi, mPluckGrabRange)) {
+	if (dist > 2.0f * C_NAVI_PARM(piki->mNavi, mGrabPikiRange)) {
 		speedFactor = 2.0f;
 	}
 	piki->mTargetVelocity = dir * C_PIKI_PARM(piki, mMaxLeafMoveSpeed) * speedFactor;
@@ -2526,7 +2526,7 @@ void PikiPushState::exec(Piki* piki)
 	if (!mIsFinishing && piki->mNavi->mCStick.length() <= 0.1f) {
 		piki->mPikiAnimMgr.finishMotion(piki);
 		mIsFinishing = true;
-	} else if (piki->mWallObj && AICONST._64()) {
+	} else if (piki->mWallObj && AICONST.mPushEveryFrame()) {
 		piki->_4D8 = 1;
 	}
 }
@@ -2570,7 +2570,7 @@ void PikiPushState::procAnimMsg(Piki* piki, MsgAnim* msg)
 	switch (msg->mKeyEvent->mEventType) {
 	case KEY_LoopEnd:
 	{
-		if (piki->mWallObj && !AICONST._64()) {
+		if (piki->mWallObj && !AICONST.mPushEveryFrame()) {
 			piki->_4D8 = 1;
 		}
 		break;
@@ -2856,7 +2856,7 @@ void PikiNukareState::cleanup(Piki* piki)
 		playerState->mDemoFlags.setFlag(DEMOFLAG_PluckRedPikmin, piki);
 		playerState->mDemoFlags.setFlagOnly(DEMOFLAG_NoPikminTimeout);
 		playerState->mDemoFlags.setFlagOnly(DEMOFLAG_ApproachSeed);
-		playerState->mDemoFlags.setTimer(demoParms->mParms._30(), DEMOFLAG_Unk9, naviMgr->getNavi());
+		playerState->mDemoFlags.setTimer(demoParms->mParms.mPelletGrassBattleTimeout(), DEMOFLAG_FirstPelletTimeout, naviMgr->getNavi());
 		playerState->setDisplayPikiCount(Red);
 
 	} else if (piki->mColor == Yellow && !playerState->mDemoFlags.isFlag(DEMOFLAG_PluckYellowPikmin)) {
@@ -2913,8 +2913,8 @@ void PikiNukareState::procAnimMsg(Piki* piki, MsgAnim* msg)
 		transit(piki, PIKISTATE_Normal);
 		piki->changeMode(PikiMode::FormationMode, piki->mNavi);
 		if (piki->mNavi->mIsCursorVisible == FALSE) {
-			piki->mNavi->mPluckCursorVisibilityTimer++;
-			if (piki->mNavi->mPluckCursorVisibilityTimer >= C_NAVI_PARM(piki->mNavi, mPluckCursorCount)) {
+			piki->mNavi->mPikiNukareCounter++;
+			if (piki->mNavi->mPikiNukareCounter >= C_NAVI_PARM(piki->mNavi, mUnlockCursorCounter)) {
 				piki->mNavi->mIsCursorVisible = TRUE;
 			}
 		}

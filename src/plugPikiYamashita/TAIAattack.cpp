@@ -408,7 +408,7 @@ bool TAIAbiteForKabekui::hitCheck(Teki& teki)
 					if (mouth->getChildAt(i)->mCentre.distance(piki->getPosition()) < getPikiAttackSize(teki)) {
 
 						teki.setCreaturePointer(2, piki);
-						InteractSwallow swallow(&teki, mouth->getChildAt(i), 1);
+						InteractSwallow swallow(&teki, mouth->getChildAt(i), TRUE);
 						piki->stimulate(swallow);
 						res = true;
 						break;

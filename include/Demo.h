@@ -22,9 +22,9 @@ enum EDemoFlags {
 	DEMOFLAG_PluckBluePikmin     = 6,
 	DEMOFLAG_NoPikminTimeout     = 7,
 	DEMOFLAG_CameraInfo          = 8,
-	DEMOFLAG_Unk9                = 9, // 'pellet grass battle timeout'
+	DEMOFLAG_FirstPelletTimeout  = 9, // Plays in tutorial if A) Piki does not attack a Pellet Posy or B) Piki does not lift a pellet.
 	DEMOFLAG_CollectFirstPellet  = 10,
-	DEMOFLAG_FirstSluiceDown     = 11,
+	DEMOFLAG_FirstSluiceOpen     = 11,
 	DEMOFLAG_ApproachEngine      = 12,
 	DEMOFLAG_CollectEngine       = 13,
 	DEMOFLAG_StartBoxPush        = 14,
@@ -75,11 +75,11 @@ public:
 	struct Parms : Parameters {
 		Parms();
 
-		Parm<f32> mOnionBootTriggerRadius; // _24
-		Parm<f32> mSeedDemoTriggerRadius;  // _34
-		Parm<f32> mSeedDemoWaitTime;       // _44
-		Parm<f32> _30;                     // _54
-		Parm<f32> mDemoTriggerRadius;      // _64
+		Parm<f32> mOnionBootTriggerRadius;   // _24
+		Parm<f32> mSeedDemoTriggerRadius;    // _34
+		Parm<f32> mSeedDemoWaitTime;         // _44
+		Parm<f32> mPelletGrassBattleTimeout; // _54
+		Parm<f32> mDemoTriggerRadius;        // _64
 	};
 
 	DemoParms();

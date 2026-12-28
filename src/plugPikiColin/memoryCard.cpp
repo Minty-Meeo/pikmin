@@ -920,7 +920,7 @@ static const char* errCodes[] = {
 /**
  * @todo: Documentation
  */
-void MemoryCard::initBannerArea(CARDStat& state, immut char* p2)
+void MemoryCard::initBannerArea(CARDStat& state, immut char* dateAndTime)
 {
 	char comment1[0x20];
 	char comment2[0x20];
@@ -931,7 +931,7 @@ void MemoryCard::initBannerArea(CARDStat& state, immut char* p2)
 	sprintf(comment2, "ブロック");
 #elif defined(VERSION_PIKIDEMO)
 	sprintf(comment1, "ピクミン");
-	sprintf(comment2, p2);
+	sprintf(comment2, dateAndTime);
 #elif defined(VERSION_GPIP01)
 	sprintf(comment1, "Pikmin");
 	sprintf(comment2, "");
@@ -1263,12 +1263,12 @@ void MemoryCard::repairFile()
 		OSCalendarTime calendar;
 		OSTicksToCalendarTime(OSGetTime(), &calendar);
 		STACK_PAD_VAR(1);
-		char buf[0x20];
+		char dateAndTime[0x20];
 		STACK_PAD_VAR(1);
-		sprintf(buf, "%02d/%02d %02d:%02d", calendar.mon + 1, calendar.mday, calendar.hour, calendar.min);
+		sprintf(dateAndTime, "%02d/%02d %02d:%02d", calendar.mon + 1, calendar.mday, calendar.hour, calendar.min);
 		memset(&cst, 0, sizeof(CARDStat));
 		cst.length = ((mRequiredFreeSpace + mSectorSize - 1) / (mSectorSize)) * mSectorSize;
-		initBannerArea(cst, buf);
+		initBannerArea(cst, dateAndTime);
 		writeOneBanner();
 	}
 

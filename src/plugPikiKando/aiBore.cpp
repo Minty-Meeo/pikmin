@@ -633,7 +633,7 @@ ActBoreRest::ActBoreRest(Piki* piki)
  */
 void ActBoreRest::init(Creature* creature)
 {
-	mRestState = 0;
+	mBoreRestState = 0;
 	sitDown();
 	mRestTimer      = 5.0f + (4.0f * gsys->getRand(1.0f));
 	mForceComplete  = false;
@@ -646,17 +646,17 @@ void ActBoreRest::init(Creature* creature)
  */
 void ActBoreRest::sitDown()
 {
-	switch (mRestState) {
+	switch (mBoreRestState) {
 	case 0:
 	{
 		mPiki->startMotion(PaniMotionInfo(PIKIANIM_Suwaru, this), PaniMotionInfo(PIKIANIM_Suwaru));
-		mRestState = 1;
+		mBoreRestState = 1;
 		break;
 	}
 	case 1:
 	{
 		mPiki->startMotion(PaniMotionInfo(PIKIANIM_Neru, this), PaniMotionInfo(PIKIANIM_Neru));
-		mRestState = 3;
+		mBoreRestState = 3;
 		break;
 	}
 	}
@@ -668,7 +668,7 @@ void ActBoreRest::sitDown()
  */
 void ActBoreRest::standUp()
 {
-	switch (mRestState) {
+	switch (mBoreRestState) {
 	case 1:
 	{
 		mPiki->mPikiAnimMgr.finishMotion(this);
@@ -695,7 +695,7 @@ int ActBoreRest::exec()
 
 	if (mIsFinished) {
 		if (!mIsAnimFinished) {
-			if (mRestState >= 1) {
+			if (mBoreRestState >= 1) {
 				standUp();
 				return ACTOUT_Continue;
 			}
@@ -707,9 +707,9 @@ int ActBoreRest::exec()
 	mRestTimer -= gsys->getFrameTime();
 
 	if (!mIsAnimFinished && mRestTimer < 0.0f) {
-		if (mRestState <= 1 && gsys->getRand(1.0f) > 0.5f) {
+		if (mBoreRestState <= 1 && gsys->getRand(1.0f) > 0.5f) {
 			sitDown();
-		} else if (mRestState >= 1) {
+		} else if (mBoreRestState >= 1) {
 			standUp();
 		}
 		mRestTimer = 2.0f * gsys->getRand(1.0f) + 3.0f;
@@ -734,18 +734,18 @@ void ActBoreRest::animationKeyUpdated(immut PaniAnimKeyEvent& event)
 	case KEY_Finished:
 	{
 		if (mIsAnimFinished) {
-			switch (mRestState) {
+			switch (mBoreRestState) {
 			case 1:
 			{
 				mIsAnimFinished = false;
-				mRestState      = 0;
+				mBoreRestState  = 0;
 				mForceComplete  = true;
 				break;
 			}
 			case 3:
 			{
 				mIsAnimFinished = false;
-				mRestState      = 1;
+				mBoreRestState  = 1;
 				mPiki->startMotion(PaniMotionInfo(PIKIANIM_Suwaru, this), PaniMotionInfo(PIKIANIM_Suwaru));
 				mPiki->mPikiAnimMgr.getUpperAnimator().mAnimationCounter = 30.0f;
 				mPiki->mPikiAnimMgr.getLowerAnimator().mAnimationCounter = 30.0f;

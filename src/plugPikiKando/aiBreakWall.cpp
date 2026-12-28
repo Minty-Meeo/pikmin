@@ -45,7 +45,7 @@ void ActBreakWall::init(Creature* creature)
 		mWall = nullptr;
 	}
 
-	mState              = STATE_GotoWall;
+	mBreakWallState     = STATE_GotoWall;
 	mIsAttackReady      = false;
 	mPiki->mWantToStick = false;
 	mWorkTimer          = (4.0f * gsys->getRand(1.0f));
@@ -62,7 +62,7 @@ void ActBreakWall::procCollideMsg(Piki* piki, MsgCollide* msg)
 {
 	if (piki->getState() != PIKISTATE_LookAt) {
 		Creature* collider = msg->mEvent.mCollider;
-		if (collider == mWall && mState != STATE_BreakWall && msg->mEvent.mColliderPart->getID() == 'gate' && !piki->isStickTo()) {
+		if (collider == mWall && mBreakWallState != STATE_BreakWall && msg->mEvent.mColliderPart->getID() == 'gate' && !piki->isStickTo()) {
 			mHitPikminPosition = piki->mSRT.t;
 			initBreakWall();
 		}
@@ -122,7 +122,7 @@ int ActBreakWall::exec()
 		return ACTOUT_Fail;
 	}
 
-	switch (mState) {
+	switch (mBreakWallState) {
 	case STATE_GotoWall:
 	{
 		return gotoWall();
@@ -131,7 +131,7 @@ int ActBreakWall::exec()
 	{
 		Vector3f sep = mHitPikminPosition - mPiki->mSRT.t;
 		if (sep.length() > 5.0f) {
-			mState = STATE_GotoWall;
+			mBreakWallState = STATE_GotoWall;
 			break;
 		}
 		return breakWall();
@@ -159,7 +159,7 @@ void ActBreakWall::initBreakWall()
 {
 	mWorkTimer = (4.0f * gsys->getRand(1.0f));
 	startWorkMotion();
-	mState           = STATE_BreakWall;
+	mBreakWallState  = STATE_BreakWall;
 	mStartAttackTime = gameflow.mWorldClock.mCurrentGameMinute;
 }
 

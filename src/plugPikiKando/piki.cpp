@@ -1969,7 +1969,7 @@ void Piki::checkBridgeWall(Creature* object, immut Vector3f& direction)
 	if (state != PIKISTATE_Pressed && state != PIKISTATE_Dead && state != PIKISTATE_Dying) {
 		if (object && object->mObjType == OBJTYPE_WorkObject) {
 			ActCrowd* action = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-			if (action && action->mState == ActCrowd::STATE_Formed) {
+			if (action && action->mCrowdState == ActCrowd::STATE_Formed) {
 				WorkObject* workObj = static_cast<WorkObject*>(object);
 				if (workObj->isBridge()) {
 					Bridge* bridge = static_cast<Bridge*>(workObj);
@@ -2018,7 +2018,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 			bool crowdCheck = false;
 			if (mMode == PikiMode::FormationMode) {
 				ActCrowd* action = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-				if (action && action->mState != ActCrowd::STATE_Formed) {
+				if (action && action->mCrowdState != ActCrowd::STATE_Formed) {
 					crowdCheck = true;
 				}
 			}
@@ -2062,10 +2062,10 @@ void Piki::collisionCallback(immut CollEvent& event)
 		return;
 	}
 
-	if (AICONST.mDoCStickAttack() && (collider->mObjType == OBJTYPE_Teki || collider->isBoss()) && collider->isOrganic()
+	if (AICONST.mContactBattle() && (collider->mObjType == OBJTYPE_Teki || collider->isBoss()) && collider->isOrganic()
 	    && mMode == PikiMode::FormationMode && getState() != PIKISTATE_Pressed) {
 		ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-		if (crowd && crowd->mState == ActCrowd::STATE_Formed) {
+		if (crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 			mActiveAction->abandon(nullptr);
 			mActiveAction->mCurrActionIdx = PikiAction::Attack;
 			mActiveAction->mChildActions[mActiveAction->mCurrActionIdx].initialise(collider);
@@ -2077,7 +2077,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 	if (!isKinoko() && collider->mObjType == OBJTYPE_Piki && mMode == PikiMode::FormationMode && getState() != PIKISTATE_Pressed
 	    && static_cast<Piki*>(collider)->isTeki(this)) {
 		ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-		if (crowd && crowd->mState == ActCrowd::STATE_Formed) {
+		if (crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 			mActiveAction->abandon(nullptr);
 			mActiveAction->mCurrActionIdx = PikiAction::Attack;
 			mActiveAction->mChildActions[mActiveAction->mCurrActionIdx].initialise(collider);
@@ -2088,7 +2088,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 
 	if (distCheck && collider->isSluice() && mMode == PikiMode::FormationMode && collider->isAlive()) {
 		ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-		if (collPart->getID().match('gate') && crowd && crowd->mState == ActCrowd::STATE_Formed) {
+		if (collPart->getID().match('gate') && crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 			mActiveAction->abandon(nullptr);
 			mActiveAction->mCurrActionIdx = PikiAction::BreakWall;
 			mActiveAction->mChildActions[mActiveAction->mCurrActionIdx].initialise(collider);
@@ -2103,7 +2103,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 			HinderRock* rock = static_cast<HinderRock*>(obj);
 			if (!rock->isFinished()) {
 				ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-				if (crowd && crowd->mState == ActCrowd::STATE_Formed) {
+				if (crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 					mActiveAction->abandon(nullptr);
 					mActiveAction->mCurrActionIdx = PikiAction::Push;
 					mActiveAction->mChildActions[mActiveAction->mCurrActionIdx].initialise(collider);
@@ -2118,7 +2118,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 		Pellet* pellet = static_cast<Pellet*>(collider);
 		if (pellet->isAlive() && pellet->getMinFreeSlotIndex() != -1) {
 			ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-			if (crowd && crowd->mState == ActCrowd::STATE_Formed) {
+			if (crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 				mActiveAction->abandon(nullptr);
 				mActiveAction->mCurrActionIdx = PikiAction::Transport;
 				mActiveAction->mChildActions[mActiveAction->mCurrActionIdx].initialise(collider);
@@ -2148,7 +2148,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 		GrassGen* grass = static_cast<GrassGen*>(collider);
 		if (grass->workable()) {
 			ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-			if (crowd && crowd->mState == ActCrowd::STATE_Formed) {
+			if (crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 				seSystem->playPikiSound(SEF_PIKI_FIND, mSRT.t);
 				mActiveAction->abandon(nullptr);
 				mActiveAction->mCurrActionIdx = PikiAction::Weed;
@@ -2161,7 +2161,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 
 	if (distCheck && collider->isAlive() && collider->mObjType == OBJTYPE_BoBase && mMode == PikiMode::FormationMode && !isHolding()) {
 		ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-		if (crowd && crowd->mState == ActCrowd::STATE_Formed) {
+		if (crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 			seSystem->playPikiSound(SEF_PIKI_FIND, mSRT.t);
 			mActiveAction->abandon(nullptr);
 			mActiveAction->mCurrActionIdx = PikiAction::BoMake;
@@ -2176,7 +2176,7 @@ void Piki::collisionCallback(immut CollEvent& event)
 		RockGen* pebble = static_cast<RockGen*>(collider);
 		if (pebble->workable()) {
 			ActCrowd* crowd = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
-			if (crowd && crowd->mState == ActCrowd::STATE_Formed) {
+			if (crowd && crowd->mCrowdState == ActCrowd::STATE_Formed) {
 				seSystem->playPikiSound(SEF_PIKI_FIND, mSRT.t);
 				mActiveAction->abandon(nullptr);
 				mActiveAction->mCurrActionIdx = PikiAction::Stone;
@@ -2235,9 +2235,9 @@ void Piki::setSpeed(f32 speedRatio)
 {
 	f32 scale = 1.0f; // i guess they were playing around with this?
 	f32 max   = pikiMgr->mPikiParms->mPikiParms.mMaxLeafMoveSpeed() * scale;
-	if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Flower) {
+	if (AICONST.mFlowerPikiWalkFast() && mHappa == Flower) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxFlowerMoveSpeed();
-	} else if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Bud) {
+	} else if (AICONST.mFlowerPikiWalkFast() && mHappa == Bud) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxBudMoveSpeed();
 	}
 
@@ -2253,9 +2253,9 @@ f32 Piki::getSpeed(f32 speedRatio)
 {
 	f32 scale = 1.0f; // i guess they were playing around with this?
 	f32 max   = pikiMgr->mPikiParms->mPikiParms.mMaxLeafMoveSpeed() * scale;
-	if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Flower) {
+	if (AICONST.mFlowerPikiWalkFast() && mHappa == Flower) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxFlowerMoveSpeed();
-	} else if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Bud) {
+	} else if (AICONST.mFlowerPikiWalkFast() && mHappa == Bud) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxBudMoveSpeed();
 	}
 
@@ -2272,9 +2272,9 @@ void Piki::setSpeed(f32 speedRatio, immut Vector3f& direction)
 	f32 scale = 1.0f; // i guess they were playing around with this?
 	f32 max   = pikiMgr->mPikiParms->mPikiParms.mMaxLeafMoveSpeed() * scale;
 	f32 min   = pikiMgr->mPikiParms->mPikiParms.mMinMoveSpeed() * scale;
-	if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Flower) {
+	if (AICONST.mFlowerPikiWalkFast() && mHappa == Flower) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxFlowerMoveSpeed();
-	} else if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Bud) {
+	} else if (AICONST.mFlowerPikiWalkFast() && mHappa == Bud) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxBudMoveSpeed();
 	}
 
@@ -2289,9 +2289,9 @@ void Piki::setSpeed(f32 speedRatio, f32 angle)
 {
 	f32 scale = 1.0f; // i guess they were playing around with this?
 	f32 max   = pikiMgr->mPikiParms->mPikiParms.mMaxLeafMoveSpeed() * scale;
-	if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Flower) {
+	if (AICONST.mFlowerPikiWalkFast() && mHappa == Flower) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxFlowerMoveSpeed();
-	} else if (AICONST.mDoScaleHappaMoveSpeed() && mHappa == Bud) {
+	} else if (AICONST.mFlowerPikiWalkFast() && mHappa == Bud) {
 		max = pikiMgr->mPikiParms->mPikiParms.mMaxBudMoveSpeed();
 	}
 
@@ -2925,8 +2925,8 @@ void Piki::dump()
 		if (mActiveAction->getCurrAction() && mMode == PikiMode::FormationMode) {
 			ActCrowd* action = static_cast<ActCrowd*>(mActiveAction->getCurrAction());
 
-			PRINT("<form> md %d koke %s route %s wait %s st %d" MISSING_NEWLINE, action->mMode, action->mIsTripping ? "Y" : "N",
-			      action->mHasRoute ? "Y" : "N", action->mIsWaiting ? "Y" : "N", action->mState);
+			PRINT("<form> md %d koke %s route %s wait %s st %d" MISSING_NEWLINE, action->mCurrFormMode, action->mIsTripping ? "Y" : "N",
+			      action->mHasRoute ? "Y" : "N", action->mIsWaiting ? "Y" : "N", action->mCrowdState);
 		}
 
 		PRINT(" _stickObject=%x(%d) : _stickToObject=%s\n", getStickObject(), getStickObject() ? getStickObject()->mObjType : -1,

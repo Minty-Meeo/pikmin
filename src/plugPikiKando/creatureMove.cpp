@@ -303,8 +303,7 @@ void Creature::moveNew(f32 deltaTime)
 				jumpCallback();
 			} else {
 				CollTriInfo* tri = &mapMgr->mMapModel->mTriList[planeIdx];
-				if (tri->mTriangle.mNormal.DP(mPreviousTriangle->mTriangle.mNormal)
-				    < cosf(AICONST.mJumpTriangleAngleThreshold() / 180.0f * PI)) {
+				if (tri->mTriangle.mNormal.DP(mPreviousTriangle->mTriangle.mNormal) < cosf(AICONST.mAutoJumpAngle() / 180.0f * PI)) {
 					jumpCallback();
 				}
 			}

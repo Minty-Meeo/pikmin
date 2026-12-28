@@ -101,7 +101,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	u16 mAttackPhase;      // _10
+	u16 mAttackState;      // _10
 	bool mGatherRequested; // _12
 	f32 _14;               // _14
 	f32 _18;               // _18
@@ -126,8 +126,8 @@ public:
 	// _00-_10 = NaviState
 	Vector3f mPreviousStickInput; // _10
 	u8 mBuryState;                // _1C
-	u8 mEscapeAttemptCounter;     // _1D
-	u8 mValidEscapeAttempts;      // _1E
+	u8 mKeyMashCounter;           // _1D
+	u8 mStruggleCounter;          // _1E
 	u8 mEscapeTimer;              // _1F
 };
 
@@ -459,7 +459,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	u16 mWhistleAnimPhase;       // _10
+	u16 mGatherState;            // _10
 	f32 mWhistleCallRadius;      // _14
 	bool mWhistleEffectsStopped; // _18
 };
@@ -829,7 +829,7 @@ public:
 	Vector3f mWalkTargetPos;   // _14
 	Vector3f mLookAtTargetPos; // _20
 	u32 _2C;                   // _2C
-	u16 mStartPhase;           // _30
+	u16 mStartingState;        // _30, named for this navi state, see `EStartPhase` enum
 	bool mIsStartAnimComplete; // _32
 	Vector3f mLastPosition;    // _34
 };
@@ -946,7 +946,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	u16 mState;             // _10
+	u16 mUfoState;          // _10
 	u16 mRecoveryTimer;     // _12
 	Vector3f mLastPosition; // _14
 	s8 mPunchCooldownTimer; // _20

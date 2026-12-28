@@ -473,9 +473,9 @@ void ViewPiki::demoDraw(Graphics& gfx, immut Matrix4f* mtx)
 			pos.y += 2.0f * f32(slotID) + 50.0f;
 			bool light = gfx.setLighting(false, nullptr);
 			gfx.useMatrix(Matrix4f::ident, 0);
-			if (act->mState == ActCrowd::STATE_Sort) {
+			if (act->mCrowdState == ActCrowd::STATE_Sort) {
 				gfx.setColour(Colour(255, 10, 50, 255), 1);
-			} else if (act->mState == ActCrowd::STATE_Unk0) {
+			} else if (act->mCrowdState == ActCrowd::STATE_Unk0) {
 				gfx.setColour(Colour(200, 255, 255, 255), 1);
 			} else {
 				gfx.setColour(COLOUR_WHITE, 1);
@@ -483,7 +483,7 @@ void ViewPiki::demoDraw(Graphics& gfx, immut Matrix4f* mtx)
 
 			const char* strs[6] = { "A", "B", "C", "D", "E", "F" };
 			char buf[256];
-			int formMode = act->mMode;
+			int formMode = act->mCurrFormMode;
 			int cb       = gfx.setCBlending(BLEND_Alpha);
 			pos.multMatrix(gfx.mCamera->mLookAtMtx);
 			sprintf(buf, "%s%d", strs[formMode], slotID);

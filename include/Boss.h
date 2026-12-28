@@ -77,7 +77,7 @@ public:
 		    , mMaxHealth(this, 1000.0f, 0.0f, 0.0f, "b10", "体力")
 		    , mLifeRecoveryTime(this, 1.0f, 0.0f, 0.0f, "b13", "リカバリー時間")
 		    , mLifeRecoveryRate(this, 0.0f, 0.0f, 0.0f, "b11", "リカバリー率")
-		    , _CC(this, 1.0f, 0.0f, 0.0f, "b14", "特殊攻撃効力")
+		    , mSpecialDamageMultiplier(this, 1.0f, 0.0f, 0.0f, "b14", "特殊攻撃効力")
 		    , mBombDamageMultiplier(this, 1.0f, 0.0f, 0.0f, "b12", "爆弾効力")
 		    , mLifeGaugeScale(this, 5000.0f, 0.0f, 0.0f, "c00", "ライフゲージの大きさ")
 		    , mLifeGaugeHeight(this, 30.0f, 0.0f, 0.0f, "c01", "ライフゲージの高さ")
@@ -86,7 +86,7 @@ public:
 		    , mFlickDamage(this, 0.0f, 0.0f, 0.0f, "d02", "振り払いダメージ")
 		    , mRenderSphereRadius(this, 10.0f, 0.0f, 0.0f, "p00", "Draw Culling Radius")
 		    , mRenderSphereHeight(this, 0.0f, 0.0f, 0.0f, "p01", "Draw Culling Height")
-		    , _15C(this, 1, 0, 0, "i10", "Special Damage Count")
+		    , mSpecialDamageCount(this, 1, 0, 0, "i10", "Special Damage Count")
 		    , mFlickPikiCountAB(this, 10, 0, 0, "i00", "FLICK_PIKI_COUNT_1")
 		    , mFlickPikiCountBC(this, 20, 0, 0, "i01", "FLICK_PIKI_COUNT_2")
 		    , mFlickPikiCountCD(this, 30, 0, 0, "i02", "FLICK_PIKI_COUNT_3")
@@ -94,36 +94,36 @@ public:
 		    , mFlickDamageCountB(this, 50, 0, 0, "i04", "FLICK_DAMAGE_COUNT_2")
 		    , mFlickDamageCountC(this, 100, 0, 0, "i05", "FLICK_DAMAGE_COUNT_3")
 		    , mFlickDamageCountD(this, 200, 0, 0, "i06", "FLICK_DAMAGE_COUNT_4")
-		    , _1DC(this, 1, 0, 0, "i90", "AI Culling ( off : on )")
+		    , mAICulling(this, 1, 0, 0, "i90", "AI Culling ( off : on )")
 		{
 		}
 
 		// _58-_5C = Parameters
-		Parm<f32> mTerritoryRadius;      // _5C, b00
-		Parm<f32> mMaxWaitRadius;        // _6C, b01
-		Parm<f32> mSearchRadius;         // _7C, b02
-		Parm<f32> mSearchAngle;          // _8C, b03
-		Parm<f32> mMaxHealth;            // _9C, b10
-		Parm<f32> mLifeRecoveryTime;     // _AC, b13, recover (rate * max health) every n seconds
-		Parm<f32> mLifeRecoveryRate;     // _BC, b11, fraction of max health to recover every time
-		Parm<f32> _CC;                   // _CC, b14 - special attack effect?
-		Parm<f32> mBombDamageMultiplier; // _DC, b12
-		Parm<f32> mLifeGaugeScale;       // _EC, c00
-		Parm<f32> mLifeGaugeHeight;      // _FC, c01
-		Parm<f32> mFlickChance;          // _10C, d00
-		Parm<f32> mFlickKnockback;       // _11C, d01
-		Parm<f32> mFlickDamage;          // _12C, d02
-		Parm<f32> mRenderSphereRadius;   // _13C, p00
-		Parm<f32> mRenderSphereHeight;   // _14C, p01
-		Parm<int> _15C;                  // _15C, i10, special damage count?
-		Parm<int> mFlickPikiCountAB;     // _16C, i00, this amount and above, use damage threshold B
-		Parm<int> mFlickPikiCountBC;     // _17C, i01, this amount and above, use damage threshold C
-		Parm<int> mFlickPikiCountCD;     // _18C, i02, this amount and above, use damage threshold D
-		Parm<int> mFlickDamageCountA;    // _19C, i03, damage count to cause flick with n < AB stickers
-		Parm<int> mFlickDamageCountB;    // _1AC, i04, damage count to cause flick with AB <= n < BC stickers
-		Parm<int> mFlickDamageCountC;    // _1BC, i05, damage count to cause flick with BC <= n < CD stickers
-		Parm<int> mFlickDamageCountD;    // _1CC, i06, damage count to cause flick with n >= CD stickers
-		Parm<int> _1DC;                  // _1DC, i90, AI culling type (0=Cull off camera, 1=AI always on)?
+		Parm<f32> mTerritoryRadius;         // _5C, b00
+		Parm<f32> mMaxWaitRadius;           // _6C, b01
+		Parm<f32> mSearchRadius;            // _7C, b02
+		Parm<f32> mSearchAngle;             // _8C, b03
+		Parm<f32> mMaxHealth;               // _9C, b10
+		Parm<f32> mLifeRecoveryTime;        // _AC, b13, recover (rate * max health) every n seconds
+		Parm<f32> mLifeRecoveryRate;        // _BC, b11, fraction of max health to recover every time
+		Parm<f32> mSpecialDamageMultiplier; // _CC, b14
+		Parm<f32> mBombDamageMultiplier;    // _DC, b12
+		Parm<f32> mLifeGaugeScale;          // _EC, c00
+		Parm<f32> mLifeGaugeHeight;         // _FC, c01
+		Parm<f32> mFlickChance;             // _10C, d00
+		Parm<f32> mFlickKnockback;          // _11C, d01
+		Parm<f32> mFlickDamage;             // _12C, d02
+		Parm<f32> mRenderSphereRadius;      // _13C, p00
+		Parm<f32> mRenderSphereHeight;      // _14C, p01
+		Parm<int> mSpecialDamageCount;      // _15C, i10
+		Parm<int> mFlickPikiCountAB;        // _16C, i00, this amount and above, use damage threshold B
+		Parm<int> mFlickPikiCountBC;        // _17C, i01, this amount and above, use damage threshold C
+		Parm<int> mFlickPikiCountCD;        // _18C, i02, this amount and above, use damage threshold D
+		Parm<int> mFlickDamageCountA;       // _19C, i03, damage count to cause flick with n < AB stickers
+		Parm<int> mFlickDamageCountB;       // _1AC, i04, damage count to cause flick with AB <= n < BC stickers
+		Parm<int> mFlickDamageCountC;       // _1BC, i05, damage count to cause flick with BC <= n < CD stickers
+		Parm<int> mFlickDamageCountD;       // _1CC, i06, damage count to cause flick with n >= CD stickers
+		Parm<int> mAICulling;               // _1DC, i90, AI culling type (0=Cull off camera, 1=AI always on)?
 	};
 
 	BossProp();

@@ -137,8 +137,8 @@ enum CinDemoIDs {
 	DEMOID_MeetYellowPikmin = 10, // a.k.a. forest
 	DEMOID_MeetBluePikmin   = 11, // a.k.a. cave - yakushima + last use this one too
 
-	DEMOID_Unk12              = 12,
-	DEMOID_Unk13              = 13,
+	DEMOID_Unk12              = 12, // This is heavily overloaded and depends on the `EDemoFlags` value registered with it.
+	DEMOID_FirstPelletTimeout = 13,
 	DEMOID_CollectFirstPellet = 14,
 	DEMOID_PushFirstBox       = 15,
 	DEMOID_DiscoverMainEngine = 16,
@@ -204,17 +204,18 @@ enum CinDemoIDs {
 	DEMOID_TakeOffCaveLast  = 58,
 	DEMOID_TakeOffYakushima = 59,
 
-	DEMOID_Unk60Cat = 60, // translated for each stage, unsure what it's for though
-	DEMOID_Unk60    = 60,
-	DEMOID_Unk61    = 61,
-	DEMOID_Unk62    = 62,
-	DEMOID_Unk63    = 63,
+	DEMOID_AfterFirstExtinction          = 60, // translated for each stage
+	DEMOID_AfterFirstExtinctionPractice  = 60,
+	DEMOID_AfterFirstExtinctionForest    = 61,
+	DEMOID_AfterFirstExtinctionCaveLast  = 62,
+	DEMOID_AfterFirstExtinctionYakushima = 63,
 
-	DEMOID_Unk64Cat       = 64, // translated for each stage, unsure what it's for though
-	DEMOID_Unk64          = 64,
-	DEMOID_Unk65          = 65,
-	DEMOID_Unk66          = 66,
-	DEMOID_Unk67          = 67,
+	DEMOID_AfterAnotherExtinction          = 64, // translated for each stage
+	DEMOID_AfterAnotherExtinctionPractice  = 64,
+	DEMOID_AfterAnotherExtinctionForest    = 65,
+	DEMOID_AfterAnotherExtinctionCaveLast  = 66,
+	DEMOID_AfterAnotherExtinctionYakushima = 67,
+
 	DEMOID_YellowWithBomb = 68,
 
 	DEMOID_BadEnding           = 69, // translated for each stage

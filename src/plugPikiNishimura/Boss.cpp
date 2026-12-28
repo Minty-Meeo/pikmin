@@ -632,8 +632,8 @@ bool InteractAttack::actBoss(Boss* boss) immut
 		}
 		case 2:
 		{
-			boss->addFlickDamageCount(C_BOSS_PARM(boss, _15C));
-			boss->addDamagePoint(mDamage * C_BOSS_PARM(boss, _CC));
+			boss->addFlickDamageCount(C_BOSS_PARM(boss, mSpecialDamageCount));
+			boss->addDamagePoint(mDamage * C_BOSS_PARM(boss, mSpecialDamageMultiplier));
 			return true;
 		}
 		default:

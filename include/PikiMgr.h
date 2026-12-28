@@ -101,7 +101,7 @@ struct PikiProp : public CreatureProp {
 		    , mGrowUpTime(this, 4.0f, 0.0f, 300.0f, "p51", "growupTime（秒）")
 		    , mWiltTime(this, 4.0f, 0.0f, 300.0f, "p52", "kareTime（秒）")
 		    , mRebirthSeedTime(this, 1.0f, 0.0f, 300.0f, "p53", "rebirthTime（秒）")
-		    , mPanicTime(this, 3.0f, 0.0f, 30.0f, "p55", "火に包まれて死ぬまでの時間")
+		    , mHazardPanicTime(this, 3.0f, 0.0f, 30.0f, "p55", "火に包まれて死ぬまでの時間")
 		    , mPikiLeaveSeedChance(this, 0.8f, 0.0f, 1.0f, "p56", "花ピキが種として再生する確率")
 		    , mBombSetFuseTime(this, 2.0f, 0.0f, 60.0f, "p57", "爆発までの時間")
 		    , mBombExplodeRadius(this, 50.0f, 0.0f, 1000.0f, "p58", "爆弾効果範囲")
@@ -182,7 +182,7 @@ struct PikiProp : public CreatureProp {
 		Parm<f32> mGrowUpTime;               // _3AC, p51 - time from seed -> bud and bud -> flower
 		Parm<f32> mWiltTime;                 // _3BC, p52 - time from flower -> back to seed
 		Parm<f32> mRebirthSeedTime;          // _3CC, p53 - time after wilting before seed pops back up
-		Parm<f32> mPanicTime;                // _3DC, p55 - time to flail when on fire/bubbled before death
+		Parm<f32> mHazardPanicTime;          // _3DC, p55 - time to flail when on fire/bubbled before death
 		Parm<f32> mPikiLeaveSeedChance;      // _3EC, p56 - chance for a flower to leave a seed upon death
 		Parm<f32> mBombSetFuseTime;          // _3FC, p57 - time until a bomb explodes after being set down by a piki
 		Parm<f32> mBombExplodeRadius;        // _40C, p58 - explosion radius to damage things within upon bomb detonation

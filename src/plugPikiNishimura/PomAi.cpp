@@ -393,7 +393,7 @@ void PomAi::calcPetalStickers()
 			Creature* stuck = *iter;
 			if (stuck && stuck->isAlive() && !stuck->isStickToMouth()) {
 				CollPart* childPart = slotPart->getChildAt(0);
-				InteractSwallow swallow(mPom, childPart, 0);
+				InteractSwallow swallow(mPom, childPart, FALSE);
 				stuck->stimulate(swallow);
 			}
 		}
@@ -600,7 +600,7 @@ void PomAi::initDischarge(int nextState)
 		Creature* stuck = *iter;
 		if (stuck && stuck->isAlive()) {
 			CollPart* childPart = slotPart->getChildAt(0);
-			InteractSwallow swallow(mPom, childPart, 0);
+			InteractSwallow swallow(mPom, childPart, FALSE);
 			stuck->stimulate(swallow);
 		}
 	}

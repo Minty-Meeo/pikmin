@@ -1333,7 +1333,7 @@ bool TaiNapkidCatchingAction::act(Teki& teki)
 				break;
 			}
 
-			piki->stimulate(InteractSwallow(&teki, freeSlot, 0));
+			piki->stimulate(InteractSwallow(&teki, freeSlot, FALSE));
 		}
 	}
 

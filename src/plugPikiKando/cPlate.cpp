@@ -69,7 +69,7 @@ void CPlate::init(immut Vector3f&)
  */
 void CPlate::setPos(immut Vector3f& position, f32 angle, immut Vector3f& velocity)
 {
-	f32 offset = mCPlateParms.mStartOffset();
+	f32 offset = mCPlateParms.mFrontOffset();
 	if (speedy_sqrtf(mCurrentVelocity.x * mCurrentVelocity.x + mCurrentVelocity.z * mCurrentVelocity.z) > 5.0f) {
 		offset = 0.0f;
 	}
@@ -90,7 +90,7 @@ void CPlate::setPos(immut Vector3f& position, f32 angle, immut Vector3f& velocit
  */
 void CPlate::setPosGray(immut Vector3f& position, f32 angle, immut Vector3f& velocity)
 {
-	f32 offset = mCPlateParms.mStartOffset();
+	f32 offset = mCPlateParms.mFrontOffset();
 	if (speedy_sqrtf(mCurrentVelocity.x * mCurrentVelocity.x + mCurrentVelocity.z * mCurrentVelocity.z) > 5.0f) {
 		offset = 0.0f;
 	}
@@ -255,7 +255,8 @@ void CPlate::sortByColor(Piki* piki)
 }
 
 /**
- * @todo: Documentation
+ * @brief Sorts occupants into slots based on their distance from `position`.
+ * @note Implemented using bubble sort which is O(N^2)
  */
 void CPlate::rearrangeSlot(immut Vector3f& position, f32, immut Vector3f&)
 {

@@ -557,7 +557,7 @@ public:
 						teki.setCreaturePointer(2, piki);
 
 						// somehow this stuff gets created way higher up
-						InteractSwallow swallow(&teki, nozzlePart, 0);
+						InteractSwallow swallow(&teki, nozzlePart, FALSE);
 						piki->stimulate(swallow);
 
 						ptclGen = teki.getPtclGenPtr(YTeki::PTCL_Unk6);
@@ -750,7 +750,7 @@ public:
 protected:
 	virtual bool judgeDamage(Teki& teki) // _1C
 	{
-		if (teki._344 == 0) {
+		if (teki.mDamagePortion == 0) {
 			return true;
 		}
 
@@ -1104,8 +1104,8 @@ bool TAIbeatleStrategy::interact(Teki& teki, immut TekiInteractionKey& key)
 		}
 
 		InteractAttack* attack = (InteractAttack*)key.mInteraction;
-		teki._344              = attack->getDamagePortion();
-		if (teki._344 == 0) {
+		teki.mDamagePortion    = attack->getDamagePortion();
+		if (teki.mDamagePortion == 0) {
 			teki.mStoredDamage += attack->mDamage;
 			teki.mDamageCount += 1.0f;
 			teki.setCreaturePointer(1, attack->mOwner);

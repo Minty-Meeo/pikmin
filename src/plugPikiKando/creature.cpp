@@ -597,7 +597,7 @@ Creature::Creature(CreatureProp* props)
 	mGenerator            = nullptr;
 
 	mTargetVelocity.set(0.0f, 0.0f, 0.0f);
-	_B0.set(0.0f, 0.0f, 0.0f);
+	mExtraVelocity.set(0.0f, 0.0f, 0.0f);
 	mVelocity.set(0.0f, 0.0f, 0.0f);
 	mSRT.r.set(0.0f, 0.0f, 0.0f);
 	mSRT.t.set(0.0f, 0.0f, 0.0f);
@@ -1252,54 +1252,54 @@ f32 circleDist(Creature* c1, Creature* c2)
  */
 void Creature::moveVelocity()
 {
-	Vector3f vel(mTargetVelocity);
-	Vector3f vec(0.0f, 0.0f, 0.0f);
+	Vector3f targetVelocity(mTargetVelocity);
+	Vector3f slipVelocity(0.0f, 0.0f, 0.0f);
 	f32 y       = mVelocity.y;
 	bool unused = false;
 	if (mGroundTriangle) {
 		Vector3f normal(mGroundTriangle->mTriangle.mNormal);
-		f32 speed = vel.length();
-		vel       = vel - vel.DP(normal) * normal;
-		vel.normalise();
-		vel = vel * speed;
+		f32 targetSpeed = targetVelocity.length();
+		targetVelocity  = targetVelocity - targetVelocity.DP(normal) * normal;
+		targetVelocity.normalise();
+		targetVelocity = targetVelocity * targetSpeed;
 
 		int slipCode = MapCode::getSlipCode(mGroundTriangle);
 		if (slipCode == 0) {
-			if (speed < 0.1f) {
-				Vector3f tmp1(0.0f, -(AICONST.mGravity() * gsys->getFrameTime()), 0.0f);
-				tmp1   = tmp1 - tmp1.DP(normal) * normal;
-				vec    = -tmp1;
-				vec    = vec * 1.0f;
-				unused = true;
+			if (targetSpeed < 0.1f) {
+				Vector3f antiSlipVelocity(0.0f, -(AICONST.mGravity() * gsys->getFrameTime()), 0.0f);
+				antiSlipVelocity = antiSlipVelocity - antiSlipVelocity.DP(normal) * normal;
+				slipVelocity     = -antiSlipVelocity;
+				slipVelocity     = slipVelocity * 1.0f;
+				unused           = true;
 			}
 		} else {
 
-			Vector3f tmp1(0.0f, -(AICONST.mGravity() * gsys->getFrameTime()), 0.0f);
-			tmp1 = tmp1 - tmp1.DP(normal) * normal;
-			tmp1.normalise();
+			Vector3f slipDirection(0.0f, -(AICONST.mGravity() * gsys->getFrameTime()), 0.0f);
+			slipDirection = slipDirection - slipDirection.DP(normal) * normal;
+			slipDirection.normalise();
 
-			f32 factor;
+			f32 slipFactor;
 			if (slipCode == 2) {
-				factor = AICONST.mStrongSlipFactor();
+				slipFactor = AICONST.mStrongSlipFactor();
 			} else {
-				factor = AICONST.mWeakSlipFactor();
+				slipFactor = AICONST.mWeakSlipFactor();
 			}
 
 			if (mObjType == OBJTYPE_Navi) {
 				PRINT("navi slip!\n");
 			}
 
-			vec    = tmp1 * AICONST.mGravity() * gsys->getFrameTime() * factor;
-			unused = true;
+			slipVelocity = slipDirection * AICONST.mGravity() * gsys->getFrameTime() * slipFactor;
+			unused       = true;
 		}
 	}
 
-	Vector3f vec2;
-	vec2  = vel + _B0 - mVelocity;
-	f32 d = vec2.length();
+	Vector3f deltaVelocity;
+	deltaVelocity  = targetVelocity + mExtraVelocity - mVelocity;
+	f32 deltaSpeed = deltaVelocity.length();
 
-	mVelocity = mVelocity + vec2 * gsys->getFrameTime() / mProps->mCreatureProps.mAcceleration();
-	mVelocity = mVelocity + vec;
+	mVelocity = mVelocity + deltaVelocity * gsys->getFrameTime() / mProps->mCreatureProps.mAcceleration();
+	mVelocity = mVelocity + slipVelocity;
 }
 
 /**

@@ -436,7 +436,7 @@ bool InteractSwallow::actPiki(Piki* piki) immut
 
 	piki->getState();
 
-	if (_08 == 0) {
+	if (!mShowPikiStem) {
 		piki->startMotion(PaniMotionInfo(PIKIANIM_Esa), PaniMotionInfo(PIKIANIM_Esa));
 	} else {
 		piki->startMotion(PaniMotionInfo(PIKIANIM_Fall), PaniMotionInfo(PIKIANIM_Fall));

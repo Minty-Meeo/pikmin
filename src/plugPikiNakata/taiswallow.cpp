@@ -657,7 +657,7 @@ bool TaiSwallowStrategy::interact(Teki& teki, immut TekiInteractionKey& key)
 			}
 		}
 
-		teki._344 = attack->getDamagePortion();
+		teki.mDamagePortion = attack->getDamagePortion();
 		teki.mStoredDamage += attack->mDamage;
 		teki.setCreaturePointer(1, attack->mOwner);
 		return true;

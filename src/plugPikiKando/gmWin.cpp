@@ -351,7 +351,7 @@ void ContainerWin::doRender(Graphics& gfx)
 		} else if (mToContainer < 0) {
 			// Inside-out `RectArea` flips the texture vertically.
 			texturecentre(gfx, arrowtex, 115, 32, 64, RectArea(0, 64, 64, 0));
-		} else /* (_5C > 0) */ {
+		} else /* (mToContainer > 0) */ {
 			texturecentre(gfx, arrowtex, 115, 32, 64, RectArea(0, 0, 64, 64));
 		}
 		break;

@@ -25,16 +25,16 @@ class GameInfo {
 public:
 	GameInfo()
 	{
-		mEncodedNextThrowType = 0;
-		mFormationPikiNum     = 0;
-		mMapPikiNum           = 0;
-		mTotalPikiNum         = 0;
+		mNextThrowTexNum  = 0;
+		mFormationPikiNum = 0;
+		mMapPikiNum       = 0;
+		mTotalPikiNum     = 0;
 	}
 
-	int mEncodedNextThrowType; // _00
-	short mFormationPikiNum;   // _04
-	short mMapPikiNum;         // _06
-	short mTotalPikiNum;       // _08
+	int mNextThrowTexNum;    // _00
+	short mFormationPikiNum; // _04
+	short mMapPikiNum;       // _06
+	short mTotalPikiNum;     // _08
 };
 
 /**

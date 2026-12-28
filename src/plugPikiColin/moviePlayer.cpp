@@ -40,7 +40,7 @@ static MovieListInfo movieTitles[] = {
 	{ DEMOID_MeetYellowPikmin, "cinemas/demo10.cin" },
 	{ DEMOID_MeetBluePikmin, "cinemas/demo11.cin" },
 	{ DEMOID_Unk12, "cinemas/demo12.cin" },
-	{ DEMOID_Unk13, "cinemas/demo13.cin" },
+	{ DEMOID_FirstPelletTimeout, "cinemas/demo13.cin" },
 	{ DEMOID_CollectFirstPellet, "cinemas/demo14.cin" },
 	{ DEMOID_PushFirstBox, "cinemas/demo15.cin" },
 	{ DEMOID_DiscoverMainEngine, "cinemas/demo16.cin" },
@@ -90,14 +90,14 @@ static MovieListInfo movieTitles[] = {
 	{ DEMOID_TakeOffCaveLast, "cinemas/demo58.cin" },
 	{ DEMOID_TakeOffYakushima, "cinemas/demo59.cin" },
 	{ DEMOID_DayEndTakeOffLast, "cinemas/demo109.cin" },
-	{ DEMOID_Unk60, "cinemas/demo60.cin" },
-	{ DEMOID_Unk61, "cinemas/demo61.cin" },
-	{ DEMOID_Unk62, "cinemas/demo62.cin" },
-	{ DEMOID_Unk63, "cinemas/demo63.cin" },
-	{ DEMOID_Unk64, "cinemas/demo64.cin" },
-	{ DEMOID_Unk65, "cinemas/demo65.cin" },
-	{ DEMOID_Unk66, "cinemas/demo66.cin" },
-	{ DEMOID_Unk67, "cinemas/demo67.cin" },
+	{ DEMOID_AfterFirstExtinctionPractice, "cinemas/demo60.cin" },
+	{ DEMOID_AfterFirstExtinctionForest, "cinemas/demo61.cin" },
+	{ DEMOID_AfterFirstExtinctionCaveLast, "cinemas/demo62.cin" },
+	{ DEMOID_AfterFirstExtinctionYakushima, "cinemas/demo63.cin" },
+	{ DEMOID_AfterAnotherExtinctionPractice, "cinemas/demo64.cin" },
+	{ DEMOID_AfterAnotherExtinctionForest, "cinemas/demo65.cin" },
+	{ DEMOID_AfterAnotherExtinctionCaveLast, "cinemas/demo66.cin" },
+	{ DEMOID_AfterAnotherExtinctionYakushima, "cinemas/demo67.cin" },
 	{ DEMOID_YellowWithBomb, "cinemas/demo68.cin" },
 	{ DEMOID_BadEndingPractice, "cinemas/demo69.cin" },
 	{ DEMOID_BadEndingForest, "cinemas/demo70.cin" },
@@ -335,19 +335,19 @@ int movie56table[STAGE_COUNT] = {
 };
 
 int movie60table[STAGE_COUNT] = {
-	DEMOID_Unk60, // Practice
-	DEMOID_Unk61, // Forest
-	DEMOID_Unk62, // Cave
-	DEMOID_Unk63, // Yakushima
-	DEMOID_Unk62, // Last
+	DEMOID_AfterFirstExtinctionPractice,  // Practice
+	DEMOID_AfterFirstExtinctionForest,    // Forest
+	DEMOID_AfterFirstExtinctionCaveLast,  // Cave
+	DEMOID_AfterFirstExtinctionYakushima, // Yakushima
+	DEMOID_AfterFirstExtinctionCaveLast,  // Last
 };
 
 int movie64table[STAGE_COUNT] = {
-	DEMOID_Unk64, // Practice
-	DEMOID_Unk65, // Forest
-	DEMOID_Unk66, // Cave
-	DEMOID_Unk67, // Yakushima
-	DEMOID_Unk66, // Last
+	DEMOID_AfterAnotherExtinctionPractice,  // Practice
+	DEMOID_AfterAnotherExtinctionForest,    // Forest
+	DEMOID_AfterAnotherExtinctionCaveLast,  // Cave
+	DEMOID_AfterAnotherExtinctionYakushima, // Yakushima
+	DEMOID_AfterAnotherExtinctionCaveLast,  // Last
 };
 
 int movie69table[STAGE_COUNT] = {
@@ -373,8 +373,8 @@ MovieTransInfo transTable[] = {
 	{ DEMOID_ExtDayEnd, movie47table },
 	{ DEMOID_OliDownDayEnd, movie52table },
 	{ DEMOID_TakeOff, movie56table },
-	{ DEMOID_Unk60Cat, movie60table },
-	{ DEMOID_Unk64Cat, movie64table },
+	{ DEMOID_AfterFirstExtinction, movie60table },
+	{ DEMOID_AfterAnotherExtinction, movie64table },
 	{ DEMOID_BadEnding, movie69table },
 	{ DEMOID_NULL, nullptr },
 };

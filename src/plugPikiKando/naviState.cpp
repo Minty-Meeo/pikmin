@@ -390,8 +390,8 @@ NaviBuryState::NaviBuryState()
 void NaviBuryState::init(Navi* navi)
 {
 	navi->startMotion(PaniMotionInfo(PIKIANIM_GWait1, navi), PaniMotionInfo(PIKIANIM_GWait1));
-	mBuryState           = 0;
-	mValidEscapeAttempts = 0;
+	mBuryState       = 0;
+	mStruggleCounter = 0;
 	effectMgr->create(EffectMgr::EFF_SD_DirtCloud, navi->mSRT.t, nullptr, nullptr);
 	effectMgr->create(EffectMgr::EFF_SD_DirtSpray, navi->mSRT.t, nullptr, nullptr);
 	mPreviousStickInput.set(0.0f, 0.0f, 0.0f);
@@ -415,10 +415,10 @@ void NaviBuryState::exec(Navi* navi)
 	{
 		if ((stickMag > 0.8f && mPreviousStickInput.dot(stickInput) < 0.5f) || navi->mKontroller->keyClick(KBBTN_A)
 		    || navi->mKontroller->keyClick(KBBTN_B)) {
-			mPreviousStickInput   = stickInput;
-			mBuryState            = 1;
-			mEscapeAttemptCounter = 0;
-			mValidEscapeAttempts  = 0;
+			mPreviousStickInput = stickInput;
+			mBuryState          = 1;
+			mKeyMashCounter     = 0;
+			mStruggleCounter    = 0;
 			navi->startMotion(PaniMotionInfo(PIKIANIM_GFuri1, navi), PaniMotionInfo(PIKIANIM_GFuri1));
 		}
 		break;
@@ -428,7 +428,7 @@ void NaviBuryState::exec(Navi* navi)
 	{
 		if ((stickMag > 0.8f && mPreviousStickInput.dot(stickInput) < -0.6f) || navi->mKontroller->keyClick(KBBTN_A)
 		    || navi->mKontroller->keyClick(KBBTN_B)) {
-			mEscapeAttemptCounter++;
+			mKeyMashCounter++;
 			mPreviousStickInput = stickInput;
 			if (mBuryState == 1) {
 				mBuryState    = 2;
@@ -474,21 +474,21 @@ void NaviBuryState::procAnimMsg(Navi* navi, MsgAnim* msg)
 		case 1:
 		case 2:
 		{
-			if (mEscapeAttemptCounter == 0) {
+			if (mKeyMashCounter == 0) {
 				navi->startMotion(PaniMotionInfo(PIKIANIM_GWait1, navi), PaniMotionInfo(PIKIANIM_GWait1));
 				mBuryState = 0;
-			} else if (mEscapeAttemptCounter >= C_NAVI_PARM(navi, mBuryEscapeKeyCount)) {
-				mValidEscapeAttempts++;
-				if (mValidEscapeAttempts >= C_NAVI_PARM(navi, mBuryEscapeSuccessCount)) {
+			} else if (mKeyMashCounter >= C_NAVI_PARM(navi, mBuryEscapeKeyCount)) {
+				mStruggleCounter++;
+				if (mStruggleCounter >= C_NAVI_PARM(navi, mBuryEscapeStruggleCount)) {
 					mBuryState = 3;
 					navi->startMotion(PaniMotionInfo(PIKIANIM_GNuke, navi), PaniMotionInfo(PIKIANIM_GNuke));
 				}
-				mEscapeAttemptCounter = 0;
+				mKeyMashCounter = 0;
 			} else {
 				navi->startMotion(PaniMotionInfo(PIKIANIM_GWait1, navi), PaniMotionInfo(PIKIANIM_GWait1));
-				mBuryState            = 0;
-				mValidEscapeAttempts  = 0;
-				mEscapeAttemptCounter = 0;
+				mBuryState       = 0;
+				mStruggleCounter = 0;
+				mKeyMashCounter  = 0;
 			}
 			break;
 		}
@@ -716,7 +716,7 @@ void NaviWalkState::exec(Navi* navi)
 
 	if (navi->mKontroller->keyClick(KeyConfig::_instance->mThrowKey.mBind)) {
 
-		if (AICONST._E4()) {
+		if (AICONST.mThrowMethod()) {
 			if (KeyConfig::_instance->mThrowKey.mBind == KeyConfig::_instance->mExtractKey.mBind) {
 				if (!navi->procActionButton()) {
 					transit(navi, NAVISTATE_ThrowWait);
@@ -728,7 +728,7 @@ void NaviWalkState::exec(Navi* navi)
 			return;
 		}
 		Piki* nearestPiki = nullptr;
-		f32 maxDist       = C_NAVI_PARM(navi, mPluckGrabRange);
+		f32 maxDist       = C_NAVI_PARM(navi, mGrabPikiRange);
 		Iterator plateIter(navi->mPlateMgr);
 		CI_LOOP(plateIter)
 		{
@@ -837,7 +837,7 @@ void NaviUfoState::init(Navi* navi)
 		ufo->startAccess();
 	}
 
-	mState = 0;
+	mUfoState = 0;
 	navi->mOdoMeter.start(0.5f, 8.0f);
 	GameCoreSection::startPause(COREPAUSE_Unk1 | COREPAUSE_Unk2 | COREPAUSE_Unk16);
 	Jac_StartPartsFindDemo(0, TRUE);
@@ -850,9 +850,9 @@ void NaviUfoState::init(Navi* navi)
  */
 void NaviUfoState::procCollideMsg(Navi* navi, MsgCollide* msg)
 {
-	if (mState != 1 && mState != 2) {
+	if (mUfoState != 1 && mUfoState != 2) {
 		navi->startMotion(PaniMotionInfo(PIKIANIM_Punch, navi), PaniMotionInfo(PIKIANIM_Punch));
-		mState = 1;
+		mUfoState = 1;
 		effectMgr->create(EffectMgr::EFF_Rocket_NaviRecover, navi->mSRT.t, nullptr, nullptr);
 	}
 }
@@ -862,7 +862,7 @@ void NaviUfoState::procCollideMsg(Navi* navi, MsgCollide* msg)
  */
 void NaviUfoState::exec(Navi* navi)
 {
-	if (mState == 0) {
+	if (mUfoState == 0) {
 		UfoItem* onion      = itemMgr->getUfo();
 		Vector3f goalPos    = onion->getGoalPos();
 		goalPos             = goalPos - navi->mSRT.t;
@@ -882,7 +882,7 @@ void NaviUfoState::exec(Navi* navi)
 
 			if (absF(rotDelta) < (PI / 20.0f)) {
 				navi->startMotion(PaniMotionInfo(PIKIANIM_Punch, navi), PaniMotionInfo(PIKIANIM_Punch));
-				mState = 1;
+				mUfoState = 1;
 				effectMgr->create(EffectMgr::EFF_Rocket_NaviRecover, navi->mSRT.t, nullptr, nullptr);
 				PRINT("** ANG OK RECOVER!\n");
 			} else {
@@ -890,7 +890,7 @@ void NaviUfoState::exec(Navi* navi)
 				if (--mPunchCooldownTimer <= 0) {
 					BUGPRINT("ang timer done\n");
 					navi->startMotion(PaniMotionInfo(PIKIANIM_Punch, navi), PaniMotionInfo(PIKIANIM_Punch));
-					mState = 1;
+					mUfoState = 1;
 					PRINT("ang time out recover !!\n");
 					effectMgr->create(EffectMgr::EFF_Rocket_NaviRecover, navi->mSRT.t, nullptr, nullptr);
 				}
@@ -900,7 +900,7 @@ void NaviUfoState::exec(Navi* navi)
 			PRINT("giveup using odometer!\n");
 			BUGPRINT("giveup using odometer");
 			navi->startMotion(PaniMotionInfo(PIKIANIM_Punch, navi), PaniMotionInfo(PIKIANIM_Punch));
-			mState = 1;
+			mUfoState = 1;
 			effectMgr->create(EffectMgr::EFF_Rocket_NaviRecover, navi->mSRT.t, nullptr, nullptr);
 			navi->mVelocity.set(0.0f, 0.0f, 0.0f);
 			navi->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
@@ -913,18 +913,18 @@ void NaviUfoState::exec(Navi* navi)
 		}
 	}
 
-	if (mState == 1) {
+	if (mUfoState == 1) {
 		navi->mVelocity.set(0.0f, 0.0f, 0.0f);
 		navi->mVolatileVelocity.set(0.0f, 0.0f, 0.0f);
 		navi->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 	}
 
-	if (mState == 2 && --mRecoveryTimer == 0) {
+	if (mUfoState == 2 && --mRecoveryTimer == 0) {
 		gameflow.mGameInterface->message(MOVIECMD_TextDemo, zen::ogScrTutorialMgr::TUT_LifeUp);
-		mState = 3;
+		mUfoState = 3;
 	}
 
-	if (mState == 3 && !gameflow.mIsUIOverlayActive) {
+	if (mUfoState == 3 && !gameflow.mIsUIOverlayActive) {
 		transit(navi, NAVISTATE_Walk);
 	}
 }
@@ -951,9 +951,9 @@ void NaviUfoState::cleanup(Navi* navi)
 void NaviUfoState::procAnimMsg(Navi* navi, MsgAnim* msg)
 {
 	PRINT("PROC ANIM MSG !!!\n");
-	if (msg->mKeyEvent->mEventType == KEY_Finished && mState == 1) {
+	if (msg->mKeyEvent->mEventType == KEY_Finished && mUfoState == 1) {
 		PRINT("ANIM DONE ! JUMP!\n");
-		mState         = 2;
+		mUfoState      = 2;
 		mRecoveryTimer = 10;
 	}
 }
@@ -1626,7 +1626,7 @@ void NaviGatherState::init(Navi* navi)
 	navi->mWhistleTimer      = 0.0f;
 	navi->_AC4               = 0.0f;
 	navi->mWhistleCircleMode = 1;
-	mWhistleAnimPhase        = 0;
+	mGatherState             = 0;
 	SeSystem::playPlayerSe(SE_GATHER);
 
 	int kEffID = (navi->mNaviID == 0) ? KandoEffect::NaviWhistle0 : KandoEffect::NaviWhistle1;
@@ -1673,7 +1673,7 @@ void NaviGatherState::exec(Navi* navi)
 	bool up   = navi->mKontroller->keyUp(KeyConfig::_instance->mSetCursorKey.mBind);
 	navi->makeVelocity(false);
 
-	if (mWhistleAnimPhase == 0) {
+	if (mGatherState == 0) {
 		return;
 	}
 
@@ -1684,7 +1684,7 @@ void NaviGatherState::exec(Navi* navi)
 		return;
 	}
 
-	if (mWhistleAnimPhase == 2) {
+	if (mGatherState == 2) {
 		transit(navi, NAVISTATE_Walk);
 		return;
 	}
@@ -1775,12 +1775,12 @@ void NaviGatherState::procAnimMsg(Navi* navi, MsgAnim* msg)
 	}
 	case KEY_LoopStart:
 	{
-		mWhistleAnimPhase = 1;
+		mGatherState = 1;
 		break;
 	}
 	case KEY_Finished:
 	{
-		mWhistleAnimPhase = 2;
+		mGatherState = 2;
 		transit(navi, NAVISTATE_Walk);
 		break;
 	}
@@ -1919,7 +1919,7 @@ void NaviThrowWaitState::init(Navi* navi)
 		}
 	}
 
-	if (maxDist <= C_NAVI_PARM(navi, mPluckGrabRange)) {
+	if (maxDist <= C_NAVI_PARM(navi, mGrabPikiRange)) {
 		mHeldThrowPiki = throwPiki;
 	} else {
 		mPendingThrowPiki = throwPiki;
@@ -2007,7 +2007,7 @@ void NaviThrowWaitState::exec(Navi* navi)
 			}
 			Vector3f diff = mPendingThrowPiki->mSRT.t - navi->mSRT.t;
 			f32 d         = diff.length();
-			if (d <= C_NAVI_PARM(navi, mPluckGrabRange)) {
+			if (d <= C_NAVI_PARM(navi, mGrabPikiRange)) {
 				navi->mMotionSpeed = 30.0f;
 				navi->startMotion(PaniMotionInfo(PIKIANIM_ThrowWait, navi), PaniMotionInfo(PIKIANIM_ThrowWait));
 				navi->enableMotionBlend();
@@ -2139,15 +2139,16 @@ void NaviThrowState::procAnimMsg(Navi* navi, MsgAnim* msg)
 		mTargetPiki->mFSM->transit(mTargetPiki, 14);
 		rumbleMgr->start(RUMBLE_Unk2, 0, nullptr);
 
-		// none of this is used for anything
-		f32 test = C_NAVI_PARM(navi, mThrowMinDistance)
-		         + (C_NAVI_PARM(navi, mThrowMaxDistance) - C_NAVI_PARM(navi, mThrowMinDistance))
-		               * (navi->mThrowHoldTime / C_NAVI_PARM(navi, mThrowHoldMaxTime));
-		Vector3f unused(sinf(navi->mFaceDirection) * test, 0.0f, cosf(navi->mFaceDirection) * test);
-		Vector3f speed = unused + navi->mSRT.t;
+		// Unused alternative (horizontal) throw charging.  A throw would fall short of the cursor if not charged.
+		f32 throwDistance = C_NAVI_PARM(navi, mThrowMinDistance)
+		                  + (C_NAVI_PARM(navi, mThrowMaxDistance) - C_NAVI_PARM(navi, mThrowMinDistance))
+		                        * (navi->mThrowHoldTime / C_NAVI_PARM(navi, mThrowHoldMaxTime));
+		Vector3f throwOffset(sinf(navi->mFaceDirection) * throwDistance, 0.0f, cosf(navi->mFaceDirection) * throwDistance);
+		Vector3f throwPos = throwOffset + navi->mSRT.t;
 
-		speed = navi->mCursorWorldPos;
-		navi->throwPiki(mTargetPiki, speed);
+		// Sounds really lame.  Discard all of that and just throw to the cursor.
+		throwPos = navi->mCursorWorldPos;
+		navi->throwPiki(mTargetPiki, throwPos);
 		mHasThrownPiki = true;
 		break;
 	}
@@ -2240,7 +2241,7 @@ void NaviPushState::exec(Navi* navi)
 		return;
 	}
 
-	if (navi->mWallCollObj && AICONST._64()) {
+	if (navi->mWallCollObj && AICONST.mPushEveryFrame()) {
 		Vector3f dir(sinf(navi->mFaceDirection), 0.0f, cosf(navi->mFaceDirection));
 		navi->mWallCollObj->applyVelocity(*navi->mWallPlane, navi->mSRT.t, dir);
 	}
@@ -2264,7 +2265,7 @@ void NaviPushState::procAnimMsg(Navi* navi, MsgAnim* msg)
 	switch (msg->mKeyEvent->mEventType) {
 	case KEY_LoopEnd:
 	{
-		if (navi->mWallCollObj && !AICONST._64()) {
+		if (navi->mWallCollObj && !AICONST.mPushEveryFrame()) {
 			Vector3f dir(sinf(navi->mFaceDirection), 0.0f, cosf(navi->mFaceDirection));
 			dir = dir * 4.0f;
 			navi->mWallCollObj->applyVelocity(*navi->mWallPlane, navi->mSRT.t, dir);
@@ -2391,7 +2392,7 @@ void NaviNukuState::init(Navi* navi)
 	}
 
 	navi->mPressedTimer = 0.0f;
-	mPullCountRemaining = C_NAVI_PARM(navi, mPluckLoopCount);
+	mPullCountRemaining = C_NAVI_PARM(navi, mPulloutLoopCount);
 	if (navi->mIsCursorVisible && !playerState->isChallengeMode() && !navi->mIsPlucking && playerState->mTotalPluckedPikiCount < 100) {
 		cameraMgr->mCamera->startMotion(cameraMgr->mCamera->mAttentionInfo);
 		BUGPRINT("> camera START MOTION | NUKU");
@@ -2399,7 +2400,7 @@ void NaviNukuState::init(Navi* navi)
 		cameraMgr->mCamera->mControlsEnabled = false;
 	}
 
-	if (!AICONST._54()) {
+	if (!AICONST.mNaviPulloutCancel()) {
 		navi->_930 = false;
 	}
 	navi->_930          = false;
@@ -2441,8 +2442,8 @@ void NaviNukuState::cleanup(Navi* navi)
 {
 	if (!mWantsNextPluck && navi->mIsPlucking) {
 		PRINT("renzoku %d + 1 nuki !!\n", navi->mFastPluckKeyTaps);
-		navi->mFastPluckKeyTaps = 0;
-		navi->mNoPluckTimer     = 0;
+		navi->mFastPluckKeyTaps     = 0;
+		navi->mAttentionCameraTimer = 0;
 	}
 	playerState->mTotalPluckedPikiCount++;
 	PRINT("** player pulled out %d pikmins so far\n", playerState->mTotalPluckedPikiCount);
@@ -2774,7 +2775,7 @@ void NaviAttackState::init(Navi* navi)
 	navi->enableMotionBlend();
 	navi->mNaviAnimMgr.getLowerAnimator().startMotion(PaniMotionInfo(PIKIANIM_Nigeru));
 	navi->mNaviAnimMgr.getLowerAnimator().mAnimationCounter = 10.0f;
-	mAttackPhase                                            = 0;
+	mAttackState                                            = 0;
 	_18                                                     = 0.0f;
 	_14                                                     = 0.0f;
 	seSystem->playPlayerSe(SE_PLAYER_PUNCH);
@@ -2805,7 +2806,7 @@ void NaviAttackState::exec(Navi* navi)
 		mGatherRequested = true;
 	}
 
-	if (mAttackPhase != 1) {
+	if (mAttackState != 1) {
 		return;
 	}
 
@@ -2827,7 +2828,7 @@ void NaviAttackState::exec(Navi* navi)
 						effectMgr->create(EffectMgr::EFF_Navi_PunchB, dir, nullptr, nullptr);
 						rumbleMgr->start(RUMBLE_Unk2, 0, nullptr);
 						navi->playEventSound(teki, SE_PIKI_ATTACK_HIT);
-						mAttackPhase = 2;
+						mAttackState = 2;
 					} else {
 						if (mGatherRequested) {
 							transit(navi, NAVISTATE_Gather);
@@ -2854,7 +2855,7 @@ void NaviAttackState::procAnimMsg(Navi* navi, MsgAnim* msg)
 	switch (msg->mKeyEvent->mEventType) {
 	case KEY_Action0:
 	{
-		mAttackPhase = 1;
+		mAttackState = 1;
 		break;
 	}
 	case KEY_Finished:
@@ -3114,7 +3115,7 @@ void NaviStartingState::init(Navi* navi)
 		mWalkTargetPos.y = mapMgr->getMinY(mWalkTargetPos.x, mWalkTargetPos.z, true);
 		mWalkTargetPos   = ufo->getGoalPos();
 	}
-	mStartPhase      = STARTPHASE_Delay;
+	mStartingState   = STARTPHASE_Delay;
 	mStartDelayTimer = 1.7f;
 
 	GoalItem* goal = itemMgr->getContainer(Blue); // lol?
@@ -3131,11 +3132,11 @@ void NaviStartingState::init(Navi* navi)
  */
 void NaviStartingState::procCollideMsg(Navi* navi, MsgCollide* msg)
 {
-	if (mStartPhase == STARTPHASE_PlayStartAnim) {
+	if (mStartingState == STARTPHASE_PlayStartAnim) {
 		return;
 	}
 	PRINT("collide cease !! : %s\n", ObjType::getName(msg->mEvent.mCollider->mObjType));
-	mStartPhase = STARTPHASE_PlayStartAnim;
+	mStartingState = STARTPHASE_PlayStartAnim;
 	navi->mNaviAnimMgr.startMotion(PaniMotionInfo(PIKIANIM_Sagasu2, navi), PaniMotionInfo(PIKIANIM_Sagasu2));
 	navi->mVelocity.set(0.0f, 0.0f, 0.0f);
 	navi->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
@@ -3152,12 +3153,12 @@ void NaviStartingState::exec(Navi* navi)
 		mWalkTargetPos = ufo->getGoalPos();
 	}
 
-	switch (mStartPhase) {
+	switch (mStartingState) {
 	case 0:
 	{
 		mStartDelayTimer -= gsys->getFrameTime();
 		if (mStartDelayTimer < 0.0f) {
-			mStartPhase = STARTPHASE_MoveToGoal;
+			mStartingState = STARTPHASE_MoveToGoal;
 			navi->mOdoMeter.start(1.0f, 10.0f);
 		}
 		return;
@@ -3174,7 +3175,7 @@ void NaviStartingState::exec(Navi* navi)
 		}
 
 		if (len < 6.0f) {
-			mStartPhase = STARTPHASE_PlayStartAnim;
+			mStartingState = STARTPHASE_PlayStartAnim;
 			navi->mNaviAnimMgr.startMotion(PaniMotionInfo(PIKIANIM_Sagasu2, navi), PaniMotionInfo(PIKIANIM_Sagasu2));
 			navi->mVelocity.set(0.0f, 0.0f, 0.0f);
 			navi->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
@@ -3202,7 +3203,7 @@ void NaviStartingState::procAnimMsg(Navi* navi, MsgAnim* msg)
 	case KEY_Finished:
 	case KEY_LoopEnd:
 	{
-		if (mStartPhase == STARTPHASE_PlayStartAnim) {
+		if (mStartingState == STARTPHASE_PlayStartAnim) {
 			mIsStartAnimComplete = true;
 		}
 		break;

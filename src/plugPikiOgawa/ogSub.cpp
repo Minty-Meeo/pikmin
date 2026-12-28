@@ -75,39 +75,44 @@ void setTextColor(P2DTextBox* tbox, P2DPicture* pic)
 	pic->setBlack(black);
 }
 
+#define CVS_BUFSIZE 512
+
 /**
- * @todo: Documentation
+ * @brief Writes the Nth comma/newline-separated substring of `cvsString` to `outBuffer`.
+ * @param outBuffer Buffer where the substring is written (null-terminated).  This should be `CVS_BUFSIZE` large.
+ * @param cvsString String containing (ideally) at least N substrings.
+ * @param n Index of which substring to find.
+ * @return `true` if `cvsString` ends earlier than expected (meaning `outBuffer` is not valid), otherwise `false`.
  */
-bool getStringCVS(char* outStr, immut char* csvText, short fieldIndex)
+bool getStringCVS(char* outBuffer, immut char* cvsString, short n)
 {
-	s16 remainingChars = 512;
-	while (fieldIndex > 0) {
-		char currentChar = *csvText;
-		if (!currentChar) {
+	s16 bufSizeRemain = CVS_BUFSIZE;
+	while (n > 0) {
+		char c = *cvsString;
+		if (c == '\0') {
 			return true;
 		}
-		if (currentChar == ',' || currentChar == '\n') {
-			fieldIndex--;
+		if (c == ',' || c == '\n') {
+			n--;
 		}
-		csvText++;
+		cvsString++;
 	}
 
 	while (true) {
-		char currentChar = *csvText;
-		if (currentChar != 0 && currentChar != ',' && currentChar != '\n') {
-			*outStr++ = currentChar;
-			csvText++;
-			remainingChars--;
-			if (remainingChars < 0) {
-				PRINT("文字列が%d文字を超えました。\n", 0); // 'the string exceeds %d characters.'
-				return true;
-			}
-		} else {
+		char c = *cvsString;
+		if (c == '\0' || c == ',' || c == '\n') {
 			break;
 		}
-	};
+		*outBuffer++ = c;
+		cvsString++;
+		bufSizeRemain--;
+		if (bufSizeRemain < 0) {
+			PRINT("文字列が%d文字を超えました。\n", CVS_BUFSIZE); // 'the string exceeds %d characters.'
+			return true;
+		}
+	}
 
-	*outStr = 0;
+	*outBuffer = '\0';
 	return false;
 }
 
@@ -117,7 +122,7 @@ bool getStringCVS(char* outStr, immut char* csvText, short fieldIndex)
 PikaAlphaMgr::PikaAlphaMgr(P2DScreen* screen)
 {
 	mAlphaCount = 0;
-	char str[512];
+	char str[CVS_BUFSIZE];
 	char buf[8];
 	for (int i = 0; i < 100; i++) {
 		sprintf(buf, "pk%02d", i);
@@ -587,7 +592,7 @@ void movePicturePos(P2DPicture* alignPic, P2DPicture* movingPic)
  */
 ogTexAnimSubMgr::ogTexAnimSubMgr(P2DScreen* screen, P2DPicture* pic, P2DTextBox* tbox)
 {
-	char tmpStr[512];
+	char tmpStr[CVS_BUFSIZE];
 	mTextureCount    = 0;
 	mPicture         = pic;
 	mTextBox         = tbox;

@@ -32,16 +32,16 @@ public:
 	struct Parms : public Parameters {
 		Parms()
 		    : Parameters("Navi::Parms")
-		    , mStartOffset(this, 30.0f, 0.0f, 100.0f, "p00", "先頭オフセット")         // 'start offset'
+		    , mFrontOffset(this, 30.0f, 0.0f, 100.0f, "p00", "先頭オフセット")         // 'front offset'
 		    , mLengthLimit(this, 150.0f, 10.0f, 1000.0f, "p01", "長さリミット")        // 'length limit'
 		    , mMaxPosSize(this, 12.0f, 1.0f, 50.0f, "p02", "ポジションの大きさ(最大)") // 'position size (maximum)'
 		{
 		}
 
 		// _28-_2C = Parameters
-		Parm<f32> mStartOffset; // _2C, p00
-		Parm<f32> mLengthLimit; // _3C, p01
-		Parm<f32> mMaxPosSize;  // _4C, p02
+		Parm<f32> mFrontOffset; // _2C, p00, distance of the formation's forefront
+		Parm<f32> mLengthLimit; // _3C, p01, turns the formation into an oval when it grows too large
+		Parm<f32> mMaxPosSize;  // _4C, p02, distance between slots in the formation
 	};
 
 	/**

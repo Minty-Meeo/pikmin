@@ -174,7 +174,7 @@ void PelletView::becomePellet(u32 id, Vector3f NRef pos, f32 direction)
 	pellet->mAngularMomentum.set(0.0f, 0.0f, 0.0f);
 	pellet->mAngularVelocity.set(0.0f, 0.0f, 0.0f);
 	pellet->mVolatileVelocity.set(0.0f, 0.0f, 0.0f);
-	pellet->_B0.set(0.0f, 0.0f, 0.0f);
+	pellet->mExtraVelocity.set(0.0f, 0.0f, 0.0f);
 	pellet->startAI(0);
 	pellet->useRealDynamics();
 
@@ -340,8 +340,8 @@ void Pellet::setTrySound(bool doSetOn)
  */
 void Pellet::startPick()
 {
-	if (!playerState->mDemoFlags.isFlag(DEMOFLAG_Unk9)) {
-		playerState->mDemoFlags.setFlagOnly(DEMOFLAG_Unk9);
+	if (!playerState->mDemoFlags.isFlag(DEMOFLAG_FirstPelletTimeout)) {
+		playerState->mDemoFlags.setFlagOnly(DEMOFLAG_FirstPelletTimeout);
 	}
 
 	setTrySound(false);

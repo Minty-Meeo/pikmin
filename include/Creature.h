@@ -380,7 +380,7 @@ public:
 	SRT mSRT;                            // _7C scale, _88 rotation, _94 translation (position)
 	f32 mFaceDirection;                  // _A0
 	Vector3f mTargetVelocity;            // _A4, a.k.a. "drive"
-	Vector3f _B0;                        // _B0
+	Vector3f mExtraVelocity;             // _B0, always set to zero
 	Vector3f mVolatileVelocity;          // _BC
 	u32 mCreatureFlags;                  // _C8, bitflag
 	f32 mAirResistance;                  // _CC

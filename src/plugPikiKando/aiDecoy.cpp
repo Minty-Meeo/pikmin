@@ -54,17 +54,17 @@ Creature* ActDecoy::update()
 	if (teki) {
 		f32 dist = qdist2(teki, mPiki);
 		if (dist < 60.0f) {
-			mState = 0;
+			mDecoyState = 0;
 		} else {
-			mState = 2;
+			mDecoyState = 2;
 		}
 	} else {
-		if (mState != 3) {
+		if (mDecoyState != 3) {
 			mDecoyTimer = 5.0f;
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_Wait), PaniMotionInfo(PIKIANIM_Wait));
 		}
 
-		mState = 3;
+		mDecoyState = 3;
 	}
 
 	return teki;
@@ -98,7 +98,7 @@ void ActDecoy::animationKeyUpdated(immut PaniAnimKeyEvent&)
 int ActDecoy::exec()
 {
 	Creature* teki = update();
-	switch (mState) {
+	switch (mDecoyState) {
 	case 3:
 	{
 		mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
@@ -133,7 +133,7 @@ int ActDecoy::exec()
 		tekiDir.normalise();
 		mPiki->setSpeed(1.0f, tekiDir);
 		if (dist > 60.0f) {
-			mState = 2;
+			mDecoyState = 2;
 		}
 		break;
 	}

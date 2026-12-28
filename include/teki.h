@@ -481,7 +481,7 @@ public:
 	int mActionStateId;                           // _338
 	f32 mStoredDamage;                            // _33C, damage waiting to be applied on next makeDamaged call
 	f32 mDamageCount;                             // _340
-	int _344;                                     // _344
+	int mDamagePortion;                           // _344, which tagged collpart last interacted with an attack, -1 for none
 	int mRouteWayPointMax;                        // _348, size of mRouteWayPoints array
 	int mRouteWayPointCount;                      // _34C
 	u32 mPathHandle;                              // _350

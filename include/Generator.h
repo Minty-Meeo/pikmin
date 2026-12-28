@@ -35,7 +35,7 @@ enum GenCarryOverFlags {
 	GENCARRY_SaveGenerator  = 1 << 0, ///< 0x1, save generator between days (will not be added to the cache if not set).
 	GENCARRY_SaveCreature   = 1 << 1, ///< 0x2, save spawned creature itself (for walls, bridges, pushable bags).
 	GENCARRY_SaveSpawnCount = 1 << 2, ///< 0x4, save how many creatures are alive between days (and reset after certain number of days).
-	GENCARRY_SaveProperties = 1 << 3, ///< 0x8, save class-specific info about creature (position, health) (needs `GENCARRY_SaveCreature`).
+	GENCARRY_SavePosition   = 1 << 3, ///< 0x8, save the creature's position between days (needs `GENCARRY_SaveCreature`).
 };
 
 /**
@@ -786,7 +786,7 @@ struct GenTypeAtOnce : public GenType {
 struct GenTypeInitRand : public GenType {
 	GenTypeInitRand()
 	    : GenType('irnd', "最初から生む（ランダム）") // 'generate from the beginning (random)'
-	    , _38(this, 1, 0, 0, "p00", "最低数")         // 'minimum number'
+	    , mMinCount(this, 1, 0, 0, "p00", "最低数")   // 'minimum number'
 	    , mMaxCount(this, 5, 0, 0, "p01", "最高数")   // 'maximum number'
 	{
 	}
@@ -799,7 +799,7 @@ struct GenTypeInitRand : public GenType {
 
 	// _04     = VTBL
 	// _00-_38 = GenType
-	Parm<int> _38;       // _38
+	Parm<int> mMinCount; // _38
 	Parm<int> mMaxCount; // _48, p01
 };
 

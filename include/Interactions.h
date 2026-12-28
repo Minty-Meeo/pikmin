@@ -480,11 +480,11 @@ struct InteractSuck : public Interaction {
  */
 class InteractSwallow : public Interaction {
 public:
-	inline InteractSwallow(Creature* owner, CollPart* mouthPart, int p3)
+	inline InteractSwallow(Creature* owner, CollPart* mouthPart, BOOL showPikiStem)
 	    : Interaction(owner)
 	{
-		_08        = p3;
-		mMouthPart = mouthPart;
+		mShowPikiStem = showPikiStem;
+		mMouthPart    = mouthPart;
 	}
 
 	virtual bool actCommon(Creature*) immut;   // _08
@@ -496,7 +496,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_08 = Interaction
-	int _08;              // _08
+	BOOL mShowPikiStem;   // _08
 	CollPart* mMouthPart; // _0C
 };
 

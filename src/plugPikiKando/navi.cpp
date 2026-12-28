@@ -455,18 +455,18 @@ Navi::Navi(CreatureProp* props, int naviID)
 	mSlimeEffect      = new SlimeEffect();
 	memStat->end("naviEff");
 
-	mPlateMgr                 = nullptr;
-	_AD8                      = 0.0f;
-	mNaviID                   = naviID;
-	_ACC                      = false;
-	_AD0                      = 0;
-	mNeutralTime              = 0.0f;
-	mPlateDirLocked           = false;
-	mFormationBandStableTimer = 0;
-	mFormationBand            = 0;
-	mCurrState                = nullptr;
-	mNaviShapeObject          = naviMgr->mNaviShapeObject[mNaviID];
-	mCollInfo                 = new CollInfo(5);
+	mPlateMgr              = nullptr;
+	_AD8                   = 0.0f;
+	mNaviID                = naviID;
+	_ACC                   = false;
+	_AD0                   = 0;
+	mNeutralTime           = 0.0f;
+	mPlateDirLocked        = false;
+	mFormationStateCounter = 0;
+	mFormationState        = 0;
+	mCurrState             = nullptr;
+	mNaviShapeObject       = naviMgr->mNaviShapeObject[mNaviID];
+	mCollInfo              = new CollInfo(5);
 	mCollInfo->initInfo(mNaviShapeObject->mShape, nullptr, nullptr);
 	mNaviAnimMgr.init(mNaviShapeObject->mAnimMgr, &mNaviShapeObject->mAnimatorB, &mNaviShapeObject->mAnimatorA, naviMgr->mMotionTable);
 	mWhistleCircleMode = 0;
@@ -568,16 +568,16 @@ void Navi::reset()
 	mForcePikiDistCheck = false;
 	mIsRidingUfo        = false;
 	setPellet(false);
-	mLookAtPosPtr               = nullptr;
-	mIsPlucking                 = false;
-	mFastPluckKeyTaps           = false;
-	mCollidedWorkObj            = nullptr;
-	mCollidedWorkObjTimer       = 0.0f;
-	mIsInWater                  = false;
-	mPluckCursorVisibilityTimer = 0;
-	mIsCursorVisible            = FALSE;
-	mPendingLowerMotionId       = 1;
-	mLowerMotionCooldown        = 5;
+	mLookAtPosPtr         = nullptr;
+	mIsPlucking           = false;
+	mFastPluckKeyTaps     = false;
+	mCollidedWorkObj      = nullptr;
+	mCollidedWorkObjTimer = 0.0f;
+	mIsInWater            = false;
+	mPikiNukareCounter    = 0;
+	mIsCursorVisible      = FALSE;
+	mPendingLowerMotionId = 1;
+	mLowerMotionCooldown  = 5;
 	mWalkAnimPrevPos.set(0.0f, 0.0f, 0.0f);
 	for (int i = 0; i < 32; i++) {
 		mWhistleFxPosArr[i].set(0.0f, 0.0f, 0.0f);
@@ -693,10 +693,10 @@ void Navi::updateWalkAnimation()
 
 	Vector3f moveDelta    = mSRT.t - mWalkAnimPrevPos;
 	moveDelta.y           = 0.0f;
-	f32 moveSpeed         = moveDelta.length() / gsys->getFrameTime();
+	f32 motionSpeed       = moveDelta.length() / gsys->getFrameTime();
 	int currLowerMotionID = mNaviAnimMgr.getLowerAnimator().getCurrentMotionIndex();
 	if (_30) {
-		moveSpeed = 0.0f;
+		motionSpeed = 0.0f;
 	}
 
 	if (mRope) {
@@ -714,31 +714,31 @@ void Navi::updateWalkAnimation()
 	f32 absFaceDirDelta  = absF(mFaceDirection - mWalkAnimPrevDir);
 	Navi* motionListener = nullptr;
 	int desiredLowerMotionID;
-	if (moveSpeed < NAVI_PARM(mAsibumiStartSpeed)) {
+	if (motionSpeed < NAVI_PARM(mAsibumiStartSpeed)) {
 		desiredLowerMotionID = PIKIANIM_Wait;
 		if (absFaceDirDelta > 0.01f) {
 			desiredLowerMotionID = PIKIANIM_Asibumi;
 		}
-		moveSpeed = 30.0f;
+		motionSpeed = 30.0f;
 
-	} else if (moveSpeed < NAVI_PARM(mWalkStartSpeed)) {
+	} else if (motionSpeed < NAVI_PARM(mWalkStartSpeed)) {
 		desiredLowerMotionID = PIKIANIM_Asibumi;
-		moveSpeed            = 30.0f;
+		motionSpeed          = 30.0f;
 
-	} else if (moveSpeed < NAVI_PARM(mRunStartSpeed)) {
+	} else if (motionSpeed < NAVI_PARM(mRunStartSpeed)) {
 		desiredLowerMotionID = PIKIANIM_Walk;
 		motionListener       = this;
-		f32 speedRatio       = (moveSpeed - NAVI_PARM(mWalkStartSpeed)) / (NAVI_PARM(mRunStartSpeed) - NAVI_PARM(mWalkStartSpeed));
-		moveSpeed            = NAVI_PARM(mWalkAnimMinFrames) + (NAVI_PARM(mWalkAnimMaxFrames) - NAVI_PARM(mWalkAnimMinFrames)) * speedRatio;
+		f32 speedRatio       = (motionSpeed - NAVI_PARM(mWalkStartSpeed)) / (NAVI_PARM(mRunStartSpeed) - NAVI_PARM(mWalkStartSpeed));
+		motionSpeed          = NAVI_PARM(mWalkFramerateMin) + (NAVI_PARM(mWalkFramerateMax) - NAVI_PARM(mWalkFramerateMin)) * speedRatio;
 
-	} else if (moveSpeed < NAVI_PARM(mEscapeStartSpeed)) {
+	} else if (motionSpeed < NAVI_PARM(mEscapeStartSpeed)) {
 		desiredLowerMotionID = PIKIANIM_Run;
 		motionListener       = this;
-		f32 speedRatio       = (moveSpeed - NAVI_PARM(mRunStartSpeed)) / (NAVI_PARM(mEscapeStartSpeed) - NAVI_PARM(mRunStartSpeed));
-		moveSpeed            = NAVI_PARM(mRunAnimMinFrames) + (NAVI_PARM(mRunAnimMaxFrames) - NAVI_PARM(mRunAnimMinFrames)) * speedRatio;
+		f32 speedRatio       = (motionSpeed - NAVI_PARM(mRunStartSpeed)) / (NAVI_PARM(mEscapeStartSpeed) - NAVI_PARM(mRunStartSpeed));
+		motionSpeed          = NAVI_PARM(mRunFramerateMin) + (NAVI_PARM(mRunFramerateMax) - NAVI_PARM(mRunFramerateMin)) * speedRatio;
 
 	} else {
-		moveSpeed            = NAVI_PARM(mEscapeAnimMinFrames);
+		motionSpeed          = NAVI_PARM(mNigeruFramerateMin);
 		motionListener       = this;
 		desiredLowerMotionID = PIKIANIM_Nigeru;
 	}
@@ -782,7 +782,7 @@ void Navi::updateWalkAnimation()
 		}
 	}
 
-	mMotionSpeed = moveSpeed;
+	mMotionSpeed = motionSpeed;
 }
 
 /**
@@ -819,14 +819,14 @@ void Navi::update()
 	if (mIsPlucking) {
 		int state = mStateMachine->getCurrID(this);
 		if (state != NAVISTATE_Nuku && state != NAVISTATE_NukuAdjust) {
-			mNoPluckTimer++;
-			if (mNoPluckTimer > NAVI_PARM(mPostPluckZoomOutTime)) {
+			mAttentionCameraTimer++;
+			if (mAttentionCameraTimer > NAVI_PARM(mAttentionCameraDuration)) {
 				mIsPlucking       = false;
 				mFastPluckKeyTaps = 0;
 				BUGPRINT("< camera FINISH MOTION");
 				cameraMgr->mCamera->finishMotion();
 				cameraMgr->mCamera->mControlsEnabled = true;
-				mNoPluckTimer                        = 0;
+				mAttentionCameraTimer                = 0;
 			}
 		}
 	}
@@ -1040,7 +1040,7 @@ void Navi::callPikis(f32 radius)
 			piki->getState();
 		}
 
-		if (AICONST.mDoPluckWithCursor() && (mNaviID == piki->mPlayerId || piki->mPlayerId == -1) && piki->isBuried()
+		if (AICONST.mCursorPullout() && (mNaviID == piki->mPlayerId || piki->mPlayerId == -1) && piki->isBuried()
 		    && piki->getState() == PIKISTATE_Bury && dist < radius) {
 			piki->mNavi = this;
 			piki->mFSM->transit(piki, PIKISTATE_AutoNuki);
@@ -1057,7 +1057,7 @@ void Navi::callPikis(f32 radius)
 			PikiHeadItem* sprout = static_cast<PikiHeadItem*>(maybeSprout);
 			Vector3f sproutSep   = maybeSprout->mSRT.t - mCursorWorldPos;
 			f32 sproutDist       = speedy_sqrtf(sproutSep.x * sproutSep.x + sproutSep.z * sproutSep.z);
-			if (!AICONST.mDoPluckWithCursor()) {
+			if (!AICONST.mCursorPullout()) {
 				continue;
 			}
 
@@ -1303,7 +1303,7 @@ void Navi::doAttack()
 }
 
 /**
- * @todo: Documentation
+ * @return `true` if close to any onyon, otherwise `false`.
  * @note UNUSED Size: 00009C
  */
 bool Navi::insideOnyon()
@@ -1390,12 +1390,12 @@ bool Navi::procActionButton()
 	PikiHeadItem* closestSprout = nullptr;
 	f32 minDist;
 	if (isInsideOnyon) {
-		minDist = NAVI_PARM(mActionRadius);
+		minDist = NAVI_PARM(mPulloutRadius);
 	} else {
-		minDist = NAVI_PARM(mPluckDistanceOutsideOnyon);
+		minDist = NAVI_PARM(mPulloutRadiusOutsideOnyon);
 	}
 	if (mFastPluckKeyTaps > 0) {
-		minDist = NAVI_PARM(mContinuousPluckDistance);
+		minDist = NAVI_PARM(mPulloutRadiusSequential);
 	}
 	CI_LOOP(iter)
 	{
@@ -1663,7 +1663,7 @@ void Navi::reviseController(Vector3f& stickPos)
 	f32 theta  = roundAng(atan2f(stickPos.x, stickPos.z));
 
 	// bin angle in amounts set by navi parameter
-	f32 binWidth    = (PI / 180.0f) * NAVI_PARM(mShakePreventionAngle);
+	f32 binWidth    = (PI / 180.0f) * NAVI_PARM(mInputStabilizationAngle);
 	f32 binnedAngle = binWidth * int((theta + binWidth * 0.5f) / binWidth);
 
 	// calculate amount to boost stick magnitude by
@@ -1794,12 +1794,13 @@ void Navi::makeVelocity(bool isSunset)
 		mNeutralTime = 0.0f;
 	}
 
-	bool check = false;
-	if (mNeutralTime >= NAVI_PARM(mCursorMoveDelayTime)) {
-		check = true;
+	bool idleTurnToCursor = false;
+	if (mNeutralTime >= NAVI_PARM(mIdleTurnToCursorTime)) {
+		idleTurnToCursor = true;
 	}
 
-	if ((check || (!check && stickMag > NAVI_PARM(mNeutralStickThreshold))) && stickMag <= NAVI_PARM(mCursorMoveStickThreshold)) {
+	if ((idleTurnToCursor || (!idleTurnToCursor && stickMag > NAVI_PARM(mNeutralStickThreshold)))
+	    && stickMag <= NAVI_PARM(mCursorMoveStickThreshold)) {
 		mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 		Vector3f cursorPos(mCursorPosition);
 		mFaceDirection += 0.2f * angDist(roundAng(atan2f(cursorPos.x, cursorPos.z)), mFaceDirection);
@@ -1917,37 +1918,37 @@ void Navi::makeCStick(bool isSunset)
 			}
 		}
 
-		if (nearestPikiDist < NAVI_PARM(mPikiWaitRange)) {
-			if (mFormationBand == 0) {
-				mFormationBandStableTimer++;
+		if (nearestPikiDist < NAVI_PARM(mPikiFormationWaitRange)) {
+			if (mFormationState == 0) {
+				mFormationStateCounter++;
 			} else {
-				mFormationBandStableTimer = 0;
-				mFormationBand            = 0;
+				mFormationStateCounter = 0;
+				mFormationState        = 0;
 			}
 		} else if (nearestPikiDist < NAVI_PARM(mPikiFormationChangeRange)) {
-			if (mFormationBand == 1) {
-				mFormationBandStableTimer++;
+			if (mFormationState == 1) {
+				mFormationStateCounter++;
 			} else {
-				mFormationBandStableTimer = 0;
-				mFormationBand            = 1;
+				mFormationStateCounter = 0;
+				mFormationState        = 1;
 			}
 		} else {
-			if (mFormationBand == 2) {
-				mFormationBandStableTimer++;
+			if (mFormationState == 2) {
+				mFormationStateCounter++;
 			} else {
-				mFormationBandStableTimer = 0;
-				mFormationBand            = 2;
+				mFormationStateCounter = 0;
+				mFormationState        = 2;
 			}
 		}
 
-		if (mFormationBand == 0) {
+		if (mFormationState == 0) {
 			mRearrangePending = true;
-		} else if (mFormationBand == 1) {
+		} else if (mFormationState == 1) {
 			mRearrangePending   = true;
 			Vector3f squadDelta = mPlateMgr->mPlateOffset - mSRT.t;
 			squadDelta.normalise();
 			mPlateMgr->setPosGray(mSRT.t, atan2f(squadDelta.x, squadDelta.z), mVelocity);
-		} else if (mFormationBand == 2) {
+		} else if (mFormationState == 2) {
 			mIsCStickNeutral = false;
 			if (mRearrangePending) {
 				mPlateMgr->rearrangeSlot(mSRT.t, fallbackSquadYaw, mVelocity);

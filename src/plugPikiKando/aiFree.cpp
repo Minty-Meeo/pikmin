@@ -34,7 +34,7 @@ ActFree::ActFree(Piki* piki)
 }
 
 /**
- * @todo: Documentation
+ * @note "Boid" is probably referring to the Boids algorithm which models flocking behavior.
  */
 void ActFree::initBoid(immut Vector3f& targetPosition, f32 radius)
 {
@@ -52,7 +52,7 @@ void ActFree::initBoid(immut Vector3f& targetPosition, f32 radius)
 }
 
 /**
- * @todo: Documentation
+ * @note "Boid" is probably referring to the Boids algorithm which models flocking behavior.
  */
 void ActFree::exeBoid()
 {

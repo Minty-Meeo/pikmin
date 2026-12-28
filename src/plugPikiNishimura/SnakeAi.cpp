@@ -459,7 +459,7 @@ void SnakeAi::pikiStickMouth()
 		randStartNum++;
 	}
 
-	InteractSwallow swallow(mSnake, mouth->getChildAt(partNum), 0);
+	InteractSwallow swallow(mSnake, mouth->getChildAt(partNum), FALSE);
 	mSnake->getTargetCreature()->stimulate(swallow);
 }
 

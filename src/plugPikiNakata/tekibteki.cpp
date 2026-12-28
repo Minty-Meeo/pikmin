@@ -286,7 +286,7 @@ void BTeki::reset()
 	mHealth           = getParameterF(TPF_Life);
 	mStoredDamage     = 0.0f;
 	mDamageCount      = 0.0f;
-	_344              = -1;
+	mDamagePortion    = -1;
 	_3C0              = 0.0f;
 	_3BC              = 0;
 	mCurrentAnimEvent = KEY_NULL;
@@ -1725,7 +1725,7 @@ bool BTeki::interactDefault(immut TekiInteractionKey& key)
 			return false;
 		}
 
-		_344 = attack->getDamagePortion();
+		mDamagePortion = attack->getDamagePortion();
 		mStoredDamage += attack->mDamage;
 		if (getTekiOption(TEKIOPT_DamageCountable)) {
 			mDamageCount++;

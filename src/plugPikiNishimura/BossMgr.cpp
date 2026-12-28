@@ -809,7 +809,7 @@ void BossMgr::update()
 				next = static_cast<BossNode*>(node->mNext);
 
 				node->mBoss->updateBoss();
-				if (!C_BOSS_PARM(node->mBoss, _1DC) || !node->mBoss->mGrid.aiCulling() || node->mBoss->aiCullable()) {
+				if (!C_BOSS_PARM(node->mBoss, mAICulling) || !node->mBoss->mGrid.aiCulling() || node->mBoss->aiCullable()) {
 					node->mBoss->update();
 				}
 
@@ -842,7 +842,7 @@ void BossMgr::refresh(Graphics& gfx)
 			FOREACH_NODE(BossNode, mActiveNodes[i].mChild, node)
 			{
 				node->mBoss->refreshViewCulling(gfx);
-				if (!C_BOSS_PARM(node->mBoss, _1DC) || !node->mBoss->mGrid.aiCulling() || node->mBoss->aiCullable()) {
+				if (!C_BOSS_PARM(node->mBoss, mAICulling) || !node->mBoss->mGrid.aiCulling() || node->mBoss->aiCullable()) {
 					node->mBoss->refresh(gfx);
 				}
 

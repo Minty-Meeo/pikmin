@@ -1262,7 +1262,7 @@ void TaiCollecPuttingPelletAction::start(Teki& teki)
 
 	Pellet* pellet = (Pellet*)target;
 	pellet->endStickTeki(&teki);
-	pellet->stimulate(InteractSwallow(&teki, teki.mCollInfo->getSphere('slot')->getChildAt(0), 0));
+	pellet->stimulate(InteractSwallow(&teki, teki.mCollInfo->getSphere('slot')->getChildAt(0), FALSE));
 }
 
 /**

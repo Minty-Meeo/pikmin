@@ -655,6 +655,7 @@ protected:
 
 /**
  * @brief Pluck interaction (captain pulling sprout out).
+ * Name is probably romaji for 抜かれ, but I'm not 100% sure.
  *
  * @note Size: 0x10.
  */
@@ -675,6 +676,7 @@ protected:
 
 /**
  * @brief Idle planted sprout waiting to be plucked.
+ * Name is probably romaji for 抜かれ, but I'm not 100% sure.
  *
  * @note Size: 0x10.
  */

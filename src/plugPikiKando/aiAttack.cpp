@@ -82,10 +82,10 @@ void ActAttack::init(Creature* creature)
 		mOther.set(target);
 
 		AndAction::init(target);
-		if (target->isTeki() && !playerState->mDemoFlags.isFlag(DEMOFLAG_Unk9)) {
+		if (target->isTeki() && !playerState->mDemoFlags.isFlag(DEMOFLAG_FirstPelletTimeout)) {
 			Teki* maybePalm = static_cast<Teki*>(target);
 			if (maybePalm->mTekiType == TEKI_Palm) {
-				playerState->mDemoFlags.setFlagOnly(DEMOFLAG_Unk9);
+				playerState->mDemoFlags.setFlagOnly(DEMOFLAG_FirstPelletTimeout);
 			}
 		}
 	}
@@ -307,7 +307,7 @@ int ActAttack::exec()
 		}
 
 		Creature* target = mOther.getPtr();
-		if (AICONST._C4() == 0) {
+		if (AICONST.mAttackMethod() == 0) {
 			if (target->isAlive()) {
 				seMgr->leaveBattle();
 				init(target);

@@ -80,7 +80,7 @@ public:
 		    , mHiddenUnderneathRadius(this, 60.0f, 0.0f, 0.0f, "q10", "見失い範囲")
 		    , mTongueDamageNavi(this, 25.0f, 0.0f, 0.0f, "r00", "Swallow Damage Navi")
 		    , mPressDamageNavi(this, 50.0f, 0.0f, 0.0f, "r01", "Press Damage Navi")
-		    , mNormalKingScale(this, 1.2f, 0.0f, 0.0f, "s00", "モデルスケール")
+		    , mModelScale(this, 1.2f, 0.0f, 0.0f, "s00", "モデルスケール")
 		    , mDetectionRadius(this, 75.0f, 0.0f, 0.0f, "s10", "出現エリア")
 		    , mDispelRadius(this, 200.0f, 0.0f, 0.0f, "s20", "吹き飛ばしエリア")
 		    , mDispelPower(this, 150.0f, 0.0f, 0.0f, "s21", "吹き飛ばしパワー")
@@ -126,7 +126,7 @@ public:
 		Parm<f32> mHiddenUnderneathRadius;      // _294, q10 - radius in which king loses sight of navi/piki underneath itself (lol)
 		Parm<f32> mTongueDamageNavi;            // _2A4, r00
 		Parm<f32> mPressDamageNavi;             // _2B4, r01
-		Parm<f32> mNormalKingScale;             // _2C4, s00
+		Parm<f32> mModelScale;                  // _2C4, s00
 		Parm<f32> mDetectionRadius;             // _2D4, s10
 		Parm<f32> mDispelRadius;                // _2E4, s20 - radius in which navi/piki gets hit by knockback when king appears
 		Parm<f32> mDispelPower;                 // _2F4, s21 - how strong knockback effect is when king appears
