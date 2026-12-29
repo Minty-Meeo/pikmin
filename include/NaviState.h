@@ -90,6 +90,13 @@ public:
  */
 class NaviAttackState : public NaviState {
 public:
+	BEGIN_ENUM_TYPE(AttackState)
+	enum {
+		Unk0,
+		Unk1,
+		Unk2,
+	} END_ENUM_TYPE;
+
 	NaviAttackState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -101,7 +108,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	u16 mAttackState;      // _10
+	u16 mAttackState;      // _10, see `AttackState` enum
 	bool mGatherRequested; // _12
 	f32 _14;               // _14
 	f32 _18;               // _18
@@ -114,6 +121,14 @@ public:
  */
 class NaviBuryState : public NaviState {
 public:
+	BEGIN_ENUM_TYPE(BuryState)
+	enum {
+		Wait,
+		Struggle,
+		StruggleEffect,
+		Escape,
+	} END_ENUM_TYPE;
+
 	NaviBuryState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -125,7 +140,7 @@ public:
 	// _00     = VTBL
 	// _00-_10 = NaviState
 	Vector3f mPreviousStickInput; // _10
-	u8 mBuryState;                // _1C
+	u8 mBuryState;                // _1C, see `BuryState` enum
 	u8 mKeyMashCounter;           // _1D
 	u8 mStruggleCounter;          // _1E
 	u8 mEscapeTimer;              // _1F
@@ -406,6 +421,14 @@ public:
  */
 class NaviFlickState : public NaviState {
 public:
+	BEGIN_ENUM_TYPE(FlickState)
+	enum {
+		Unk0,
+		Unk1,
+		Unk2,
+		Unk3,
+	} END_ENUM_TYPE;
+
 	NaviFlickState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*);      // _20
@@ -416,7 +439,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	u16 mFlickState;          // _10
+	u16 mFlickState;          // _10, see `FlickState` enum
 	f32 mGetupAnimationTimer; // _14
 	f32 mDirection;           // _18
 	f32 mRandVariation;       // _1C
@@ -448,6 +471,13 @@ public:
  */
 class NaviGatherState : public NaviState {
 public:
+	BEGIN_ENUM_TYPE(GatherState)
+	enum {
+		Unk0,
+		Unk1,
+		Unk2,
+	} END_ENUM_TYPE;
+
 	NaviGatherState();
 
 	virtual void procAnimMsg(Navi*, MsgAnim*); // _20
@@ -471,6 +501,15 @@ public:
  */
 class NaviGeyzerState : public NaviState {
 public:
+	BEGIN_ENUM_TYPE(GeyzerState)
+	enum {
+		Unk0,
+		Unk1,
+		Unk2,
+		Unk3,
+		Unk4,
+	} END_ENUM_TYPE;
+
 	NaviGeyzerState();
 
 	virtual void procBounceMsg(Navi*, MsgBounce*);  // _0C
@@ -482,7 +521,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	u16 mGeyserState;               // _10
+	u16 mGeyserState;               // _10, see `GeyzerState` enum
 	f32 mGetupDelayTimer;           // _14
 	f32 mPlayerDirection;           // _18
 	f32 mSpinDelta;                 // _1C
@@ -809,11 +848,12 @@ public:
  */
 class NaviStartingState : public NaviState {
 public:
-	enum EStartPhase {
-		STARTPHASE_Delay         = 0,
-		STARTPHASE_MoveToGoal    = 1,
-		STARTPHASE_PlayStartAnim = 2,
-	};
+	BEGIN_ENUM_TYPE(StartingState)
+	enum {
+		Delay,
+		MoveToGoal,
+		PlayStartAnim,
+	} END_ENUM_TYPE;
 
 	NaviStartingState();
 
@@ -829,7 +869,7 @@ public:
 	Vector3f mWalkTargetPos;   // _14
 	Vector3f mLookAtTargetPos; // _20
 	u32 _2C;                   // _2C
-	u16 mStartingState;        // _30, named for this navi state, see `EStartPhase` enum
+	u16 mStartingState;        // _30, named for this navi state, see `StartingState` enum
 	bool mIsStartAnimComplete; // _32
 	Vector3f mLastPosition;    // _34
 };
@@ -935,6 +975,14 @@ public:
  */
 class NaviUfoState : public NaviState {
 public:
+	BEGIN_ENUM_TYPE(UfoState)
+	enum {
+		Unk0,
+		Unk1,
+		Unk2,
+		Unk3,
+	} END_ENUM_TYPE;
+
 	NaviUfoState();
 
 	virtual void procCollideMsg(Navi*, MsgCollide*); // _1C
@@ -946,7 +994,7 @@ public:
 
 	// _00     = VTBL
 	// _00-_10 = NaviState
-	u16 mUfoState;          // _10
+	u16 mUfoState;          // _10, see `UfoState` enum
 	u16 mRecoveryTimer;     // _12
 	Vector3f mLastPosition; // _14
 	s8 mPunchCooldownTimer; // _20

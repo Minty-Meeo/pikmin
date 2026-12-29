@@ -32,6 +32,13 @@ struct PikiHeadItem;
  */
 class Navi : public Creature, public PaniAnimKeyListener, public PelletView {
 public:
+	BEGIN_ENUM_TYPE(FormationState)
+	enum {
+		Wait,
+		CatchUp,
+		Rearrange,
+	} END_ENUM_TYPE;
+
 	struct Locus {
 		Locus() { mCanBeThrown = TRUE; }; // Only the DLL has it, so it was probably inline.
 
@@ -189,7 +196,7 @@ public:
 	f32 mPlateYaw;                        // _714
 	bool mPlateDirLocked;                 // _718
 	bool mRearrangePending;               // _719
-	int mFormationState;                  // _71C
+	int mFormationState;                  // _71C, see `FormationState` enum
 	int mFormationStateCounter;           // _720, how many frames the formation has been in its current state
 	bool mIsCStickNeutral;                // _724
 	u8 _725[0x72C - 0x725];               // _725, TODO: work out members

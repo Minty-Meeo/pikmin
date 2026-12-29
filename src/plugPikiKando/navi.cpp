@@ -463,7 +463,7 @@ Navi::Navi(CreatureProp* props, int naviID)
 	mNeutralTime           = 0.0f;
 	mPlateDirLocked        = false;
 	mFormationStateCounter = 0;
-	mFormationState        = 0;
+	mFormationState        = FormationState::Wait;
 	mCurrState             = nullptr;
 	mNaviShapeObject       = naviMgr->mNaviShapeObject[mNaviID];
 	mCollInfo              = new CollInfo(5);
@@ -1919,36 +1919,36 @@ void Navi::makeCStick(bool isSunset)
 		}
 
 		if (nearestPikiDist < NAVI_PARM(mPikiFormationWaitRange)) {
-			if (mFormationState == 0) {
+			if (mFormationState == FormationState::Wait) {
 				mFormationStateCounter++;
 			} else {
 				mFormationStateCounter = 0;
-				mFormationState        = 0;
+				mFormationState        = FormationState::Wait;
 			}
 		} else if (nearestPikiDist < NAVI_PARM(mPikiFormationChangeRange)) {
-			if (mFormationState == 1) {
+			if (mFormationState == FormationState::CatchUp) {
 				mFormationStateCounter++;
 			} else {
 				mFormationStateCounter = 0;
-				mFormationState        = 1;
+				mFormationState        = FormationState::CatchUp;
 			}
 		} else {
-			if (mFormationState == 2) {
+			if (mFormationState == FormationState::Rearrange) {
 				mFormationStateCounter++;
 			} else {
 				mFormationStateCounter = 0;
-				mFormationState        = 2;
+				mFormationState        = FormationState::Rearrange;
 			}
 		}
 
-		if (mFormationState == 0) {
+		if (mFormationState == FormationState::Wait) {
 			mRearrangePending = true;
-		} else if (mFormationState == 1) {
+		} else if (mFormationState == FormationState::CatchUp) {
 			mRearrangePending   = true;
 			Vector3f squadDelta = mPlateMgr->mPlateOffset - mSRT.t;
 			squadDelta.normalise();
 			mPlateMgr->setPosGray(mSRT.t, atan2f(squadDelta.x, squadDelta.z), mVelocity);
-		} else if (mFormationState == 2) {
+		} else if (mFormationState == FormationState::Rearrange) {
 			mIsCStickNeutral = false;
 			if (mRearrangePending) {
 				mPlateMgr->rearrangeSlot(mSRT.t, fallbackSquadYaw, mVelocity);
