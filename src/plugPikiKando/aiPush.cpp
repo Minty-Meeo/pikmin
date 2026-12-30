@@ -32,7 +32,7 @@ ActPush::ActPush(Piki* piki)
 void ActPush::init(Creature* target)
 {
 	mPushAnimationState = 2;
-	mPiki->mActionState = 2;
+	mPiki->mActionState = Undecided::Unk2;
 	mPiki->mEmotion     = PikiEmotion::Happy;
 	mHinderRock         = 0;
 	if (target && target->mObjType == OBJTYPE_WorkObject) {

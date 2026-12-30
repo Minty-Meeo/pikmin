@@ -51,7 +51,7 @@ void ActCrowd::inform(int slotID)
  */
 void ActCrowd::startSort()
 {
-	mCrowdState = STATE_Sort;
+	mCrowdState = CrowdState::Sort;
 	mSelectAction->stop();
 }
 
@@ -60,8 +60,8 @@ void ActCrowd::startSort()
  */
 void ActCrowd::init(Creature* target)
 {
-	mCurrFormMode    = 5;
-	mPrevFormMode    = 5;
+	mCurrFormMode   = FormMode::F;
+	mPrevFormMode   = FormMode::F;
 	mNearSlotCounter = 0;
 	mIsWaiting       = false;
 	mWasWaiting      = false;
@@ -85,7 +85,7 @@ void ActCrowd::init(Creature* target)
 	mHasRequestedNewSlot = false;
 	_35                  = false;
 	_36                  = false;
-	mCrowdState          = STATE_Unk0;
+	mCrowdState          = CrowdState::Unk0;
 	mTripLoopCounter     = 0;
 	mTravelDistance      = 0.0f;
 	mIsTripping          = false;
@@ -128,7 +128,7 @@ void ActCrowd::exeRouteMove()
  */
 void ActCrowd::setFormed()
 {
-	mCrowdState = STATE_Formed;
+	mCrowdState = CrowdState::Formed;
 	if (mPiki->hasBomb() && !playerState->mDemoFlags.isFlag(DEMOFLAG_GrabFirstBomb)) {
 		playerState->mDemoFlags.setFlag(DEMOFLAG_GrabFirstBomb, mPiki);
 	}
@@ -139,15 +139,15 @@ void ActCrowd::setFormed()
  */
 void ActCrowd::procCollideMsg(Piki*, MsgCollide* msg)
 {
-	if (mCrowdState == STATE_Sort) {
+	if (mCrowdState == CrowdState::Sort) {
 		return;
 	}
 
 	Piki* collider = static_cast<Piki*>(msg->mEvent.mCollider);
 	if (collider->mObjType == OBJTYPE_Piki) {
-		if (collider->mMode == PikiMode::FormationMode && mCrowdState == STATE_Unk0) {
+		if (collider->mMode == PikiMode::FormationMode && mCrowdState == CrowdState::Unk0) {
 			ActCrowd* colliderAction = static_cast<ActCrowd*>(collider->mActiveAction->getCurrAction());
-			if (colliderAction && colliderAction->mCrowdState == STATE_Formed) {
+			if (colliderAction && colliderAction->mCrowdState == CrowdState::Formed) {
 				pikiInfo->addFormationPiki();
 				setFormed();
 			}
@@ -233,13 +233,13 @@ void ActCrowd::cleanup()
 int ActCrowd::exec()
 {
 	mPrevFormMode = mCurrFormMode;
-	mCurrFormMode = 5;
+	mCurrFormMode = FormMode::F;
 	if (mHasRoute) {
 		exeRouteMove();
 		if (mPiki->mUseAsyncPathfinding) {
 			mLostChildTimer -= gsys->getFrameTime();
 			if (mLostChildTimer < 0.0f) {
-				mPiki->mActionState = 2;
+				mPiki->mActionState = Undecided::Unk2;
 				return ACTOUT_Fail;
 			}
 		}
@@ -247,7 +247,7 @@ int ActCrowd::exec()
 	}
 
 	if (mPiki->mNavi->isStickTo()) {
-		mPiki->mActionState = 2;
+		mPiki->mActionState = Undecided::Unk2;
 		return ACTOUT_Fail;
 	}
 
@@ -321,14 +321,14 @@ int ActCrowd::exec()
 	f32 plateDist2D   = std::sqrtf(plateDir.x * plateDir.x + plateDir.z * plateDir.z);
 	plateDir.normalise();
 
-	if (plateDist2D < 60.0f && mPiki->mNavi->mIsCStickNeutral && mCrowdState != STATE_Sort) {
+	if (plateDist2D < 60.0f && mPiki->mNavi->mIsCStickNeutral && mCrowdState != CrowdState::Sort) {
 		if (!mIsWaiting && mPiki->mNavi->mNeutralTime - (2.0f * gsys->getRand(1.0f)) >= C_NAVI_PARM(mPiki->mNavi, mPikiImpatienceTime)) {
 			mIsWaiting = true;
 			return ACTOUT_Continue;
 		}
 
-		if (mCrowdState == STATE_Unk0) {
-			mCurrFormMode   = 0;
+		if (mCrowdState == CrowdState::Unk0) {
+			mCurrFormMode  = FormMode::A;
 			Piki* minPiki   = nullptr;
 			int minSlotPrio = 256;
 			int minSlotID;
@@ -340,7 +340,7 @@ int ActCrowd::exec()
 					piki->changeMode(PikiMode::FreeMode, piki->mNavi);
 				} else {
 					ActCrowd* action = static_cast<ActCrowd*>(piki->mActiveAction->getCurrAction());
-					if (action && piki != mPiki && action->mCrowdState == STATE_Formed) {
+					if (action && piki != mPiki && action->mCrowdState == CrowdState::Formed) {
 						int slotPrio = abs(action->mCPlateSlotID - mCPlateSlotID);
 						if (slotPrio < minSlotPrio) {
 							minPiki     = piki;
@@ -363,7 +363,7 @@ int ActCrowd::exec()
 			f32 moveDist     = moveDir.normalise();
 			moveDist         = qdist2(platePos.x, platePos.z, mPiki->mSRT.t.x, mPiki->mSRT.t.z);
 			if (moveDist <= 40.0f) {
-				if (mCrowdState != STATE_Formed) {
+				if (mCrowdState != CrowdState::Formed) {
 					setFormed();
 					pikiInfo->addFormationPiki();
 					mOdometer.reset();
@@ -379,7 +379,7 @@ int ActCrowd::exec()
 			return ACTOUT_Continue;
 		}
 
-		mCurrFormMode = 1;
+		mCurrFormMode = FormMode::B;
 		mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 		Vector3f naviDir = mPiki->mNavi->mSRT.t - mPiki->mSRT.t;
 		f32 diff         = atan2f(naviDir.x, naviDir.z);
@@ -396,7 +396,7 @@ int ActCrowd::exec()
 		mNearSlotCounter = 0;
 	} else if (plateDist2D < 15.0f) {
 		mNearSlotCounter++;
-		if (mPrevFormMode == 2 && mPiki->mNavi->mNeutralTime > 0.1f) {
+		if (mPrevFormMode == FormMode::C && mPiki->mNavi->mNeutralTime > 0.1f) {
 			mNearSlotCounter = 0;
 		}
 		if (mNearSlotCounter >= 6) {
@@ -407,14 +407,14 @@ int ActCrowd::exec()
 	}
 
 	if (plateDist2D <= 7.0f || (mNearSlotCounter < 6 && plateDist2D <= 15.0f)) {
-		mCurrFormMode = 2;
+		mCurrFormMode = FormMode::C;
 		mOdometer.reset();
 		mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 		plateDir  = mPiki->mNavi->mSRT.t - mPiki->mSRT.t;
 		f32 diff  = atan2f(plateDir.x, plateDir.z);
 		f32 angle = angDist(diff, mPiki->mFaceDirection);
 		mPiki->mFaceDirection += 0.3f * angle;
-		if (mCrowdState != STATE_Formed) {
+		if (mCrowdState != CrowdState::Formed) {
 			pikiInfo->addFormationPiki();
 			setFormed();
 		}
@@ -425,7 +425,7 @@ int ActCrowd::exec()
 			startZawatuki();
 		}
 	} else if (plateDist2D < 15.0f) {
-		mCurrFormMode = 3;
+		mCurrFormMode = FormMode::D;
 		if (mIsWaiting && plateDist2D < 10.0f) {
 			mIsWaiting = true;
 		}
@@ -478,7 +478,7 @@ int ActCrowd::exec()
 			mPiki->mTargetVelocity = mPiki->mTargetVelocity * prevSpeed;
 		}
 	} else {
-		mCurrFormMode = 4;
+		mCurrFormMode = FormMode::E;
 		mPiki->setSpeed(1.0f, plateDir);
 
 		Vector3f pikiDir      = mPiki->mSRT.t - mPiki->mNavi->mSRT.t;

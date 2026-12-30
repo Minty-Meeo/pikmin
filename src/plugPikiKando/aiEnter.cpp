@@ -46,14 +46,14 @@ void ActEnter::init(Creature* target)
 	onionPosition       = onionPosition - mPiki->mSRT.t;
 	f32 distanceToOnion = onionPosition.length();
 	if (distanceToOnion > 400.0f) {
-		mEnterState = STATE_RouteMove;
+		mEnterState = EnterState::RouteMove;
 		if (!mPiki->initRouteTrace(mOnyon->mSRT.t, false)) {
 			PRINT("zannen !\n");
 			mPiki->mOdometer.start(1.0f, 5.0f);
-			mEnterState = STATE_GotoLeg;
+			mEnterState = EnterState::GotoLeg;
 		}
 	} else {
-		mEnterState = STATE_GotoLeg;
+		mEnterState = EnterState::GotoLeg;
 		mPiki->mOdometer.start(1.0f, 5.0f);
 	}
 
@@ -74,7 +74,7 @@ int ActEnter::routeMove()
 {
 	if (!mPiki->moveRouteTrace(1.0f)) {
 		mPiki->mOdometer.start(1.0f, 5.0f);
-		mEnterState = STATE_GotoLeg;
+		mEnterState = EnterState::GotoLeg;
 		return ACTOUT_Continue;
 	}
 
@@ -100,7 +100,7 @@ void ActEnter::findLeg()
  */
 int ActEnter::exec()
 {
-	if (mEnterState == STATE_Climb) {
+	if (mEnterState == EnterState::Climb) {
 		if (PikiMgr::containerDebug) {
 			PRINT("  %x enter (%.1f %.1f %.1f) : ropePos %f\n", mPiki, mPiki->mSRT.t.x, mPiki->mSRT.t.y, mPiki->mSRT.t.z,
 			      mPiki->mRopePosRatio);
@@ -111,15 +111,15 @@ int ActEnter::exec()
 	}
 
 	switch (mEnterState) {
-	case STATE_RouteMove:
+	case EnterState::RouteMove:
 	{
 		return routeMove();
 	}
-	case STATE_GotoLeg:
+	case EnterState::GotoLeg:
 	{
 		return gotoLeg();
 	}
-	case STATE_Climb:
+	case EnterState::Climb:
 	{
 		return climb();
 	}
@@ -133,7 +133,7 @@ int ActEnter::exec()
  */
 void ActEnter::procCollideMsg(Piki*, MsgCollide* msg)
 {
-	if (msg->mEvent.mCollider->mObjType == OBJTYPE_Pellet && (mEnterState == STATE_GotoLeg || mEnterState == STATE_Climb)) {
+	if (msg->mEvent.mCollider->mObjType == OBJTYPE_Pellet && (mEnterState == EnterState::GotoLeg || mEnterState == EnterState::Climb)) {
 		PRINT("enter : collide with %s\n", ObjType::getName(msg->mEvent.mCollider->mObjType));
 		mHasCollided = true;
 	}
@@ -146,7 +146,7 @@ int ActEnter::gotoLeg()
 {
 	if (mPiki->mRope) {
 		PRINT_KANDO("goto leg ok! %x\n", mPiki);
-		mEnterState = STATE_Climb;
+		mEnterState = EnterState::Climb;
 		mPiki->playEventSound(mOnyon, SE_CONTAINER_CLIMB);
 		mPiki->mVelocity.set(0.0f, 0.0f, 0.0f);
 		mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);

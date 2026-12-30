@@ -51,7 +51,7 @@ void Action::Child::initialise(Creature* creature)
 {
 	if (mAction) {
 		mAction->mPiki->mEmotion     = PikiEmotion::None;
-		mAction->mPiki->mActionState = 2;
+		mAction->mPiki->mActionState = Undecided::Unk2;
 	}
 
 	if (mAction) {
@@ -361,11 +361,11 @@ int TopAction::exec()
 		if (mPiki->mMode != PikiMode::FreeMode) {
 			bool doJoinParty = false;
 			switch (mPiki->mActionState) {
-			case 2:
+			case Undecided::Unk2:
 			{
 				break;
 			}
-			case 1:
+			case Undecided::Unk1:
 			{
 				f32 dist = qdist2(mPiki->mNavi, mPiki);
 				if (dist <= C_PIKI_PARM(mPiki, mPostWorkJoinPartyRange)) {
@@ -373,7 +373,7 @@ int TopAction::exec()
 				}
 				break;
 			}
-			case 0:
+			case Undecided::Unk0:
 			{
 				doJoinParty = true;
 				break;
@@ -402,7 +402,7 @@ int TopAction::exec()
 				PRINT("******** BOMB * FREEEEEEEEEEEEEEEEEEE WHYYYYYYYYYYYYYION !\n");
 			}
 
-			if (mPiki->mActionState == 3 && mPiki->isHolding()) {
+			if (mPiki->mActionState == Undecided::Unk3 && mPiki->isHolding()) {
 				mPiki->changeMode(PikiMode::PutbombMode, mPiki->mNavi);
 			} else {
 				int emote      = mPiki->mEmotion;

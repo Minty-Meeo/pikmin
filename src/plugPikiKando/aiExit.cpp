@@ -29,7 +29,7 @@ ActExit::ActExit(Piki* piki)
  */
 void ActExit::init(Creature*)
 {
-	mPiki->mActionState = 0;
+	mPiki->mActionState = Undecided::Unk0;
 	mPiki->startMotion(PaniMotionInfo(PIKIANIM_HNoboru), PaniMotionInfo(PIKIANIM_HNoboru));
 	mPiki->mSRT.s.set(0.0f, 0.0f, 0.0f);
 	mPrevPosition = mPiki->mSRT.t;

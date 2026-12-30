@@ -633,7 +633,7 @@ ActBoreRest::ActBoreRest(Piki* piki)
  */
 void ActBoreRest::init(Creature* creature)
 {
-	mBoreRestState = 0;
+	mBoreRestState = BoreRestState::Unk0;
 	sitDown();
 	mRestTimer      = 5.0f + (4.0f * gsys->getRand(1.0f));
 	mForceComplete  = false;
@@ -647,16 +647,16 @@ void ActBoreRest::init(Creature* creature)
 void ActBoreRest::sitDown()
 {
 	switch (mBoreRestState) {
-	case 0:
+	case BoreRestState::Unk0:
 	{
 		mPiki->startMotion(PaniMotionInfo(PIKIANIM_Suwaru, this), PaniMotionInfo(PIKIANIM_Suwaru));
-		mBoreRestState = 1;
+		mBoreRestState = BoreRestState::Unk1;
 		break;
 	}
-	case 1:
+	case BoreRestState::Unk1:
 	{
 		mPiki->startMotion(PaniMotionInfo(PIKIANIM_Neru, this), PaniMotionInfo(PIKIANIM_Neru));
-		mBoreRestState = 3;
+		mBoreRestState = BoreRestState::Unk3;
 		break;
 	}
 	}
@@ -669,13 +669,13 @@ void ActBoreRest::sitDown()
 void ActBoreRest::standUp()
 {
 	switch (mBoreRestState) {
-	case 1:
+	case BoreRestState::Unk1:
 	{
 		mPiki->mPikiAnimMgr.finishMotion(this);
 		mIsAnimFinished = true;
 		break;
 	}
-	case 3:
+	case BoreRestState::Unk3:
 	{
 		mPiki->mPikiAnimMgr.finishMotion(this);
 		mIsAnimFinished = true;
@@ -695,7 +695,7 @@ int ActBoreRest::exec()
 
 	if (mIsFinished) {
 		if (!mIsAnimFinished) {
-			if (mBoreRestState >= 1) {
+			if (mBoreRestState >= BoreRestState::Unk1) {
 				standUp();
 				return ACTOUT_Continue;
 			}
@@ -707,9 +707,9 @@ int ActBoreRest::exec()
 	mRestTimer -= gsys->getFrameTime();
 
 	if (!mIsAnimFinished && mRestTimer < 0.0f) {
-		if (mBoreRestState <= 1 && gsys->getRand(1.0f) > 0.5f) {
+		if (mBoreRestState <= BoreRestState::Unk1 && gsys->getRand(1.0f) > 0.5f) {
 			sitDown();
-		} else if (mBoreRestState >= 1) {
+		} else if (mBoreRestState >= BoreRestState::Unk1) {
 			standUp();
 		}
 		mRestTimer = 2.0f * gsys->getRand(1.0f) + 3.0f;
@@ -735,17 +735,17 @@ void ActBoreRest::animationKeyUpdated(immut PaniAnimKeyEvent& event)
 	{
 		if (mIsAnimFinished) {
 			switch (mBoreRestState) {
-			case 1:
+			case BoreRestState::Unk1:
 			{
 				mIsAnimFinished = false;
-				mBoreRestState  = 0;
+				mBoreRestState  = BoreRestState::Unk0;
 				mForceComplete  = true;
 				break;
 			}
-			case 3:
+			case BoreRestState::Unk3:
 			{
 				mIsAnimFinished = false;
-				mBoreRestState  = 1;
+				mBoreRestState  = BoreRestState::Unk1;
 				mPiki->startMotion(PaniMotionInfo(PIKIANIM_Suwaru, this), PaniMotionInfo(PIKIANIM_Suwaru));
 				mPiki->mPikiAnimMgr.getUpperAnimator().mAnimationCounter = 30.0f;
 				mPiki->mPikiAnimMgr.getLowerAnimator().mAnimationCounter = 30.0f;

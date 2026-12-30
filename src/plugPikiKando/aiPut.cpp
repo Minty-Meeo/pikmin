@@ -122,7 +122,7 @@ void ActPutBomb::init(Creature* target)
 {
 	mTouchedPlayer      = false;
 	mState              = STATE_Unk5;
-	mPiki->mActionState = 0;
+	mPiki->mActionState = Undecided::Unk0;
 	if (AICONST.mBombMethod() != 0 && mPiki->isHolding()) {
 		findTeki();
 		if (mTarget) {

@@ -64,7 +64,7 @@ Creature* ActPickItem::findItem()
  */
 void ActPickItem::init(Creature* target)
 {
-	mPiki->mActionState = 0;
+	mPiki->mActionState = Undecided::Unk0;
 	if (!target) {
 		target = findItem();
 	}
@@ -84,7 +84,7 @@ void ActPickItem::init(Creature* target)
 int ActPickItem::exec()
 {
 	if (mPiki->isHolding()) {
-		mPiki->mActionState = 0;
+		mPiki->mActionState = Undecided::Unk0;
 		mPiki->mEmotion     = PikiEmotion::Victorious;
 		return ACTOUT_Success;
 	}

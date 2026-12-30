@@ -36,13 +36,13 @@ void ActBou::init(Creature* creature)
 		ERROR("karl caught a cold !\n");
 	}
 
-	mBouState = STATE_GotoLeg;
+	mBouState = BouState::GotoLeg;
 	mPiki->startMotion(PaniMotionInfo(PIKIANIM_Walk), PaniMotionInfo(PIKIANIM_Walk));
 
 	if (mPiki->isHolding()) {
-		mPiki->mActionState = 3;
+		mPiki->mActionState = Undecided::Unk3;
 	} else {
-		mPiki->mActionState = 2;
+		mPiki->mActionState = Undecided::Unk2;
 	}
 
 	mTimeoutCounter = 120;
@@ -54,11 +54,11 @@ void ActBou::init(Creature* creature)
 int ActBou::exec()
 {
 	switch (mBouState) {
-	case STATE_GotoLeg:
+	case BouState::GotoLeg:
 	{
 		return gotoLeg();
 	}
-	case STATE_Climb:
+	case BouState::Climb:
 	{
 		return climb();
 	}
@@ -74,7 +74,7 @@ int ActBou::gotoLeg()
 {
 	if (mPiki->mStickPart) {
 		PRINT("START CLIMB !!\n");
-		mBouState = STATE_Climb;
+		mBouState = BouState::Climb;
 		mPiki->mVelocity.set(0.0f, 0.0f, 0.0f);
 		mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 		mPiki->startMotion(PaniMotionInfo(PIKIANIM_HNoboru), PaniMotionInfo(PIKIANIM_HNoboru));

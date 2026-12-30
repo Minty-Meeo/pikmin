@@ -394,10 +394,11 @@ public:
 	/**
 	 * @brief TODO
 	 */
-	enum StateID {
-		STATE_Approach = 0,
-		STATE_Work     = 1,
-	};
+	BEGIN_ENUM_TYPE(BoMakeState)
+	enum {
+		Approach,
+		Work,
+	} END_ENUM_TYPE;
 
 	ActBoMake(Piki*);
 
@@ -416,7 +417,7 @@ protected:
 	// _00     = VTBL
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener
-	u16 mBoMakeState;       // _18, see StateID enum
+	u16 mBoMakeState;       // _18, see `BoMakeState` enum
 	Creature* mBuildObject; // _1C
 	u8 _20[0x24 - 0x20];    // _20, unknown
 };
@@ -471,6 +472,17 @@ protected:
  */
 struct ActBoreRest : public Action, virtual PaniAnimKeyListener {
 public:
+	/**
+	 * @brief TODO
+	 */
+	BEGIN_ENUM_TYPE(BoreRestState)
+	enum StateID {
+		Unk0,
+		Unk1,
+		Unk2,
+		Unk3,
+	} END_ENUM_TYPE;
+
 	ActBoreRest(Piki*);
 
 	virtual ~ActBoreRest() { }                                 // _44
@@ -491,7 +503,7 @@ protected:
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener ptr
 	bool mIsFinished;     // _18
-	int mBoreRestState;   // _1C
+	int mBoreRestState;   // _1C, see `BoreRestState` enum
 	f32 mRestTimer;       // _20, unknown
 	bool mIsAnimFinished; // _24
 	bool mForceComplete;  // _25
@@ -580,10 +592,11 @@ public:
 	/**
 	 * @brief TODO
 	 */
-	enum StateID {
-		STATE_GotoLeg = 0,
-		STATE_Climb   = 1,
-	};
+	BEGIN_ENUM_TYPE(BouState)
+	enum {
+		GotoLeg,
+		Climb,
+	} END_ENUM_TYPE;
 
 	ActBou(Piki*);
 
@@ -599,7 +612,7 @@ public:
 protected:
 	// _00     = VTBL
 	// _00-_14 = Action
-	u16 mBouState;            // _14, see `StateID` enum
+	u16 mBouState;            // _14, see `BouState` enum
 	s16 mTimeoutCounter;      // _16
 	Vector3f mClimbDirection; // _18
 	Creature* mTargetStick;   // _24
@@ -616,10 +629,11 @@ public:
 	/**
 	 * @brief TODO
 	 */
-	enum StateID {
-		STATE_GotoWall  = 0,
-		STATE_BreakWall = 1,
-	};
+	BEGIN_ENUM_TYPE(BreakWallState)
+	enum {
+		GotoWall,
+		BreakWall,
+	} END_ENUM_TYPE;
 
 	ActBreakWall(Piki*);
 
@@ -658,13 +672,14 @@ public:
 	/**
 	 * @brief TODO
 	 */
-	enum StateID {
-		STATE_Approach = 0,
-		STATE_Detour   = 1,
-		STATE_Go       = 2,
-		STATE_Climb    = 3,
-		STATE_Work     = 4,
-	};
+	BEGIN_ENUM_TYPE(BridgeState)
+	enum {
+		Approach,
+		Detour,
+		Go,
+		Climb,
+		Work,
+	} END_ENUM_TYPE;
 
 	ActBridge(Piki*);
 
@@ -707,7 +722,7 @@ protected:
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener ptr
 	Bridge* mBridge;            // _18, unknown
-	u16 mBridgeState;           // _1C, see `StateID` enum
+	u16 mBridgeState;           // _1C, see `BridgeState` enum
 	int mStartWorkTime;         // _20, unknown - same as _300 in gameflow
 	BOOL mIsAttackReady;        // _24
 	u16 mCollisionCount;        // _28
@@ -771,11 +786,25 @@ public:
 	/**
 	 * @brief TODO
 	 */
-	enum StateID {
-		STATE_Unk0   = 0,
-		STATE_Formed = 1,
-		STATE_Sort   = 2,
-	};
+	BEGIN_ENUM_TYPE(CrowdState)
+	enum {
+		Unk0,
+		Formed,
+		Sort,
+	} END_ENUM_TYPE;
+
+	/**
+	 * @note Names come from `ViewPiki::demoDraw`.  They could use improvement...
+	 */
+	BEGIN_ENUM_TYPE(FormMode)
+	enum {
+		A,
+		B,
+		C,
+		D,
+		E,
+		F,
+	} END_ENUM_TYPE;
 
 	ActCrowd(Piki*);
 
@@ -808,9 +837,9 @@ protected:
 	// _14     = SlotChangeListner ptr
 	OdoMeter mOdometer;           // _18
 	ActBoreSelect* mSelectAction; // _28
-	u16 mCrowdState;              // _2C, see `StateID` enum
-	u16 mCurrFormMode;            // _2E
-	u16 mPrevFormMode;            // _30
+	u16 mCrowdState;              // _2C, see `CrowdState` enum
+	u16 mCurrFormMode;            // _2E, see `FormMode` enum
+	u16 mPrevFormMode;            // _30, see `FormMode` enum
 	u16 mNearSlotCounter;         // _32
 	bool mHasRequestedNewSlot;    // _34
 	bool _35;                     // _35
@@ -840,6 +869,17 @@ protected:
  */
 struct ActDecoy : public Action, public PaniAnimKeyListener {
 public:
+	/**
+	 * @brief TODO
+	 */
+	BEGIN_ENUM_TYPE(DecoyState)
+	enum {
+		Unk0,
+		Unk1,
+		Unk2,
+		Unk3,
+	} END_ENUM_TYPE;
+
 	ActDecoy(Piki*);
 
 	virtual ~ActDecoy() { }                                    // _44 (weak)
@@ -855,7 +895,7 @@ protected:
 	// _00     = VTBL
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener
-	int mDecoyState; // _18
+	int mDecoyState; // _18, see `DecoyState` enum
 	f32 mDecoyTimer; // _1C
 };
 
@@ -909,11 +949,12 @@ public:
 	/**
 	 * @brief TODO
 	 */
-	enum StateID {
-		STATE_RouteMove = 0,
-		STATE_GotoLeg   = 1,
-		STATE_Climb     = 2,
-	};
+	BEGIN_ENUM_TYPE(EnterState)
+	enum {
+		RouteMove,
+		GotoLeg,
+		Climb,
+	} END_ENUM_TYPE;
 
 	ActEnter(Piki*);
 
@@ -933,7 +974,7 @@ public:
 protected:
 	// _00     = VTBL
 	// _00-_14 = Action
-	u16 mEnterState;        // _14, see `StateID` enum
+	u16 mEnterState;        // _14, see `EnterState` enum
 	GoalItem* mOnyon;       // _18
 	CollPart* mLeg;         // _1C
 	Vector3f mLastPosition; // _20
@@ -950,10 +991,11 @@ public:
 	/**
 	 * @brief TODO
 	 */
-	enum StateID {
-		STATE_Normal = 0,
-		STATE_Avoid  = 1,
-	};
+	BEGIN_ENUM_TYPE(EscapeState)
+	enum {
+		Normal,
+		Avoid,
+	} END_ENUM_TYPE;
 
 	/**
 	 * @brief TODO
@@ -980,7 +1022,7 @@ protected:
 	SmartPtr<Creature> mTarget; // _14
 	f32 mEscapeTimer;           // _18
 	u8 _1C[0x20 - 0x1C];        // _1C, unknown
-	int mEscapeState;           // _20, see `StateID` enum
+	int mEscapeState;           // _20, see `EscapeState` enum
 	Vector3f mAvoidDirection;   // _24
 };
 

@@ -36,7 +36,7 @@ void ActEscape::init(Creature* target)
 {
 	mEscapeTimer = (2.0f * gsys->getRand(1.0f)) + 4.0f;
 	mTarget.set(target);
-	mEscapeState = STATE_Normal;
+	mEscapeState = EscapeState::Normal;
 	mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 	PRINT(" escape start\n");
 	mPiki->startMotion(PaniMotionInfo(PIKIANIM_Nigeru), PaniMotionInfo(PIKIANIM_Nigeru));
@@ -72,7 +72,7 @@ int ActEscape::exec()
 	}
 
 	switch (mEscapeState) {
-	case STATE_Normal:
+	case EscapeState::Normal:
 	{
 		Vector3f escapeDirection = mPiki->mSRT.t - target->mSRT.t;
 		Vector3f tmp(escapeDirection);
@@ -86,19 +86,19 @@ int ActEscape::exec()
 
 		mPiki->setSpeed(1.0f, escapeDirection);
 		if (mPiki->getAvoid(mPiki->mTargetVelocity, mAvoidDirection)) {
-			mEscapeState = STATE_Avoid;
+			mEscapeState = EscapeState::Avoid;
 			Vector3f perpMoveDir(-mAvoidDirection.z, 0.0f, mAvoidDirection.x);
 			mPiki->setSpeed(1.0f, perpMoveDir);
 		}
 		break;
 	}
-	case STATE_Avoid:
+	case EscapeState::Avoid:
 	{
 		if (mPiki->getAvoid(mPiki->mTargetVelocity, mAvoidDirection)) {
 			Vector3f moveDir(-mAvoidDirection.z, 0.0f, mAvoidDirection.x);
 			mPiki->setSpeed(1.0f, moveDir);
 		} else {
-			mEscapeState = STATE_Normal;
+			mEscapeState = EscapeState::Normal;
 		}
 		break;
 	}
@@ -112,6 +112,6 @@ int ActEscape::exec()
  */
 void ActEscape::getInfo(char* buf)
 {
-	sprintf(buf, "esc(%s) (%.1f,%.1f)", mEscapeState == STATE_Normal ? "NORMAL" : "AVOID", mPiki->mTargetVelocity.x,
+	sprintf(buf, "esc(%s) (%.1f,%.1f)", mEscapeState == EscapeState::Normal ? "NORMAL" : "AVOID", mPiki->mTargetVelocity.x,
 	        mPiki->mTargetVelocity.z);
 }

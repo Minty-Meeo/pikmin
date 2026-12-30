@@ -234,7 +234,7 @@ Pellet* ActTransport::findPellet()
  */
 void ActTransport::init(Creature* target)
 {
-	mPiki->mActionState = 1;
+	mPiki->mActionState = Undecided::Unk1;
 	if (!target) {
 		target = findPellet();
 	}
@@ -242,7 +242,7 @@ void ActTransport::init(Creature* target)
 	if (target && target->mObjType == OBJTYPE_Pellet && target->isAlive()) {
 		mPellet.set(static_cast<Pellet*>(target));
 		if (mPellet.getPtr()->isUfoParts()) {
-			mPiki->mActionState = 2;
+			mPiki->mActionState = Undecided::Unk2;
 		}
 	} else {
 		mPellet.clear();

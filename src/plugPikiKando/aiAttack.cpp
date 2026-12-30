@@ -53,7 +53,7 @@ void ActAttack::init(Creature* creature)
 #endif
 	}
 
-	mPiki->mActionState = 0;
+	mPiki->mActionState = Undecided::Unk0;
 	mPiki->mEmotion     = PikiEmotion::Excited;
 	mPiki->getState(); // this is also just like this in the DLL lol
 
@@ -357,7 +357,7 @@ ActJumpAttack::ActJumpAttack(Piki* piki)
  */
 void ActJumpAttack::init(Creature* creature)
 {
-	mPiki->mActionState = 0;
+	mPiki->mActionState = Undecided::Unk0;
 	mPiki->mEmotion     = PikiEmotion::Excited;
 	if (creature) {
 		mTarget.set(creature);

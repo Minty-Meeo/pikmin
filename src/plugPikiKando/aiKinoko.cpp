@@ -33,7 +33,7 @@ ActKinoko::ActKinoko(Piki* piki)
  */
 void ActKinoko::init(Creature* creature)
 {
-	mPiki->mActionState = 0;
+	mPiki->mActionState = Undecided::Unk0;
 	if (creature) {
 		mTarget.set(creature);
 	}

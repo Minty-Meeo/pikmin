@@ -54,17 +54,17 @@ Creature* ActDecoy::update()
 	if (teki) {
 		f32 dist = qdist2(teki, mPiki);
 		if (dist < 60.0f) {
-			mDecoyState = 0;
+			mDecoyState = DecoyState::Unk0;
 		} else {
-			mDecoyState = 2;
+			mDecoyState = DecoyState::Unk2;
 		}
 	} else {
-		if (mDecoyState != 3) {
+		if (mDecoyState != DecoyState::Unk3) {
 			mDecoyTimer = 5.0f;
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_Wait), PaniMotionInfo(PIKIANIM_Wait));
 		}
 
-		mDecoyState = 3;
+		mDecoyState = DecoyState::Unk3;
 	}
 
 	return teki;
@@ -99,7 +99,7 @@ int ActDecoy::exec()
 {
 	Creature* teki = update();
 	switch (mDecoyState) {
-	case 3:
+	case DecoyState::Unk3:
 	{
 		mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 		mDecoyTimer -= gsys->getFrameTime();
@@ -108,7 +108,7 @@ int ActDecoy::exec()
 		}
 		break;
 	}
-	case 2:
+	case DecoyState::Unk2:
 	{
 		Vector3f dir = mPiki->mSRT.t - teki->mSRT.t;
 		f32 dist     = dir.length();
@@ -121,7 +121,7 @@ int ActDecoy::exec()
 		}
 		break;
 	}
-	case 0:
+	case DecoyState::Unk0:
 	{
 		Navi* navi       = naviMgr->getNavi();
 		Vector3f naviDir = mPiki->mSRT.t - navi->mSRT.t;
@@ -133,7 +133,7 @@ int ActDecoy::exec()
 		tekiDir.normalise();
 		mPiki->setSpeed(1.0f, tekiDir);
 		if (dist > 60.0f) {
-			mDecoyState = 2;
+			mDecoyState = DecoyState::Unk2;
 		}
 		break;
 	}

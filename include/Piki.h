@@ -92,6 +92,17 @@ enum {
 /**
  * @brief TODO
  */
+BEGIN_ENUM_TYPE(Undecided)
+enum {
+	Unk0,
+	Unk1,
+	Unk2,
+	Unk3,
+} END_ENUM_TYPE;
+
+/**
+ * @brief TODO
+ */
 class Piki : public Creature, public PaniAnimKeyListener {
 public:
 	Piki(CreatureProp*);

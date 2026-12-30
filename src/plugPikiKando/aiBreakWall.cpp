@@ -36,7 +36,7 @@ ActBreakWall::ActBreakWall(Piki* piki)
 void ActBreakWall::init(Creature* creature)
 {
 	mFailAttackCounter  = 0;
-	mPiki->mActionState = 2;
+	mPiki->mActionState = Undecided::Unk2;
 	mPiki->mEmotion     = PikiEmotion::Happy;
 
 	if (creature->isSluice()) {
@@ -45,7 +45,7 @@ void ActBreakWall::init(Creature* creature)
 		mWall = nullptr;
 	}
 
-	mBreakWallState     = STATE_GotoWall;
+	mBreakWallState     = BreakWallState::GotoWall;
 	mIsAttackReady      = false;
 	mPiki->mWantToStick = false;
 	mWorkTimer          = (4.0f * gsys->getRand(1.0f));
@@ -62,7 +62,8 @@ void ActBreakWall::procCollideMsg(Piki* piki, MsgCollide* msg)
 {
 	if (piki->getState() != PIKISTATE_LookAt) {
 		Creature* collider = msg->mEvent.mCollider;
-		if (collider == mWall && mBreakWallState != STATE_BreakWall && msg->mEvent.mColliderPart->getID() == 'gate' && !piki->isStickTo()) {
+		if (collider == mWall && mBreakWallState != BreakWallState::BreakWall && msg->mEvent.mColliderPart->getID() == 'gate'
+		    && !piki->isStickTo()) {
 			mHitPikminPosition = piki->mSRT.t;
 			initBreakWall();
 		}
@@ -123,15 +124,15 @@ int ActBreakWall::exec()
 	}
 
 	switch (mBreakWallState) {
-	case STATE_GotoWall:
+	case BreakWallState::GotoWall:
 	{
 		return gotoWall();
 	}
-	case STATE_BreakWall:
+	case BreakWallState::BreakWall:
 	{
 		Vector3f sep = mHitPikminPosition - mPiki->mSRT.t;
 		if (sep.length() > 5.0f) {
-			mBreakWallState = STATE_GotoWall;
+			mBreakWallState = BreakWallState::GotoWall;
 			break;
 		}
 		return breakWall();
@@ -159,7 +160,7 @@ void ActBreakWall::initBreakWall()
 {
 	mWorkTimer = (4.0f * gsys->getRand(1.0f));
 	startWorkMotion();
-	mBreakWallState  = STATE_BreakWall;
+	mBreakWallState  = BreakWallState::BreakWall;
 	mStartAttackTime = gameflow.mWorldClock.mCurrentGameMinute;
 }
 
@@ -209,7 +210,7 @@ int ActBreakWall::breakWall()
 			mFailAttackCounter++;
 			if (mFailAttackCounter >= int((3.0f * gsys->getRand(1.0f))) + 3) {
 				mPiki->mEmotion     = PikiEmotion::Sad;
-				mPiki->mActionState = 0;
+				mPiki->mActionState = Undecided::Unk0;
 				return ACTOUT_Fail;
 			}
 		}

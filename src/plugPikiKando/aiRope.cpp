@@ -32,7 +32,7 @@ void ActRope::init(Creature*)
 	mPiki->setCreatureFlag(CF_IgnoreGravity);
 	mSpeed = (gsys->getRand(1.0f) - 0.5f) * 4.0f + 22.0f;
 	if (mPiki->isHolding()) {
-		mPiki->mActionState = 3;
+		mPiki->mActionState = Undecided::Unk3;
 	}
 
 	if (mPiki->mStickPart) {

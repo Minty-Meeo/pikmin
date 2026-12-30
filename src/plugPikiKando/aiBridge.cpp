@@ -38,7 +38,7 @@ void ActBridge::init(Creature* creature)
 {
 	_33                 = 0;
 	mClimbingBridge     = false;
-	mPiki->mActionState = 2;
+	mPiki->mActionState = Undecided::Unk2;
 	mPiki->mEmotion     = PikiEmotion::Happy;
 	mBridge             = nullptr;
 
@@ -49,7 +49,7 @@ void ActBridge::init(Creature* creature)
 		}
 	}
 
-	mBridgeState   = STATE_Approach;
+	mBridgeState   = BridgeState::Approach;
 	mActionCounter = (4.0f * gsys->getRand(1.0f));
 }
 
@@ -115,15 +115,15 @@ int ActBridge::exec()
 
 	if (mBridge->mDoUseJointSegments) {
 		switch (mBridgeState) {
-		case STATE_Approach:
+		case BridgeState::Approach:
 		{
 			return newExeApproach();
 		}
-		case STATE_Go:
+		case BridgeState::Go:
 		{
 			return newExeGo();
 		}
-		case STATE_Work:
+		case BridgeState::Work:
 		{
 			return newExeWork();
 		}
@@ -143,7 +143,7 @@ int ActBridge::exec()
  */
 void ActBridge::initDetour()
 {
-	mBridgeState = STATE_Detour;
+	mBridgeState = BridgeState::Detour;
 }
 
 /**
@@ -185,7 +185,7 @@ void ActBridge::procWallMsg(Piki* piki, MsgWall* msg)
  */
 void ActBridge::initClimb()
 {
-	mBridgeState = STATE_Climb;
+	mBridgeState = BridgeState::Climb;
 	mPiki->startMotion(PaniMotionInfo(PIKIANIM_Noboru, this), PaniMotionInfo(PIKIANIM_Noboru));
 	Vector3f normal(mBridgeWallNormal);
 	normal.y = 0.0f;
@@ -220,7 +220,7 @@ int ActBridge::exeClimb()
  */
 void ActBridge::initApproach()
 {
-	mBridgeState    = STATE_Approach;
+	mBridgeState    = BridgeState::Approach;
 	mClimbingBridge = false;
 	mPiki->startMotion(PaniMotionInfo(PIKIANIM_Walk, this), PaniMotionInfo(PIKIANIM_Walk));
 }
@@ -370,7 +370,7 @@ void ActBridge::cleanup()
  */
 void ActBridge::newInitApproach()
 {
-	mBridgeState = STATE_Approach;
+	mBridgeState = BridgeState::Approach;
 	mPiki->startMotion(PaniMotionInfo(PIKIANIM_Walk, this), PaniMotionInfo(PIKIANIM_Walk));
 	PRINT("approach init\n");
 }
@@ -451,7 +451,7 @@ int ActBridge::newExeApproach()
  */
 void ActBridge::newInitGo()
 {
-	mBridgeState = STATE_Go;
+	mBridgeState = BridgeState::Go;
 	if (mBridge) {
 		mStageID           = mBridge->getFirstUnfinishedStage();
 		mRandomBridgeWidth = gsys->getRand(1.0f) - 0.5f;
@@ -518,7 +518,7 @@ int ActBridge::newExeGo()
  */
 void ActBridge::newInitWork()
 {
-	mBridgeState    = STATE_Work;
+	mBridgeState    = BridgeState::Work;
 	mStartWorkTime  = gameflow.mWorldClock.mCurrentGameMinute;
 	mIsAttackReady  = FALSE;
 	mCollisionCount = 0;
