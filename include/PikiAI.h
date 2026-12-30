@@ -1285,6 +1285,20 @@ protected:
  */
 struct ActJumpAttack : public Action, public PaniAnimKeyListener {
 public:
+	/**
+	 * @brief TODO
+	 */
+	BEGIN_ENUM_TYPE(JumpAttackState)
+	enum {
+		Unk0,
+		Jump,
+		Unk2,
+		Unk3,
+		Unk4,
+		Stick, // ATTACK(KUTTUKU)
+		Climb,
+	} END_ENUM_TYPE;
+
 	ActJumpAttack(Piki*);
 
 	virtual void procBounceMsg(Piki*, MsgBounce*);             // _0C
