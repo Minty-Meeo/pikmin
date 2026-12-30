@@ -1307,7 +1307,7 @@ protected:
 	// _00     = VTBL
 	// _00-_14 = Action
 	// _14     = PaniAnimKeyListener
-	int mState;                 // _18
+	int mJumpAttackState;       // _18
 	u8 _1C[0x20 - 0x1C];        // _1C, unknown
 	int mAttackState;           // _20
 	SmartPtr<Creature> mTarget; // _24

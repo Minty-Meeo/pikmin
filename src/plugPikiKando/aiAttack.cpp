@@ -362,16 +362,16 @@ void ActJumpAttack::init(Creature* creature)
 	if (creature) {
 		mTarget.set(creature);
 	}
-	mState = 0;
+	mJumpAttackState = 0;
 	_2C    = false;
 	if (mPiki->isStickTo()) {
 		PRINT_KANDO("jump attack : piki sticks to %s\n", mPiki->mStickPart ? mPiki->mStickPart->mCollInfo->mId.mStringID : "?");
 		if (mPiki->mStickPart && mPiki->mStickPart->isClimbable()) {
 			mPiki->startClimb();
-			mState = 6;
+			mJumpAttackState = 6;
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_Noboru, this), PaniMotionInfo(PIKIANIM_Noboru));
 		} else {
-			mState         = 5;
+			mJumpAttackState = 5;
 			mIsCriticalHit = false;
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_Kuttuku, this), PaniMotionInfo(PIKIANIM_Kuttuku));
 		}
@@ -412,7 +412,7 @@ f32 ActJumpAttack::getAttackSize()
  */
 void ActJumpAttack::procStickMsg(Piki* piki, MsgStick* msg)
 {
-	mState         = 5;
+	mJumpAttackState = 5;
 	mIsCriticalHit = false;
 	piki->startMotion(PaniMotionInfo(PIKIANIM_Kuttuku, this), PaniMotionInfo(PIKIANIM_Kuttuku));
 	mAttackState       = 0;
@@ -424,8 +424,8 @@ void ActJumpAttack::procStickMsg(Piki* piki, MsgStick* msg)
  */
 void ActJumpAttack::procBounceMsg(Piki* piki, MsgBounce* msg)
 {
-	if (mState == 1) {
-		mState = 0;
+	if (mJumpAttackState == 1) {
+		mJumpAttackState = 0;
 		_2C    = false;
 	}
 }
@@ -450,7 +450,7 @@ void ActJumpAttack::procCollideMsg(Piki* piki, MsgCollide* msg)
 		return;
 	}
 
-	if (mState != 1) {
+	if (mJumpAttackState != 1) {
 		return;
 	}
 
@@ -496,11 +496,11 @@ void ActJumpAttack::procCollideMsg(Piki* piki, MsgCollide* msg)
 		}
 	}
 
-	mState = 5;
+	mJumpAttackState = 5;
 	if (msg->mEvent.mColliderPart && msg->mEvent.mColliderPart->mPartType == PART_Platform && msg->mEvent.mColliderPart->isClimbable()) {
 		piki->startClimb();
 		piki->startMotion(PaniMotionInfo(PIKIANIM_Noboru, this), PaniMotionInfo(PIKIANIM_Noboru));
-		mState = 6;
+		mJumpAttackState = 6;
 	} else {
 		mIsCriticalHit = false;
 		piki->startMotion(PaniMotionInfo(PIKIANIM_Kuttuku, this), PaniMotionInfo(PIKIANIM_Kuttuku));
@@ -536,7 +536,7 @@ int ActJumpAttack::exec()
 		return ACTOUT_Success;
 	}
 
-	switch (mState) {
+	switch (mJumpAttackState) {
 	case 6:
 	{
 		doClimb();
@@ -567,7 +567,7 @@ int ActJumpAttack::exec()
 			f32 vertSpeed = 200.0f;
 			mPiki->mVelocity.set(100.0f * direction.x, vertSpeed, 100.0f * direction.z);
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_StillJump, this), PaniMotionInfo(PIKIANIM_StillJump));
-			mState              = 1;
+			mJumpAttackState    = 1;
 			mPiki->mWantToStick = true;
 			PRINT_KANDO("jump !\n");
 			break;
@@ -589,15 +589,15 @@ int ActJumpAttack::exec()
 				mPiki->startMotion(PaniMotionInfo(PIKIANIM_Attack, this), PaniMotionInfo(PIKIANIM_Attack));
 				mPiki->playEventSound(target, SE_PIKI_ATTACK_VOICE);
 				mAttackState = 0;
-				mState       = 4;
+				mJumpAttackState = 4;
 				mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 			}
 		} else if ((!mTargetCollider || mTargetCollider->isStickable()) && _2C && gsys->getRand(1.0f) > 0.9f) {
-			mState = 2;
+			mJumpAttackState = 2;
 		} else {
 			if (dist2D < getAttackSize() + mPiki->getCentreSize() && gsys->getRand(1.0f) > 0.7f) {
 				PRINT_KANDO("jump adjust : dist2d = %.1f d = %.1f\n", dist2D, dist3D);
-				mState = 2;
+				mJumpAttackState = 2;
 			}
 
 			mPiki->mFaceDirection = roundAng(mPiki->mFaceDirection + 0.2f * angle);
@@ -605,7 +605,7 @@ int ActJumpAttack::exec()
 		}
 
 		if (mPiki->isStickTo() && !mPiki->mGroundTriangle) {
-			mState = 5;
+			mJumpAttackState = 5;
 			PRINT("start ATTACK(KUTTUKU)!\n");
 			mIsCriticalHit = false;
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_Kuttuku, this), PaniMotionInfo(PIKIANIM_Kuttuku));
@@ -618,7 +618,7 @@ int ActJumpAttack::exec()
 	{
 		mPiki->mTargetVelocity.set(0.0f, 0.0f, 0.0f);
 		if (mPiki->isStickTo() && !mPiki->mGroundTriangle) {
-			mState         = 5;
+			mJumpAttackState = 5;
 			mIsCriticalHit = false;
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_Kuttuku, this), PaniMotionInfo(PIKIANIM_Kuttuku));
 			mPiki->playEventSound(target, SE_PIKI_ATTACK_VOICE);
@@ -731,7 +731,7 @@ int ActJumpAttack::exec()
 		if (!mPiki->isStickTo()) {
 			PRINT_KANDO("jump attack : finish stick\n");
 			mPiki->startMotion(PaniMotionInfo(PIKIANIM_Walk, this), PaniMotionInfo(PIKIANIM_Walk));
-			mState = 0;
+			mJumpAttackState = 0;
 			return ACTOUT_Continue;
 		}
 		break;
@@ -776,8 +776,8 @@ void ActJumpAttack::animationKeyUpdated(immut PaniAnimKeyEvent& event)
 	}
 	case KEY_Finished:
 	{
-		if (mState == 1) {
-			mState = 0;
+		if (mJumpAttackState == 1) {
+			mJumpAttackState = 0;
 		}
 		mAttackState = 4;
 		break;
@@ -812,7 +812,7 @@ void ActJumpAttack::doClimb()
 			f32 dist     = sep - part->mRadius - mPiki->getCentreSize();
 			PRINT_KANDO("  :: climb target distance = %.1f\n", dist);
 			if (dist < 5.0f) {
-				mState         = 5;
+				mJumpAttackState = 5;
 				mIsCriticalHit = false;
 				mPiki->startMotion(PaniMotionInfo(PIKIANIM_Kuttuku, this), PaniMotionInfo(PIKIANIM_Kuttuku));
 				mPiki->mVelocity.set(0.0f, 0.0f, 0.0f);
@@ -826,7 +826,7 @@ void ActJumpAttack::doClimb()
 
 	PRINT_KANDO("climbing ...\n");
 	if (!mPiki->mPikiPlatformTriangle) {
-		mState = 0;
+		mJumpAttackState = 0;
 		mPiki->endClimb();
 		return;
 	}
@@ -842,7 +842,7 @@ void ActJumpAttack::doClimb()
 
 	if (!check) {
 		mPiki->endStick();
-		mState = 0;
+		mJumpAttackState = 0;
 		PRINT_KANDO("finish stick :: out of tri\n");
 		return;
 	}
